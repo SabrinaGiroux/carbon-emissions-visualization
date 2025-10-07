@@ -28,7 +28,47 @@ GBIF.org (06 October 2025) GBIF Occurrence Download https://doi.org/10.15468/dl.
 
 Free licence (Open source)
 
+Link to the Choose Data issue: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/issues/1#note_2802763455
+
 ### API
+
+The app will has three endpoints for the user to get data in a json format.
+
+1. **GET api/emissions**
+    - Returns a list of emissions 
+    - Can have query strings as options, such as country or year
+
+`http://webproject/api/emissions`
+
+```
+{
+    ["country": "CA", "year":"2002", "total_emissions": 510000]
+}
+```
+1. **GET api/wildlife-occurences**
+    - Returns a list of wildlife per country
+    - Can have query strings as options, such as country,year, species name, location
+
+`http://webproject/api/wildlife-occurences`
+
+```
+{
+    ["species_name": "Cricetus cricetus", "year":"2002", "latitute": 29.434, "longitude": 56.405]
+}
+```
+
+3. **GET api/trends**
+    - Returns values showing insights we've gathered from the data
+        - For change, positive number signifies an increase and negative number signifies a decrease
+    - Can have query strings as options, such as country or year
+
+`http://webproject/api/trends`
+
+```
+{
+    ["country": "DE", "year":"1997", "emissions_change": 12.5, "wildlife_change": -9.6]
+}
+```
 
 ## Visualizations
 
@@ -36,12 +76,30 @@ The goal of our project is to see if the CO2 emissions is the major cause for an
 
 We wish to inform the user of the danger of pollution, climate changes and the impact it will have not just to us, but to animals too whom contributes to nature.
 
+Our story will focus on this topic and will attempt to give answers to the following questions:
+
+- Is there a correlation between carbon emissions and wildlife populations?
+- How have wildlife populations / carbon emissions changed from 1990 to 2016?
+- What regions have the highest emissions? The highest noted observations?
+- Do countries with increasing emissions see a faster decline in observations of endangered animals?
+
 ## Views
 ![A picture of the wireframe](wireframe.png)
 
+The below view gives a introduction to our project above the fold with the total amount of carbon emissions produced all around the world. 
+
+Below the fold, we will have our map that displays the carbon emission per country. A drop down menu will allow you to select a year to filter by.
+
+
 ![Page 1](page1.png)
 
+For the second view, we will introduce the impact on wildlife and have charts that depending on the country both
+- show the population change throughout the year for all animals observed in that country
+- show the amount of emissions per year for that country
+
+
 ![Page 2](page2.png)
+
 
 
 ## Functionality
@@ -55,16 +113,37 @@ We wish to inform the user of the danger of pollution, climate changes and the i
 - Top navigation to go to various indexes of our website
 
 
-
 ## Features and Priorities
 
+**Summary of Features:**
+
 - A map which will allow us to choose the representation of each year.
-
 - The map has both, the level of C02 emission, colored by its level and clickable points on the map signifying an animal.
-
 - Website contains charts and explanation of our datasets and what it means for the environment and its impacts on us
-
 - screen is scalable by the user's device screen
+
+----
+**Priorities:**
+
+| Feature | Priority | Description |
+|---|---|---|
+| Map Visualization | High | A map to view emissions and wildlife occurences |
+| Search and Filtering | High | Two ways to choose aspects / navigate for the visualization |
+| Details Pane | High | Map is interactive and markers/boundaries can be clicked on to see details|
+| Immersive scrolling | Medium | Data displayed changes as the user scrolls|
+| Summary charts | Medium | Charts for each country showing emissions / wildlife trends |
+| Improved UX | Low | Improve user experience by adding other libraries + more styling|
 
 
 ## Dependencies
+
+We plan to use the following dependencies in our project:
+
+Frontend:
+- React
+- Leaflet
+
+Backend:
+- Express 
+- NodeJS
+- MongoDB
