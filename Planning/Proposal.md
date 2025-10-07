@@ -102,9 +102,10 @@ For the second view, we will introduce the impact on wildlife and have charts th
 
 
 
+
 ## Functionality
 
-- Similar to some maps we have seen to far, user wil be able to drag with their mouse to move to somewhere else on the map.
+- Similar to some maps we have seen to far, user will be able to drag with their mouse to move to somewhere else on the map.
 
 - Clickable button that allow user to adjust the year of the map
 
