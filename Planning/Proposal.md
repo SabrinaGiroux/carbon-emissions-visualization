@@ -32,10 +32,39 @@ Free licence (Open source)
 
 ## Visualizations
 
+The goal of our project is to see if the CO2 emissions is the major cause for animal extinction around the world. From our map, user will be able to see the production of CO2 per year and per country as well as the status of classified critically endangered, extinct in the wild or extinct animals during those periods. 
+
+We wish to inform the user of the danger of pollution, climate changes and the impact it will have not just to us, but to animals too whom contributes to nature.
+
 ## Views
+![A picture of the wireframe](wireframe.png)
+
+![Page 1](page1.png)
+
+![Page 2](page2.png)
+
 
 ## Functionality
 
+- Similar to some maps we have seen to far, user wil be able to drag with their mouse to move to somewhere else on the map.
+
+- Clickable button that allow user to adjust the year of the map
+
+- Clickable points on the map that display to user brief informations about animals as well as their current status
+
+- Top navigation to go to various indexes of our website
+
+
+
 ## Features and Priorities
+
+- A map which will allow us to choose the representation of each year.
+
+- The map has both, the level of C02 emission, colored by its level and clickable points on the map signifying an animal.
+
+- Website contains charts and explanation of our datasets and what it means for the environment and its impacts on us
+
+- screen is scalable by the user's device screen
+
 
 ## Dependencies
