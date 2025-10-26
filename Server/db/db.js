@@ -95,7 +95,7 @@ class DB {
    *  @param update the value associated with the key we want to update
   */
   async updateMany(filter, update) {
-    return await this.collection.updateOne(filter, { $set: update });
+    return await this.collection.updateMany(filter, { $set: update });
   }
 
 
@@ -112,14 +112,11 @@ class DB {
    * @param filter the criteria that need to be match for the db to delete it
    */
   async deleteMany(filter) {
-    return await this.collection.deleteOne(filter);
+    return await this.collection.deleteMany(filter);
   }
 
 
 
 }
-
-
-
 
 export const db = new DB();
