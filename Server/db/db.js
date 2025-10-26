@@ -17,6 +17,7 @@ class DB {
     }
     return instance;
   }
+
   //Only connect to database if not already connected
   async connect(dbName) {
     if (instance.db){
@@ -29,12 +30,16 @@ class DB {
         deprecationErrors: true,
       }
     });
+
     await instance.mongoClient.connect();
     instance.db = await instance.mongoClient.db(dbName);
+
     // Send a ping to confirm a successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
     console.log('Successfully connected to MongoDB database ' + dbName);
+
   }
+
   //set the collection desired
   async setCollection(collectionName) {
     instance.collection = await instance.db.collection(collectionName);
@@ -46,6 +51,39 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
+
+  // get everything from the db
+  // dont use this method in the API route, it needs to be filtered
+  async readAll() {
+    // error to catch
+    if (!instance.collection) {
+      throw new Error('No collection instance.');
+    }
+
+    return instance.collection.find().toArray();
+  }
+
+  /**
+   *  Insert into the database a data
+   *  @param data single information that we wish to insert into our database
+  */
+  async create(data) {
+    return instance.collection.insertOne(data);
+  }
+
+  
+  /**
+   *  Insert into the database many datas
+   *  @param datas an array of information
+  */
+  async createMany(datas) {
+    return await this.collection.insertMany(datas);
+  }
+
+
 }
+
+
+
 
 export const db = new DB();
