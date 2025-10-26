@@ -52,22 +52,28 @@ class DB {
   }
   //your additional queries here
 
+  // helper method to check if we have valid collection
+  helperCheckTargetCollection(){
+    if (!this.collection) {
+      throw new Error('No collection found');
+    }
+  }
+
   // get everything from the db
   // dont use this method in the API route, it needs to be filtered
   async readAll() {
-    // error to catch
-    if (!instance.collection) {
-      throw new Error('No collection instance.');
-    }
+    this.helperCheckTargetCollection();
 
     return instance.collection.find().toArray();
   }
+
 
   /**
    *  Insert into the database a data
    *  @param data single information that we wish to insert into our database
   */
   async create(data) {
+    this.helperCheckTargetCollection();
     return instance.collection.insertOne(data);
   }
   
@@ -76,6 +82,7 @@ class DB {
    *  @param datas an array of information
   */
   async createMany(datas) {
+    this.helperCheckTargetCollection();
     return await this.collection.insertMany(datas);
   }
 
@@ -86,6 +93,7 @@ class DB {
    *  @param update the value associated with the key we want to update
   */
   async update(filter, update) {
+    this.helperCheckTargetCollection();
     return await this.collection.updateOne(filter, { $set: update });
   }
 
@@ -95,6 +103,7 @@ class DB {
    *  @param update the value associated with the key we want to update
   */
   async updateMany(filter, update) {
+    this.helperCheckTargetCollection();
     return await this.collection.updateMany(filter, { $set: update });
   }
 
@@ -104,6 +113,7 @@ class DB {
    * @param filter the criteria that need to be match for the db to delete it
    */
   async delete(filter) {
+    this.helperCheckTargetCollection();
     return await this.collection.deleteOne(filter);
   }
 
@@ -112,6 +122,7 @@ class DB {
    * @param filter the criteria that need to be match for the db to delete it
    */
   async deleteMany(filter) {
+    this.helperCheckTargetCollection();
     return await this.collection.deleteMany(filter);
   }
 
