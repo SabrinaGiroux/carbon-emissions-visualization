@@ -1,0 +1,13 @@
+{
+  "name": "520-project-patel-nguyen-giroux",
+  "version": "1.0.0",
+  "description": ">Mahek Patel\\\r >Sabrina Giroux\\\r >Hoang Trinh Nguyen",
+  "main": "index.js",
+  "scripts": {
+    "start": "cd server && node bin/www",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Mahek Patel, Sabrina Giroux, Hoang Trinh Nguyen",
+  "license": "ISC"
+}
