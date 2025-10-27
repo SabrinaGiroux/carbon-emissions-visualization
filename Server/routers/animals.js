@@ -1,5 +1,5 @@
 import express from 'express';
-import filterEndangeredSpeciesData from '../utils/seed'
+import { db } from '../db/db.js'
 export const router = express.Router();
 
 const animalData = [
@@ -35,17 +35,30 @@ const animalData = [
     }
 ]
 
-// const animalData = await filterEndangeredSpeciesData();
+// async function readEndangeredAnimalDataset(){
+//     try{
+//         await db.connect('WebDevProject');
+//         console.log('Connected to the database');
 
-router.get('/', (res, req) => {
-    let results = animalData;
+//         await db.setCollection('endangered_animals');
+//         const data = db.readAll()
+//         return data;
+//     }
+//     catch(e){
+//         console.error('Could not read the database');
+//         console.dir(e);
+//     }
+// }
 
-    const { year } = req.query;
+// const animalData = await readEndangeredAnimalDataset();
+
+router.get('/', (req, res) => {
+    const year = req.query.year;
+    let results = animalData;    
     if (year){
         results = results.filter(r => r.year === year);
     }
-
-    res.json = results 
+    res.json(results); 
 })
 
 router.get('/:year', (req, res) => {
@@ -58,3 +71,5 @@ router.get('/:year', (req, res) => {
 
   res.json(results);
 });
+
+export default router;
