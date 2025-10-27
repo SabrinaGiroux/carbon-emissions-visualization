@@ -4,11 +4,11 @@ const emissionRouter = express.Router();
 
 // stub hard coded
 const emissions = [
-  { country: 'Canada', year: 1990, total_emissions: 2.91},
-  { country: 'Burkina Faso', year: 2013, total_emissions: 11.79 },
-  { country: 'Belarus', year: 2013, total_emissions: 57.2 },
-  { country: 'France', year: 2006, total_emissions: 307.75 },
-  { country: 'Mexico', year: 2002, total_emissions: 408.32 }
+  { country: 'Canada', year: 1990, totalEmission: 2.91},
+  { country: 'Burkina Faso', year: 2013, totalEmission: 11.79 },
+  { country: 'Belarus', year: 2013, totalEmission: 57.2 },
+  { country: 'France', year: 2006, totalEmission: 307.75 },
+  { country: 'Mexico', year: 2002, totalEmission: 408.32 }
 ];
 
 

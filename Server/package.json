@@ -6,7 +6,9 @@
     "test": "test"
   },
   "scripts": {
-    "test": "mocha --timeout 10000"
+    "test": "mocha --timeout 10000",
+    "lint": "eslint .",
+    "start": "node app.js"
   },
   "keywords": [],
   "author": "",

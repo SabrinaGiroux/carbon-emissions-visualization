@@ -1,6 +1,7 @@
 import express from 'express';
 // below is temporary
 import emissionRouter from './routers/emission.js';
+import router from './routers/animals.js';
 
 const app = express(); 
 
@@ -9,6 +10,9 @@ app.use(express.json());
 
 //emission route
 app.use('/api/emission', emissionRouter);
+
+// Animal route
+app.use('/api/endangered_animal', router);
  
 ///other routes
 app.use(express.static('public'));

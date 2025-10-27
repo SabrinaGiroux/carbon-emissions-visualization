@@ -1,1 +1,0 @@
-import { filterEndangeredSpeciesData, filterCarbonEmissionData, populateTheDataStore } from '../utils/seed'
