@@ -20,7 +20,7 @@ export async function processCSV(filePath, separator=","){
     // Create object by mapping header to value
     const obj = {};
     headers.map((header, index)=>{
-      obj[header] = values[index] ?? null;
+      obj[header.trim()] = values[index].trim() ?? "null";
     })
 
     return obj;
