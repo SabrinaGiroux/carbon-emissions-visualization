@@ -1,6 +1,6 @@
 import express from 'express';
 // below is temporary
-import emission from './routers/emission.js';
+import emissionRouter from './routers/emission.js';
 
 const app = express(); 
 
@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 
 //emission route
-app.use('/api/emission', emission);
+app.use('/api/emission', emissionRouter);
  
 ///other routes
 app.use(express.static('public'));
