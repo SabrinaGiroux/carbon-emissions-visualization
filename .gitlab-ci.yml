@@ -65,13 +65,12 @@ build-frontend:
 test:
   stage: test
   dependencies:
-    - install
+    - npm install mocha
+    - npm install chai
   script:
     - cd Server/test npm run test
 
 lint:
   stage: test
-  dependencies:
-    - install
   script:
     - cd Server/test npm run lint
