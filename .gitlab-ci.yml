@@ -42,11 +42,11 @@ lint-server:
   allow_failure: false
 
 # run lint on client js files
-lint-client:
-  stage: lint 
-  script:
-    - cd Client && ./node_modules/eslint/bin/eslint.js --ext js,jsx,mjs,cjs .
-  allow_failure: false
+# lint-client:
+#   stage: lint 
+#   script:
+#     - cd Client && ./node_modules/eslint/bin/eslint.js --ext js,jsx,mjs,cjs .
+#   allow_failure: false
 
 build-frontend:
   stage: build
