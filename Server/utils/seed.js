@@ -1,5 +1,9 @@
 import { processCSV } from './fileloader.js';
 
+/***
+ * @return endangered_species_data
+ * Processes the CSV file and returns a filtered array/json including only the necessary information
+ */
 async function filterEndangeredSpeciesData(){
     let endangered_species_data = await processCSV('data/gbif_endangered_wildlife.csv', '\t');
     endangered_species_data = endangered_species_data.
@@ -21,4 +25,27 @@ async function filterEndangeredSpeciesData(){
     return endangered_species_data;
 }
 
+/***
+ * @return emission_by_sector_data
+ * Processes the CSV file and returns a filtered array/json including only the necessary information
+ */
+async function filterCarbonEmissionData(){
+    let emission_by_sector_data = await processCSV('data/CO2emissionsbysector(CAIT, 2020).csv');
+    emission_by_sector_data = emission_by_sector_data.
+        map(f => ({
+            country: f.Entity,
+            year: f.Year,
+            // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors
+            total_emission: f['Total including LUCF (per capita) (CAIT)']
+        }))
+    emission_by_sector_data = emission_by_sector_data.
+        filter(f => 
+            f.country !== null &&
+            f.year !== null &&
+            f.total_emission !== null
+        )
+    return emission_by_sector_data;
+}
+
 console.log(await filterEndangeredSpeciesData());
+console.log(await filterCarbonEmissionData());
