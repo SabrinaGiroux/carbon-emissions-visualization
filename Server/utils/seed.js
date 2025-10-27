@@ -5,7 +5,7 @@ import { db } from '../db/db.js'
  * @return endangered_species_data
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
-async function filterEndangeredSpeciesData(){
+export async function filterEndangeredSpeciesData(){
     let endangered_species_data = await processCSV('data/gbif_endangered_wildlife.csv', '\t');
     endangered_species_data = endangered_species_data.
         map(f => ({
@@ -30,7 +30,7 @@ async function filterEndangeredSpeciesData(){
  * @return emission_by_sector_data
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
-async function filterCarbonEmissionData(){
+export async function filterCarbonEmissionData(){
     let emission_by_sector_data = await processCSV('data/CO2emissionsbysector(CAIT, 2020).csv');
     emission_by_sector_data = emission_by_sector_data.
         map(f => ({
