@@ -1,0 +1,20 @@
+import express from 'express';
+// below is temporary
+import emission from './routers/emission.js';
+
+const app = express(); 
+
+//enable JSON parsing for all routes
+app.use(express.json());
+
+//emission route
+app.use('/api/emission', emission);
+ 
+///other routes
+app.use(express.static('public'));
+
+app.use((req, res) => {
+  res.status(404).send('Page not found');
+});
+
+export default  app;
