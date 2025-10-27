@@ -22,7 +22,7 @@ export async function filterEndangeredSpeciesData(){
             f.longitude !== null
         )
         .slice(1);
-    return JSON.stringify(endangered_species_data);
+    return endangered_species_data;
 }
 
 /***
@@ -45,11 +45,11 @@ export async function filterCarbonEmissionData(){
             f.total_emission !== null
         )
         .slice(1);
-    return JSON.stringify(emission_by_sector_data);
+    return emission_by_sector_data;
 }
 
-console.log(await filterEndangeredSpeciesData());
-console.log(await filterCarbonEmissionData());
+// console.log(await filterEndangeredSpeciesData());
+// console.log(await filterCarbonEmissionData());
 
 /***
  * Populates the db by creating two entities 
@@ -60,11 +60,11 @@ async function populateTheDataStore(){
         console.log('Connected to the database');
 
         await db.setCollection('emissions');
-        await db.createMany(await filterCarbonEmissionData);
+        await db.createMany(await filterCarbonEmissionData());
         console.log('Populate the emissions table');
 
         await db.setCollection('endangered_animals');
-        await db.createMany(await filterEndangeredSpeciesData);
+        await db.createMany(await filterEndangeredSpeciesData());
         console.log('Populate the endangered_species table');
     }
     catch(e){
