@@ -46,7 +46,7 @@ emissionRouter.get('/:country', (req, res) => {
 // filter by year
 emissionRouter.get('/year/:year', (req, res) => {
   const { year } = req.params;
-  const results = emissions.filter(e => e.year === parseInt(year));
+  const results = emissions.filter(e => e.year === year);
 
   if (results.length === 0) {
     return res.status(404).json({ error: 'No Year Matching' });
