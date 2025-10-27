@@ -62,11 +62,38 @@ build-frontend:
     paths:
       - metro-client/build
 
+install:
+  stage: build
+  script:
+    # Tell npm to cache modules in ./.npm (default is ~/.npm but when running a script
+    # in GitLab CI we need to keep everything is the project root)
+    # npm ci stands for "clean install" and it relies on package-lock.json. 
+    # It is often used in automation to
+    # make sure we create a reproducible testing environment (no stale dependencies from previous jobs)
+    # The --prefer-offline option makes npm avoid fetching a module from the package repository
+    # unless it's missing from the cache
+    # --cache designates a directory to store compressed packages in ./.npm to avoid downloading them again
+    # whereas node_modules is where the extracted package source code is stored
+    - npm ci --cache .npm --prefer-offline
+  # Cache modules in between jobs to avoid re-downloading them
+  # https://docs.gitlab.com/ee/ci/caching/#cache-nodejs-dependencies
+  cache:  
+    # Look up the cache by the commit ref (i.e. only jobs for same commit share cache)
+    key: $CI_COMMIT_REF_SLUG
+    paths:
+      # The path to cache
+      - .npm/
+  # set `node_modules` as an artifact so that the test job can use it
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - node_modules/
+
 test:
   stage: test
   dependencies:
-    - mocha
-    - chai
+    - install
   script:
     - cd Server/test npm run test
 
