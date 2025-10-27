@@ -1,56 +1,12 @@
 import express from 'express';
-// import { db } from '../db/db.js';
+import { readDataset } from '../utils/read-db.js'
 export const router = express.Router();
 
-const animalData = [
-  {
-    '_id': '68ff87c6bfce5041bb9a564f',
-    'speciesName': 'Cricetus cricetus',
-    'year': '2016',
-    'longitude': '17.08332',
-    'latitude': '47.91543'
-  },
-  {
-    '_id': '68ff87c6bfce5041bb9a5650',
-    'speciesName': 'Gymnobelideus leadbeateri',
-    'year': '2016',
-    'longitude': '146.11766',
-    'latitude': '-37.68009'
-  },
-  {
-    '_id': '68ff87c6bfce5041bb9a5651',
-    'speciesName': 'Gymnobelideus leadbeateri',
-    'year': '2016',
-    'longitude': '145.80496',
-    'latitude': '-37.78843'
-  },
-  {
-    '_id': '68ff87c6bfce5041bb9a5652',
-    'speciesName': 'Gymnobelideus leadbeateri',
-    'year': '2015',
-    'longitude': '145.87726',
-    'latitude': '-37.81905'
-  },
-];
+const animalData = await readDataset('endangered_animals');
 
-// async function readEndangeredAnimalDataset(){
-//     try{
-//         await db.connect('WebDevProject');
-//         console.log('Connected to the database');
-
-//         await db.setCollection('endangered_animals');
-//         const data = db.readAll()
-//         return data;
-//     }
-//     catch(e){
-//         console.error('Could not read the database');
-//         console.dir(e);
-//     }
-// }
-
-// const animalData = await readEndangeredAnimalDataset();
-
-// Get all the data values
+/***
+ * Returns all the entries in the endangered_animals collection
+ */
 router.get('/', (req, res) => {
   const year = req.query.year;
   const speciesName = req.query.speciesName;
@@ -67,7 +23,9 @@ router.get('/', (req, res) => {
   res.json(results); 
 });
 
-// Filter data by year
+/***
+ * Returns all the species based on the year parameter
+ */
 router.get('/year/:year', (req, res) => {
   const { year } = req.params;
   const results = animalData.filter(r => r.year === year);
@@ -79,6 +37,9 @@ router.get('/year/:year', (req, res) => {
   res.json(results);
 });
 
+/***
+ * Returns all the species based on the name parameter
+ */
 router.get('/speciesName/:speciesName', (req, res) => {
   const { speciesName } = req.params;
   const results = animalData.filter(r => r.speciesName === speciesName);
