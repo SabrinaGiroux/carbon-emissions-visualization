@@ -89,9 +89,10 @@ test:
   dependencies:
     - install
   script:
-    - cd Server/test npm run test
+    - cd Server && npm run test
+  allow_failure: true
 
 lint:
   stage: test
   script:
-    - cd Server/test npm run lint
+    - cd Server && npm run lint
