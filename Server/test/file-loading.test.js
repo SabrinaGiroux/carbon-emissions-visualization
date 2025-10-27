@@ -50,4 +50,9 @@ describe("File Loading", () => {
     // https://stackoverflow.com/questions/49970551/test-async-function-to-throw-with-mocha
     await expect(processCSV("data/mock.txt")).to.be.rejectedWith("Data was not properly formatted as a csv file!");
   });
+
+  it('should throw exception since path does not exist', async () => {
+    await expect(processCSV("mock.cst")).to.be.rejectedWith();
+  });
+  
 });
