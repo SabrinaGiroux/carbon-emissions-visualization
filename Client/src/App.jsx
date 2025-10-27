@@ -1,15 +1,28 @@
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/earth-icon.svg'
+import ClientDisplay from './ClientDisplay.jsx';
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  // this below is just for the stub to display
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    // this is only for display purpose
+    fetch('/api/emission') 
+      .then(res => res.json())
+      .then(json => setData(json))
+      .catch(error => console.error(error));
+  }, []);
 
   return (
-    <>
-
-    </>
+    <div>
+      {/* the below name is tempo */}
+      <h1>Environment App</h1>
+      <ClientDisplay data={data} />
+    </div>
   )
 }
 
