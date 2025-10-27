@@ -1,4 +1,5 @@
 import { processCSV } from './fileloader.js';
+import db from '../db/db.js'
 
 /***
  * @return endangered_species_data
@@ -47,5 +48,27 @@ async function filterCarbonEmissionData(){
     return emission_by_sector_data;
 }
 
-console.log(await filterEndangeredSpeciesData());
-console.log(await filterCarbonEmissionData());
+// console.log(await filterEndangeredSpeciesData());
+// console.log(await filterCarbonEmissionData());
+
+async function populateTheDataStore(){
+    try{
+        await db.connect('DawsonDatabase');
+        const emission_by_sector_entries = await db.createMany(await filterCarbonEmissionData);
+        const endangered_species_entries = await db.createMany(await filterEndangeredSpeciesData);
+        console.log(`[Number of entries] Emission By Sector: ${emission_by_sector_entries}`);
+        console.log(`[Number of entries] Endangered Species: ${endangered_species_entries}`);
+    }
+    catch(e){
+        console.error('Could not populate the database');
+        console.dir(e);
+    }
+    finally{
+        if(db){
+            db.close();
+        }
+        process.exit();
+    }
+}
+
+await populateTheDataStore();
