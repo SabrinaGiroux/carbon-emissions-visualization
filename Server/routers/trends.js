@@ -1,10 +1,18 @@
 import express from 'express';
+<<<<<<< HEAD
 import { db } from '../db/db.js'
 
 
 const router = express.Router();
 
 router.get('/', (req, res) => {
+=======
+
+const router = express.Router();
+
+
+router.get('/', async (req, res) => {
+>>>>>>> 9ec0ee4 (add stub route for "/api/trends")
   // get possible query strings for filtering
   const { year, country } = req.query;
 
@@ -19,6 +27,7 @@ router.get('/', (req, res) => {
   throw Error("route not yet implemented")
 });
 
+<<<<<<< HEAD
 router.get('/summary', (req, res) => {
   // get trends data and return info such as highest/lowest correlation between emissions and endangered animals found
 
@@ -46,5 +55,7 @@ async function getTrendsFromDatabase(){
   }
 }
 
+=======
+>>>>>>> 9ec0ee4 (add stub route for "/api/trends")
 
 export default router;
