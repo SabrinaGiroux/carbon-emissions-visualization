@@ -16,7 +16,10 @@ export default function ClientDisplay({ data }) {
       <h2>Display Stub Client</h2>
       <ul>
         {data.map((object, index) => (
-          <li key={index}>{JSON.stringify(object)}</li>
+          <li key={index}>
+            {/* this is universal for now */}
+            {JSON.stringify(object)}
+          </li>
         ))}
       </ul>
     </div>

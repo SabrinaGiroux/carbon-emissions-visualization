@@ -8,7 +8,7 @@ const emissions = [
   { country: 'Burkina Faso', year: 2013, total_emissions: 11.79 },
   { country: 'Belarus', year: 2013, total_emissions: 57.2 },
   { country: 'France', year: 2006, total_emissions: 307.75 },
-  { country: 'Mexico', year: '2002', total_emissions: 408.32 }
+  { country: 'Mexico', year: 2002, total_emissions: 408.32 }
 ];
 
 
@@ -37,6 +37,19 @@ emissionRouter.get('/:country', (req, res) => {
 
   if (results.length === 0) {
     return res.status(404).json({ error: 'No Country Matching' });
+  }
+
+  res.json(results);
+});
+
+
+// filter by year
+emissionRouter.get('/year/:year', (req, res) => {
+  const { year } = req.params;
+  const results = emissions.filter(e => e.year === parseInt(year));
+
+  if (results.length === 0) {
+    return res.status(404).json({ error: 'No Year Matching' });
   }
 
   res.json(results);
