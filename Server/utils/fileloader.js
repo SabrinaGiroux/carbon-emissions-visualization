@@ -10,11 +10,11 @@ import fs from 'node:fs/promises';
 export async function processCSV(filePath, separator = ','){
   const content = await fs.readFile(filePath, 'utf8');
 
-  if (filePath.split(".")[1] !== "csv"){
-    throw Error("Data was not properly formatted as a csv file!")
+  if (filePath.split('.')[1] !== 'csv'){
+    throw Error('Data was not properly formatted as a csv file!');
   }
   
-  const lines = content.split("\n");
+  const lines = content.split('\n');
 
   const headers = lines[0].split(separator);
 
@@ -25,8 +25,8 @@ export async function processCSV(filePath, separator = ','){
     // Create object by mapping header to value
     const obj = {};
     headers.map((header, index)=>{
-      obj[header.trim()] = values[index].trim() ?? "null";
-    })
+      obj[header.trim()] = values[index].trim() ?? 'null';
+    });
 
     return obj;
   } 
