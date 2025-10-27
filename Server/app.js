@@ -9,14 +9,14 @@ const app = express();
 //enable JSON parsing for all routes
 app.use(express.json());
 
-//trends route
-app.use('/api/trends', trendsRouter);
-
 //emission route
 app.use('/api/emission', emissionRouter);
 
 // Animal route
 app.use('/api/endangered_animal', router);
+
+//trends route
+app.use('/api/trends', trendsRouter);
  
 ///other routes
 app.use(express.static('public'));

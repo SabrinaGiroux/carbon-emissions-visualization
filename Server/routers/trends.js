@@ -1,7 +1,8 @@
 import express from 'express';
+import { db } from '../db/db.js'
+
 
 const router = express.Router();
-
 
 router.get('/', (req, res) => {
   // get possible query strings for filtering
@@ -29,6 +30,21 @@ router.get('/speciesId', (req, res) => {
 
   throw Error("route not yet implemented")
 })
+
+async function getTrendsFromDatabase(){
+  try {
+    
+    await db.connect("WebDevProject");
+    await setCollection("trends");
+
+    const trendsData = db.readAll()
+
+    return trendsData;
+  }
+  catch {
+
+  }
+}
 
 
 export default router;
