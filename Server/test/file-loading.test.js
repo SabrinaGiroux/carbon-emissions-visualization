@@ -2,6 +2,9 @@ import * as chai from 'chai';
 const expect = chai.expect;
 import * as sinon from 'sinon';
 import fs from 'node:fs/promises';
+import chaiAsPromised from 'chai-as-promised';
+chai.use(chaiAsPromised);
+
 
 import { processCSV } from "../utils/fileloader.js"
 
@@ -22,6 +25,10 @@ describe("File Loading", () => {
 
     fileReadStub
       .withArgs('data/mock.txt')
+      .resolves('this is a normal text with no data')
+
+    fileReadStub
+      .withArgs("mock.cst")
       .throws()
   });
 
@@ -37,5 +44,10 @@ describe("File Loading", () => {
   
     )
   });
-  
+
+  it('should throw exception since data is not properly formatted', async () => {
+    // Used this to figure out how to intercept errors:
+    // https://stackoverflow.com/questions/49970551/test-async-function-to-throw-with-mocha
+    await expect(processCSV("data/mock.txt")).to.be.rejectedWith("Data was not properly formatted as a csv file!");
+  });
 });
