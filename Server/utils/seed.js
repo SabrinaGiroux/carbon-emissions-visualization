@@ -6,7 +6,7 @@ import { db } from '../db/db.js'
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterEndangeredSpeciesData(){
-    let endangered_species_data = await processCSV('data/gbif_endangered_wildlife.csv', '\t');
+    let endangered_species_data = await processCSV('Server/data/gbif_endangered_wildlife.csv', '\t');
     endangered_species_data = endangered_species_data.
         map(f => ({
             species_name: f.species,
@@ -21,7 +21,8 @@ export async function filterEndangeredSpeciesData(){
             f.latitude !== null &&
             f.longitude !== null
         )
-    return endangered_species_data;
+        .slice(1);
+    return JSON.stringify(endangered_species_data);
 }
 
 /***
@@ -29,7 +30,7 @@ export async function filterEndangeredSpeciesData(){
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterCarbonEmissionData(){
-    let emission_by_sector_data = await processCSV('data/CO2emissionsbysector(CAIT, 2020).csv');
+    let emission_by_sector_data = await processCSV('Server/data/CO2emissionsbysector(CAIT, 2020).csv');
     emission_by_sector_data = emission_by_sector_data.
         map(f => ({
             country: f.Entity,
@@ -43,22 +44,28 @@ export async function filterCarbonEmissionData(){
             f.year !== null &&
             f.total_emission !== null
         )
-    return emission_by_sector_data;
+        .slice(1);
+    return JSON.stringify(emission_by_sector_data);
 }
 
-// console.log(await filterEndangeredSpeciesData());
-// console.log(await filterCarbonEmissionData());
+console.log(await filterEndangeredSpeciesData());
+console.log(await filterCarbonEmissionData());
 
 /***
  * Populates the db by creating two entities 
  */
 async function populateTheDataStore(){
     try{
-        await db.connect('DawsonDatabase');
-        const emission_by_sector_entries = await db.createMany(await filterCarbonEmissionData);
-        const endangered_species_entries = await db.createMany(await filterEndangeredSpeciesData);
-        console.log(`[Number of entries] Emission By Sector: ${emission_by_sector_entries}`);
-        console.log(`[Number of entries] Endangered Species: ${endangered_species_entries}`);
+        await db.connect('WebDevProject');
+        console.log('Connected to the database');
+
+        await db.setCollection('emissions');
+        await db.createMany(await filterCarbonEmissionData);
+        console.log('Populate the emissions table');
+
+        await db.setCollection('endangered_animals');
+        await db.createMany(await filterEndangeredSpeciesData);
+        console.log('Populate the endangered_species table');
     }
     catch(e){
         console.error('Could not populate the database');
