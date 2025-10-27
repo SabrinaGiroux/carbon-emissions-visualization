@@ -64,9 +64,9 @@ build-frontend:
 
 test:
   stage: test
-  dependencies:
-    - mocha
-    - chai
+  # dependencies:
+  #   - mocha
+  #   - chai
   script:
     - cd Server/test npm run test
 
