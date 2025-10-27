@@ -1,39 +1,38 @@
 import express from 'express';
-import { db } from '../db/db.js'
 export const router = express.Router();
 
 const animalData = [
-    {
-        species_name: 'Moose',
-        year: 2025,
-        longitude: -106.346771,
-        latitude: 56.130366
-    },
-    {
-        species_name: 'Beaver',
-        year: 2025,
-        longitude: -106.346771,
-        latitude: 56.130366
-    },
-    {
-        species_name: 'Grizzly Bear',
-        year: 2025,
-        longitude: -106.346771,
-        latitude: 56.130366
-    },
-    {
-        species_name: 'Caribou',
-        year: 2025,
-        longitude: -106.346771,
-        latitude: 56.130366
-    },
-    {
-        species_name: 'Canada Lynx',
-        year: 2025,
-        longitude: -106.346771,
-        latitude: 56.130366
-    }
-]
+  {
+    speciesName: 'Moose',
+    year: 2025,
+    longitude: -106.346771,
+    latitude: 56.130366
+  },
+  {
+    speciesName: 'Beaver',
+    year: 2025,
+    longitude: -106.346771,
+    latitude: 56.130366
+  },
+  {
+    speciesName: 'Grizzly Bear',
+    year: 2025,
+    longitude: -106.346771,
+    latitude: 56.130366
+  },
+  {
+    speciesName: 'Caribou',
+    year: 2025,
+    longitude: -106.346771,
+    latitude: 56.130366
+  },
+  {
+    speciesName: 'Canada Lynx',
+    year: 2025,
+    longitude: -106.346771,
+    latitude: 56.130366
+  }
+];
 
 // async function readEndangeredAnimalDataset(){
 //     try{
@@ -52,18 +51,20 @@ const animalData = [
 
 // const animalData = await readEndangeredAnimalDataset();
 
+// Get all the data values
 router.get('/', (req, res) => {
-    const year = req.query.year;
-    let results = animalData;    
-    if (year){
-        results = results.filter(r => r.year === year);
-    }
-    res.json(results); 
-})
+  const year = req.query.year;
+  let results = animalData;    
+  if (year){
+    results = results.filter(r => r.year === year);
+  }
+  res.json(results); 
+});
 
+// Filter data by year
 router.get('/:year', (req, res) => {
   const { year } = req.params;
-  const results = animalData.filter(r => e.year === year);
+  const results = animalData.filter(r => r.year === year);
 
   if (results.length === 0) {
     return res.status(404).json({ error: 'No data was documented for the selected year' });

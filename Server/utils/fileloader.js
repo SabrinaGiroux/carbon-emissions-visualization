@@ -7,9 +7,9 @@ import fs from 'node:fs/promises';
  * @param {string} filePath 
  * @returns {Promise{Object[]}} 
  */
-export async function processCSV(filePath, separator=","){
+export async function processCSV(filePath, separator = ','){
   const content = await fs.readFile(filePath, 'utf8');
-  const lines = content.split("\n");
+  const lines = content.split('\n');
 
   const headers = lines[0].split(separator);
 
@@ -21,11 +21,11 @@ export async function processCSV(filePath, separator=","){
     const obj = {};
     headers.map((header, index)=>{
       obj[header] = values[index] ?? null;
-    })
+    });
 
     return obj;
-    } 
-  )
+  } 
+  );
 
   return dataArray;
 }

@@ -12,7 +12,7 @@ app.use(express.json());
 app.use('/api/emission', emissionRouter);
 
 // Animal route
-app.use('/api/endangered_animal', router)
+app.use('/api/endangered_animal', router);
  
 ///other routes
 app.use(express.static('public'));

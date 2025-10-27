@@ -73,3 +73,6 @@ node --watch api.mjs
 ```
 npm run dev
 ```
+
+## Credits
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors
