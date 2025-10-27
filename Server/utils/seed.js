@@ -1,5 +1,5 @@
 import { processCSV } from './fileloader.js';
-import db from '../db/db.js'
+import { db } from '../db/db.js'
 
 /***
  * @return endangered_species_data
