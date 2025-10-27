@@ -51,6 +51,9 @@ async function filterCarbonEmissionData(){
 // console.log(await filterEndangeredSpeciesData());
 // console.log(await filterCarbonEmissionData());
 
+/***
+ * Populates the db by creating two entities 
+ */
 async function populateTheDataStore(){
     try{
         await db.connect('DawsonDatabase');
