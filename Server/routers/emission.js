@@ -17,7 +17,6 @@ import express from 'express';
 // factory function
 export default function createEmissionRouter(readDataset) {
   const emissionRouter = express.Router();
-  
   //default
   emissionRouter.get('/', async (req, res) => {
 
@@ -32,7 +31,7 @@ export default function createEmissionRouter(readDataset) {
       }
 
       if (year) {
-        results = results.filter(e => e.year === Number(year));
+        results = results.filter(e => e.year === year);
       }
 
       res.json(results);
@@ -68,7 +67,7 @@ export default function createEmissionRouter(readDataset) {
     //   const results = emissions.filter(e => e.year === year);
     try {
       const emissions = await readDataset('emissions');
-      const results = emissions.filter(e => e.year === Number(year));
+      const results = emissions.filter(e => e.year === year);
       if (results.length === 0) {
         return res.status(404).json({ error: 'No Year Matching' });
       }

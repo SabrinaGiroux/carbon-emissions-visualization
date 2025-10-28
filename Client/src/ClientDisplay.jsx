@@ -11,6 +11,15 @@ export default function ClientDisplay({ data }) {
     return <p>No data available</p>;
   }
 
+  const ArrayData = data 
+    // check if array
+    ? Array.isArray(data)
+      ? data
+      : [data] 
+    
+    // if empty
+    : [];
+
   return (
     <div>
       <h2>Display Stub Client</h2>

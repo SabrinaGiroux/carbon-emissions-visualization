@@ -13,10 +13,10 @@ const {expect} = chai;
 describe('Test Emission Router', ()=>{
   let app;
   const dbMockEmissions = [
-    { country: 'Canada', year: 1990, totalEmission: 2.91 },
-    { country: 'Mexico', year: 2002, totalEmission: 408.32 },
-    { country: 'France', year: 2002, totalEmission: 307.75 },
-    { country: 'Belarus', year: 2013, totalEmission: 57.2 }
+    { country: 'Canada', year: '1990', totalEmission: 2.91 },
+    { country: 'Mexico', year: '2002', totalEmission: 408.32 },
+    { country: 'France', year: '2002', totalEmission: 307.75 },
+    { country: 'Belarus', year: '2013', totalEmission: 57.2 }
   ];
 
   beforeEach(async () => {
@@ -43,7 +43,7 @@ describe('Test Emission Router', ()=>{
   it('Should filter emissions data by country', async() =>{
     const results = await request(app).get('/api/emission?country=Canada');
     expect(results.status).to.equal(200);
-    expect(results.body).to.deep.equal([{ country: 'Canada', year: 1990, totalEmission: 2.91 }]);
+    expect(results.body).to.deep.equal([{ country: 'Canada', year: '1990', totalEmission: 2.91 }]);
   });
 
   //filter by year
@@ -51,8 +51,8 @@ describe('Test Emission Router', ()=>{
     const results = await request(app).get('/api/emission?year=2002');
     expect(results.status).to.equal(200);
     expect(results.body).to.deep.equal(
-      [{ country: 'Mexico', year: 2002, totalEmission: 408.32 }, 
-        { country: 'France', year: 2002, totalEmission: 307.75 }]);
+      [{ country: 'Mexico', year: '2002', totalEmission: 408.32 }, 
+        { country: 'France', year: '2002', totalEmission: 307.75 }]);
   });
 
 
@@ -60,7 +60,8 @@ describe('Test Emission Router', ()=>{
   it('Should get emissions by country ', async () => {
     const results = await request(app).get('/api/emission/France');
     expect(results.status).to.equal(200);
-    expect(results.body).to.deep.equal([{ country: 'France', year: 2002, totalEmission: 307.75 }]);
+    // eslint-disable-next-line max-len
+    expect(results.body).to.deep.equal([{ country: 'France', year: '2002', totalEmission: 307.75 }]);
   });
 
   // check error for country
@@ -74,7 +75,7 @@ describe('Test Emission Router', ()=>{
   it('Should get emissions by year ', async () => {
     const results = await request(app).get('/api/emission/year/2013');
     expect(results.status).to.equal(200);
-    expect(results.body).to.deep.equal([{ country: 'Belarus', year: 2013, totalEmission: 57.2 }]);
+    expect(results.body).to.deep.equal([{ country: 'Belarus', year: '2013', totalEmission: 57.2 }]);
   });
 
   // check error for year
