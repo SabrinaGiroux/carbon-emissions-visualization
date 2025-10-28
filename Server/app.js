@@ -1,8 +1,9 @@
 import express from 'express';
 // below is temporary
 import trendsRouter from './routers/trends.js';
-import emissionRouter from './routers/emission.js';
+import createEmissionRouter from './routers/emission.js';
 import router from './routers/animals.js';
+import { readDataset } from './utils/read-db.js';
 
 const app = express(); 
 
@@ -10,7 +11,7 @@ const app = express();
 app.use(express.json());
 
 //emission route
-app.use('/api/emission', emissionRouter);
+app.use('/api/emission', createEmissionRouter(readDataset));
 
 // Animal route
 app.use('/api/endangered_animal', router);

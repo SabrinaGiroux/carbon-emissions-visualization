@@ -1,6 +1,6 @@
 // this is a stub with hard coded data for now
 import express from 'express';
-const emissionRouter = express.Router();
+
 
 // temporary commented for test to wrok
 
@@ -16,7 +16,8 @@ const emissionRouter = express.Router();
 
 // factory function
 export default function createEmissionRouter(readDataset) {
-
+  const emissionRouter = express.Router();
+  
   //default
   emissionRouter.get('/', async (req, res) => {
 
