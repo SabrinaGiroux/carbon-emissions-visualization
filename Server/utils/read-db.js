@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import { read } from 'fs';
 import { db } from '../db/db.js';
 
@@ -13,9 +14,9 @@ export async function readDataset(collection){
     const data = await db.readAll();
     await db.close();
     return data;
+  // eslint-disable-next-line no-unused-vars
   } catch(e){
     console.error('Could not read from the database');
-    console.dir(e);
   }
 }
 

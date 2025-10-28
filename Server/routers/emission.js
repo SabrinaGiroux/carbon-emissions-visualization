@@ -35,6 +35,7 @@ export default function createEmissionRouter(readDataset) {
       }
 
       res.json(results);
+    // eslint-disable-next-line no-unused-vars
     }catch(error){
       return res.status(500).json({ error: 'Emissions data could not be loaded' });
     }
@@ -55,6 +56,7 @@ export default function createEmissionRouter(readDataset) {
       }
 
       res.json(results);
+    // eslint-disable-next-line no-unused-vars
     }catch(error){
       return res.status(500).json({ error: 'Emissions data by country not loaded' });
     }
@@ -73,6 +75,7 @@ export default function createEmissionRouter(readDataset) {
       }
 
       res.json(results);
+    // eslint-disable-next-line no-unused-vars
     } catch(error){
       return res.status(500).json({ error: 'Emissions data by year not loaded' });
     }

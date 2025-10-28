@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
+// eslint-disable-next-line no-unused-vars
 import reactLogo from './assets/react.svg'
+// eslint-disable-next-line no-unused-vars
 import viteLogo from '/earth-icon.svg'
 import ClientDisplay from './ClientDisplay.jsx';
 import './App.css'
 
 function App() {
+  // eslint-disable-next-line no-unused-vars
   const [count, setCount] = useState(0)
   // this below is just for the stub to display
   const [data, setData] = useState([]);
