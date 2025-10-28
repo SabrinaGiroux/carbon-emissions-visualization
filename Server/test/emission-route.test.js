@@ -55,4 +55,33 @@ describe('Test Emission Router', ()=>{
       [{ country: 'Mexico', year: 2002, totalEmission: 408.32 }, 
         { country: 'France', year: 2002, totalEmission: 307.75 }]);
   });
+
+
+  //search emissions data by country
+  it('Should get emissions by country ', async () => {
+    const results = await request(app).get('/api/emission/France');
+    expect(results.status).to.equal(200);
+    expect(results.body).to.deep.equal([{ country: 'France', year: 2002, totalEmission: 307.75 }]);
+  });
+
+  // check error for country
+  it('Should return 404 if country not found', async () => {
+    const results = await request(app).get('/api/emission/Italy');
+    expect(results.status).to.equal(404);
+    expect(results.body).to.deep.equal({ error: 'No Country Matching' });
+  });
+
+  //search emission data by year
+  it('Should get emissions by year ', async () => {
+    const results = await request(app).get('/api/emission/year/2013');
+    expect(results.status).to.equal(200);
+    expect(results.body).to.deep.equal([{ country: 'Belarus', year: 2013, totalEmission: 57.2 }]);
+  });
+
+  // check error for year
+  it('Should return 404 if year not found', async () => {
+    const results = await request(app).get('/api/emission/year/2026');
+    expect(results.status).to.equal(404);
+    expect(results.body).to.deep.equal({ error: 'No Year Matching' });
+  });
 });
