@@ -16,3 +16,6 @@ export async function readDataset(collection){
     console.dir(e);
   }
 }
+
+export const myHelper = {readDataset};
+export default myHelper;

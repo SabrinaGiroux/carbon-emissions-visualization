@@ -1,16 +1,18 @@
 import express from 'express';
-import { readDataset } from '../utils/read-db.js';
+import { myHelper } from '../utils/read-db.js';
+// import * as readDb from '../utils/read-db.js'
 export const router = express.Router();
 
-const animalData = await readDataset('endangered_animals');
+// const animalData = await readDataset('endangered_animals');
 
 /***
  * Returns all the entries in the endangered_animals collection
  */
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   const year = req.query.year;
   const speciesName = req.query.speciesName;
 
+  const animalData = await myHelper.readDataset('endangered_animals');
   let results = animalData;    
 
   if(year){
@@ -26,8 +28,9 @@ router.get('/', (req, res) => {
 /***
  * Returns all the species based on the year parameter
  */
-router.get('/year/:year', (req, res) => {
+router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
+  const animalData = await myHelper.readDataset('endangered_animals');
   const results = animalData.filter(r => r.year === year);
 
   if (results.length === 0) {
@@ -40,8 +43,9 @@ router.get('/year/:year', (req, res) => {
 /***
  * Returns all the species based on the name parameter
  */
-router.get('/speciesName/:speciesName', (req, res) => {
+router.get('/speciesName/:speciesName', async (req, res) => {
   const { speciesName } = req.params;
+  const animalData = await myHelper.readDataset('endangered_animals');
   const results = animalData.filter(r => r.speciesName === speciesName);
 
   if (results.length === 0) {
