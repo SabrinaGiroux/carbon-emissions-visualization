@@ -1,12 +1,15 @@
 import express from 'express';
-import chai from 'chai';
+import * as chai from 'chai';
 import sinon from 'sinon';
-import { describe, beforeEach, afterEach } from 'mocha';
+import { describe, beforeEach, afterEach, it } from 'mocha';
 import request from 'supertest';
+import chaiAsPromised from 'chai-as-promised';
 import emissionRouter from '../routers/emission.js';
 import * as db from '../utils/read-db.js';
 
-const expect  = chai.expect;
+chai.use(chaiAsPromised);
+const {expect} = chai.expect;
+
 
 describe('Testing Emission Router', ()=>{
   let app;
@@ -20,8 +23,8 @@ describe('Testing Emission Router', ()=>{
   beforeEach(async () => {
     // prep the stub
     sinon.stub(db, 'readDataset').resolves(dbMockEmissions);
-  
     const emissions = await db.readDataset('emissions');
+  
     app = express();
     app.use('/api/emission', emissionRouter(emissions));
   });
@@ -29,5 +32,13 @@ describe('Testing Emission Router', ()=>{
   afterEach(() => {
     // restore stub
     sinon.restore();
+  });
+
+  //fetch from db emissions
+  it('Should get all emissions', async ()=>{
+    const results = await request(app).get('/api/emission');
+    expect(results.status).to.equal(200);
+    expect(results.body).to.be.an('array');
+    expect(results.body.length).to.equal(dbMockEmissions.length);
   });
 });
