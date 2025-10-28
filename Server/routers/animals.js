@@ -24,7 +24,8 @@ router.get('/', async (req, res) => {
 
     res.json(results);   
   } catch(e){
-    return res.status(500).json({ error: `Server could not load data: ${e}` });
+    console.log(e);
+    return res.status(500).json({ error: `Server could not load data` });
   } 
 });
 
