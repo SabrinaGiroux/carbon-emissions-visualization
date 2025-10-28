@@ -10,7 +10,6 @@ workflow:
     - if: $CI_COMMIT_TAG
   # commit made to the default branch (usually main)
     - if: $CI_COMMIT_BRANCH == 'staging'
-    # - when: always
 
 stages:
   - lint
@@ -90,7 +89,7 @@ test:
     - install
   script:
     - cd Server && npm run test
-  allow_failure: true
+  # allow_failure: true
 
 lint:
   stage: test
