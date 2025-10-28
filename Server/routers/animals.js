@@ -12,17 +12,20 @@ router.get('/', async (req, res) => {
   const year = req.query.year;
   const speciesName = req.query.speciesName;
 
-  const animalData = await myHelper.readDataset('endangered_animals');
-  let results = animalData;    
+  try{
+    const animalData = await myHelper.readDataset('endangered_animals');
+    let results = animalData;
+    if(year){
+      results = results.filter(r => r.year === year);
+    }
+    if(speciesName){
+      results = results.filter(r => r.speciesName === speciesName);
+    }
 
-  if(year){
-    results = results.filter(r => r.year === year);
-  }
-  if(speciesName){
-    results = results.filter(r => r.speciesName === speciesName);
-  }
-
-  res.json(results); 
+    res.json(results);   
+  } catch(e){
+    return res.status(500).json({ error: `Server could not load data: ${e}` });
+  } 
 });
 
 /***

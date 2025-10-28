@@ -8,10 +8,13 @@ chai.use(chaiAsPromised);
 
 import { myHelper } from '../utils/read-db.js';
 import app from '../app.js';
-import { afterEach } from 'node:test';
 
 describe('GET / ', () => {
-  beforeEach(() => {
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('It should return all the entries in the database', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
       [
@@ -31,13 +34,6 @@ describe('GET / ', () => {
         }
       ]
     );
-  });
-
-  afterEach(() => {
-    sinon.restore();
-  });
-
-  it('It should return all the entries in the database', async() => {
     const response = await request(app).get('/api/endangered_animal');
     expect(response.body).to.deep.equal(
       [
@@ -58,5 +54,13 @@ describe('GET / ', () => {
       ]
     );
     expect(response.statusCode).to.equal(200);
+  });
+
+  it('It should return status code 500', async() => {
+    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    // https://sinonjs.org/releases/latest/stubs/
+    readDatasetStub.rejects(new Error('Server Error'));
+    const response = await request(app).get('/api/endangered_animal');
+    expect(response.statusCode).to.equal(500);
   });
 });
