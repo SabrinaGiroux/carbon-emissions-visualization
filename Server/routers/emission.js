@@ -3,36 +3,33 @@ import express from 'express';
 const emissionRouter = express.Router();
 import { readDataset } from '../utils/read-db.js';
 
-// stub hard coded
-const emissions = [
-  { country: 'Canada', year: 1990, totalEmission: 2.91},
-  { country: 'Burkina Faso', year: 2013, totalEmission: 11.79 },
-  { country: 'Belarus', year: 2013, totalEmission: 57.2 },
-  { country: 'France', year: 2006, totalEmission: 307.75 },
-  { country: 'Mexico', year: 2002, totalEmission: 408.32 }
-];
+let emissions = [];
+
+(async () => {
+  try {
+    emissions = await readDataset('emissions');
+  } catch (error) {
+    console.error('Error at emission load:', error);
+  }
+})();
+
 
 
 //default
 emissionRouter.get('/', (req, res) => {
-  try{
-    const { country, year } = req.query;
 
-    let results = emissions;
+  const { country, year } = req.query;
 
-    if (country) {
-      results = results.filter(e => e.country === country);
-    }
+  let results = emissions;
 
-    if (year) {
-      results = results.filter(e => e.year === year);
-    }
-    res.json(results);
-
-  }catch(error){
-    res.status(500).json({ error: 'Failed loading emission data' });
+  if (country) {
+    results = results.filter(e => e.country === country);
   }
 
+  if (year) {
+    results = results.filter(e => e.year === year);
+  }
+  res.json(results);
 
 });
 
