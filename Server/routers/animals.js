@@ -1,5 +1,5 @@
 import express from 'express';
-import { readDataset } from '../utils/read-db.js'
+import { readDataset } from '../utils/read-db.js';
 export const router = express.Router();
 
 const animalData = await readDataset('endangered_animals');
