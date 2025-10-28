@@ -16,7 +16,7 @@ describe('Test Emission Router', ()=>{
   const dbMockEmissions = [
     { country: 'Canada', year: 1990, totalEmission: 2.91 },
     { country: 'Mexico', year: 2002, totalEmission: 408.32 },
-    { country: 'France', year: 2006, totalEmission: 307.75 },
+    { country: 'France', year: 2002, totalEmission: 307.75 },
     { country: 'Belarus', year: 2013, totalEmission: 57.2 }
   ];
 
@@ -38,5 +38,21 @@ describe('Test Emission Router', ()=>{
     const results = await request(app).get('/api/emission');
     expect(results.status).to.equal(200);
     expect(results.body).to.deep.equal(dbMockEmissions);
+  });
+
+  // filter by country
+  it('Should filter emissions data by country', async() =>{
+    const results = await request(app).get('/api/emission?country=Canada');
+    expect(results.status).to.equal(200);
+    expect(results.body).to.deep.equal([{ country: 'Canada', year: 1990, totalEmission: 2.91 }]);
+  });
+
+  //filter by year
+  it('Should filter emissions data by year', async () => {
+    const results = await request(app).get('/api/emission?year=2002');
+    expect(results.status).to.equal(200);
+    expect(results.body).to.deep.equal(
+      [{ country: 'Mexico', year: 2002, totalEmission: 408.32 }, 
+        { country: 'France', year: 2002, totalEmission: 307.75 }]);
   });
 });

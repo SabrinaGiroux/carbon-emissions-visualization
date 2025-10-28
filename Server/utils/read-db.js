@@ -1,3 +1,4 @@
+import { read } from 'fs';
 import { db } from '../db/db.js';
 
 /***
@@ -17,3 +18,8 @@ export async function readDataset(collection){
     console.dir(e);
   }
 }
+
+// for the emission test
+export const emissionReadStub = { readDataset };
+export default emissionReadStub;
+
