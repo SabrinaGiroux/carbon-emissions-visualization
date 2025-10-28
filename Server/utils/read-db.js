@@ -20,3 +20,5 @@ export async function readDataset(collection){
   }
 }
 
+export const myHelper = {readDataset};
+export default myHelper;
