@@ -1,19 +1,24 @@
 import * as chai from 'chai';
 const expect = chai.expect;
-import trendsRouter from '../routers/trends.js'
+import app from '../app.js';
+import request from 'supertest';
 
 
-describe('Trend Route Testing', () => {
+describe('GET /api/trends/', () => {
 
   it('should return all trends in the db', async() => {
-
+    const response = await request(app).get('/api/trends');
+    expect(response.body[0]).to.deep.equal(
+      [{'trendId': 1, 'country': 'france', 'year': 1999, 'emissionChange': '17', 
+        'animalChange': '-23', 'correlation': 0.5}]
+    );
+    expect(response.statusCode).to.equal(200);
   });
 
-  it('should return all trends in country canada', async () => {
+});
 
-  });
-
-  it('should return summary of trends between animals and emissions', async () => {
+describe('GET /api/trends?country=canada', () => {
+  it('should return all trends in canada', async () => {
 
   });
 });
