@@ -18,7 +18,7 @@ let emissions = [];
 //default
 emissionRouter.get('/', (req, res) => {
 
-  const { country, year } = req.query;
+  const { country, year} = req.query;
 
   let results = emissions;
 
@@ -29,6 +29,9 @@ emissionRouter.get('/', (req, res) => {
   if (year) {
     results = results.filter(e => e.year === year);
   }
+
+
+
   res.json(results);
 
 });
