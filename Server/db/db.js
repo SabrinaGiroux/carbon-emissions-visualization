@@ -1,7 +1,12 @@
 
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile();
+
+try {
+  process.loadEnvFile();
+} catch {
+  console.error('Error: Could not load .env file');
+}
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
