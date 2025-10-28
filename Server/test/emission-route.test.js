@@ -1,11 +1,12 @@
 import express from 'express';
 import chai from 'chai';
 import sinon from 'sinon';
+import { describe, beforeEach, afterEach } from 'mocha';
 import request from 'supertest';
 import emissionRouter from '../routers/emission.js';
 import * as db from '../utils/read-db.js';
 
-const expect  = chai;
+const expect  = chai.expect;
 
 describe('Testing Emission Router', ()=>{
   let app;
