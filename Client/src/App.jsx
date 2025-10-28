@@ -11,8 +11,8 @@ function App() {
 
   useEffect(() => {
     // this is only for display purpose
-    // setting to year = 2001 to limit nb of results shown on screen
-    fetch('/api/emission?year=2001') 
+    // setting to year = 2002 to limit nb of results shown on screen
+    fetch('/api/emission?year=2002') 
       .then(res => res.json())
       .then(json => setData(json))
       .catch(error => console.error(error));

@@ -1,8 +1,6 @@
 // this is a stub with hard coded data for now
 import express from 'express';
 const emissionRouter = express.Router();
-import { readDataset, emissionReadStub  } from '../utils/read-db.js';
-
 
 // temporary commented for test to wrok
 
@@ -16,67 +14,70 @@ import { readDataset, emissionReadStub  } from '../utils/read-db.js';
 //   }
 // })();
 
+// factory function
+export default function createEmissionRouter(readDataset) {
 
+  //default
+  emissionRouter.get('/', async (req, res) => {
 
-//default
-emissionRouter.get('/', async (req, res) => {
+    const { country, year} = req.query;
 
-  const { country, year} = req.query;
+    //   let results = emissions;
+    try{
+      const emissions = await readDataset('emissions');
+      let results = emissions;
+      if (country) {
+        results = results.filter(e => e.country === country);
+      }
 
-  //   let results = emissions;
-  try{
-    const emissions = await emissionReadStub.readDataset('emissions');
-    let results = emissions;
-    if (country) {
-      results = results.filter(e => e.country === country);
+      if (year) {
+        results = results.filter(e => e.year === Number(year));
+      }
+
+      res.json(results);
+    }catch(error){
+      return res.status(500).json({ error: 'Emissions data could not be loaded' });
     }
 
-    if (year) {
-      results = results.filter(e => e.year === Number(year));
+  });
+
+
+  // by country
+  emissionRouter.get('/:country', async (req, res) => {
+    const {country} = req.params;
+    //   const results = emissions.filter(e => e.country === country);
+    try {
+      const emissions = await readDataset('emissions');
+      const results = emissions.filter(e => e.country === country);
+
+      if(results.length === 0){
+        return res.status(404).json({ error: 'No Country Matching' });
+      }
+
+      res.json(results);
+    }catch(error){
+      return res.status(500).json({ error: 'Emissions data by country not loaded' });
     }
-
-    res.json(results);
-  }catch(error){
-    return res.status(500).json({ error: 'Emissions data could not be loaded' });
-  }
-
-});
+  });
 
 
-// by country
-emissionRouter.get('/:country', async (req, res) => {
-  const {country} = req.params;
-  //   const results = emissions.filter(e => e.country === country);
-  try {
-    const emissions = await emissionReadStub.readDataset('emissions');
-    const results = emissions.filter(e => e.country === country);
+  // filter by year
+  emissionRouter.get('/year/:year', async (req, res) => {
+    const { year } = req.params;
+    //   const results = emissions.filter(e => e.year === year);
+    try {
+      const emissions = await readDataset('emissions');
+      const results = emissions.filter(e => e.year === Number(year));
+      if (results.length === 0) {
+        return res.status(404).json({ error: 'No Year Matching' });
+      }
 
-    if(results.length === 0){
-      return res.status(404).json({ error: 'No Country Matching' });
+      res.json(results);
+    } catch(error){
+      return res.status(500).json({ error: 'Emissions data by year not loaded' });
     }
+  });
+  return emissionRouter;
+}
 
-    res.json(results);
-  }catch(error){
-    return res.status(500).json({ error: 'Emissions data by country not loaded' });
-  }
-});
-
-
-// filter by year
-emissionRouter.get('/year/:year', async (req, res) => {
-  const { year } = req.params;
-  //   const results = emissions.filter(e => e.year === year);
-  try {
-    const emissions = await emissionReadStub.readDataset('emissions');
-    const results = emissions.filter(e => e.year === Number(year));
-    if (results.length === 0) {
-      return res.status(404).json({ error: 'No Year Matching' });
-    }
-
-    res.json(results);
-  } catch(error){
-    return res.status(500).json({ error: 'Emissions data by year not loaded' });
-  }
-});
-
-export default emissionRouter;
+// export default emissionRouter;

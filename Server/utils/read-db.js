@@ -19,7 +19,3 @@ export async function readDataset(collection){
   }
 }
 
-// for the emission test
-export const emissionReadStub = { readDataset };
-export default emissionReadStub;
-

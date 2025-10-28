@@ -4,8 +4,7 @@ import sinon from 'sinon';
 import { describe, beforeEach, afterEach, it } from 'mocha';
 import request from 'supertest';
 import chaiAsPromised from 'chai-as-promised';
-import emissionRouter from '../routers/emission.js';
-import { emissionReadStub } from '../utils/read-db.js';
+import createEmissionRouter from '../routers/emission.js';
 
 chai.use(chaiAsPromised);
 const {expect} = chai;
@@ -22,10 +21,10 @@ describe('Test Emission Router', ()=>{
 
   beforeEach(async () => {
     // prep the stub
-    sinon.stub(emissionReadStub, 'readDataset').resolves(dbMockEmissions);
+    const mockReadEmissions = sinon.stub().resolves(dbMockEmissions);
   
     app = express();
-    app.use('/api/emission', emissionRouter);
+    app.use('/api/emission', createEmissionRouter(mockReadEmissions));
   });
 
   afterEach(() => {
