@@ -68,7 +68,7 @@ emissionRouter.get('/year/:year', async (req, res) => {
   //   const results = emissions.filter(e => e.year === year);
   try {
     const emissions = await emissionReadStub.readDataset('emissions');
-    const results = emissions.filter(e => e.year === year);
+    const results = emissions.filter(e => e.year === Number(year));
     if (results.length === 0) {
       return res.status(404).json({ error: 'No Year Matching' });
     }
