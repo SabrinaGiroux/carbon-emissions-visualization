@@ -1,6 +1,7 @@
 // this is a stub with hard coded data for now
 import express from 'express';
 const emissionRouter = express.Router();
+import { readDataset } from '../utils/read-db.js';
 
 // stub hard coded
 const emissions = [
@@ -14,19 +15,25 @@ const emissions = [
 
 //default
 emissionRouter.get('/', (req, res) => {
-  const { country, year } = req.query;
+  try{
+    const { country, year } = req.query;
 
-  let results = emissions;
+    let results = emissions;
 
-  if (country) {
-    results = results.filter(e => e.country === country);
+    if (country) {
+      results = results.filter(e => e.country === country);
+    }
+
+    if (year) {
+      results = results.filter(e => e.year === year);
+    }
+    res.json(results);
+
+  }catch(error){
+    res.status(500).json({ error: 'Failed loading emission data' });
   }
 
-  if (year) {
-    results = results.filter(e => e.year === year);
-  }
 
-  res.json(results);
 });
 
 

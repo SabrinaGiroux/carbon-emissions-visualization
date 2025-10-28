@@ -9,7 +9,8 @@ export async function readDataset(collection){
   try{
     await db.connect('WebDevProject');
     await db.setCollection(collection);
-    const data = db.readAll();
+    const data = await db.readAll();
+    await db.close();
     return data;
   } catch(e){
     console.error('Could not read from the database');
