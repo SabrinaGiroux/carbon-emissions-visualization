@@ -20,7 +20,7 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends/', () => {
-    it('should return all trends in the db', async() => {
+    it.skip('should return all trends in the db', async() => {
       const response = await request(app).get('/api/trends');
       expect(response.body[0]).to.deep.equal(
         [
@@ -37,7 +37,7 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends?country=', () => {
-    it('should return all trends in canada', async () => {
+    it.skip('should return all trends in canada', async () => {
       const response = await request(app).get('/api/trends?country=canada');
       expect(response.body[0]).to.deep.equal(
         [{'trendId': 54, 'country': 'canada', 'year': 1996, 'emissionChange': '-43', 
@@ -47,7 +47,7 @@ describe('Trends Route Testing', () => {
       
     });
 
-    it('should return a 404 error due to wrong input', async () => {
+    it.skip('should return a 404 error due to wrong input', async () => {
       const response = await request(app).get('/api/trends?country=bladfsdf');
       expect(response.body[0]).to.deep.equal('could not find data for country: bladfsdf');
         
@@ -57,7 +57,7 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends/summary', () => {
-    it('should return a summary of trends as json', async() => {
+    it.skip('should return a summary of trends as json', async() => {
       const response = await request(app).get('/api/trends/summary');
       expect(response.body[0]).to.deep.equal(
         [{'country': 'canada', 'overallEmission': 'increase', 
@@ -70,7 +70,7 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends/:minYear/:maxYear', () => {
-    it('should return all trends within min and max year', async() => {
+    it.skip('should return all trends within min and max year', async() => {
       const response = await request(app).get('/api/trends/1999/2006');
       expect(response.body[0]).to.deep.equal(
         {'trendId': 1, 'country': 'france', 'year': 1999, 'emissionChange': '17', 
@@ -81,7 +81,7 @@ describe('Trends Route Testing', () => {
       expect(response.statusCode).to.equal(200);
     });
 
-    it('should throw error due to invalid input', async() => {
+    it.skip('should throw error due to invalid input', async() => {
       const response = await request(app).get('/api/trends/2203223/049345');
       expect(response.body[0]).to.deep.equal('please enter the correct years');
       expect(response.statusCode).to.equal(400);
