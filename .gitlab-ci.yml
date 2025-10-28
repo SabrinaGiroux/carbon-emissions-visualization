@@ -39,7 +39,7 @@ lint-server:
   stage: lint 
   script:
     - cd Server && ./node_modules/eslint/bin/eslint.js --ext js,jsx,mjs,cjs . 
-  allow_failure: false
+  # allow_failure: false
 
 build-frontend:
   stage: build
