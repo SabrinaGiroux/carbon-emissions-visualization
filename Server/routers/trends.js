@@ -51,6 +51,7 @@ router.get('/:minYear/:maxYear', (req, res) => {
 
   if (minYear < 1990 || maxYear > 2016 || minYear > maxYear){
     res.status(400).send('please enter the correct years');
+    return;
 
   }
   res.status(501).send('route not yet implemented!');
