@@ -58,9 +58,9 @@ describe('Test Emission Router', ()=>{
     const results = await request(app).get('/api/emission/France');
     expect(results.status).to.equal(200);
 
-    // check a first one
-    expect(results.body).to.be.an('array');
-    expect(results.body[0]).to.have.property('country', 'France');
+    results.body.forEach(item => {
+      expect(item.country).to.equal('France');
+    });
   });
 
   // check error for country
@@ -73,8 +73,9 @@ describe('Test Emission Router', ()=>{
   //search emission data by year
   it('Should get emissions by year ', async () => {
     const results = await request(app).get('/api/emission/year/2013');
-    expect(results.body).to.be.an('array');
-    expect(results.body[0]).to.have.property('year', '2013');
+    results.body.forEach(item => {
+      expect(item.year).to.equal('2013');
+    });
   });
 
   // check error for year
