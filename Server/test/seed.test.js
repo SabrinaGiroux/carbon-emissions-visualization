@@ -116,9 +116,9 @@ describe('Populate the DB', () => {
 
   // Verifies that the db is populated
   it('Should populate the endangered animal collection', async() => {
-    const databaseCreateManySpy = sinon.stub(db, 'createMany');
+    const databaseCreateManyStub = sinon.stub(db, 'createMany');
     await myHelper.populateTheDataStore();        
-    expect(databaseCreateManySpy.callCount).to.equal(2);
+    expect(databaseCreateManyStub.callCount).to.equal(2);
   });
 
   // Verifies that the db is closed at the end
