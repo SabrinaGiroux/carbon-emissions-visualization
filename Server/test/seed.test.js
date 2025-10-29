@@ -91,10 +91,8 @@ describe('Populate the DB', () => {
 
     const databaseSetCollectionStub = sinon.stub(db, 'setCollection');
     databaseSetCollectionStub.
-      withArgs('endangered_animals').
       resolves('endangered_animals');
     databaseSetCollectionStub.
-      withArgs('emissions').
       resolves('emissions');
 
     databaseCloseStub = sinon.stub(db, 'close');
