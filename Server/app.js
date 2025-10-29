@@ -16,11 +16,11 @@ app.use('/api/emission', createEmissionRouter(readDataset));
 // Animal route
 app.use('/api/endangered_animal', router);
 
-//trends route
+//trends routes
 app.use('/api/trends', trendsRouter);
  
 ///other routes
-app.use(express.static('public'));
+app.use(express.static('Client/dist'));
 
 app.use((req, res) => {
   res.status(404).send('Page not found');
