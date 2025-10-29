@@ -53,7 +53,7 @@ export async function filterCarbonEmissionData() {
 /***
  * Populates the db by creating two entities 
  */
-async function populateTheDataStore() {
+export async function populateTheDataStore() {
   try {
     await db.connect('WebDevProject');
     console.log('Connected to the database');
@@ -76,4 +76,7 @@ async function populateTheDataStore() {
   }
 }
 
-await populateTheDataStore();
+// await populateTheDataStore();
+
+export const myHelper = {filterEndangeredSpeciesData};
+export default myHelper;
