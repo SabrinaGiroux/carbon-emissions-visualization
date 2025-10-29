@@ -76,7 +76,7 @@ export async function populateTheDataStore() {
   }
 }
 
-// await populateTheDataStore();
+await populateTheDataStore();
 
 export const myHelper = {filterEndangeredSpeciesData, filterCarbonEmissionData, populateTheDataStore};
 export default myHelper;

@@ -39,6 +39,9 @@ describe('Filter Data', () => {
 });
 
 describe('Populate the DB', () => {
+  let databaseConnectStub = '';
+  let databaseCloseStub = '';
+
   beforeEach(() => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
@@ -80,7 +83,7 @@ describe('Populate the DB', () => {
         }]
       );
         
-    const databaseConnectStub = sinon.stub(db, 'connect');
+    databaseConnectStub = sinon.stub(db, 'connect');
     databaseConnectStub.resolves();
 
     const databaseSetCollectionStub = sinon.stub(db, 'setCollection');
@@ -91,7 +94,7 @@ describe('Populate the DB', () => {
         .withArgs('emissions')
         .resolves('emissions');
 
-    const databaseCloseStub = sinon.stub(db, 'close');
+    databaseCloseStub = sinon.stub(db, 'close');
     databaseCloseStub.resolves();
 
     const exitStub = sinon.stub(process, 'exit');
@@ -102,29 +105,20 @@ describe('Populate the DB', () => {
     sinon.restore();
   });
 
-  it('Should populate the endangered animal collectio', async() => {
-    const databaseCreateManySpy = sinon.spy(db, 'createMany');
-    await myHelper.populateTheDataStore();
+  it('Should connect to the db once', async() => {
+    await myHelper.populateTheDataStore(); 
+    expect(databaseConnectStub.callCount).to.equal(1);
+  })
 
-    // databaseCreateManyStub.resolves(
-    //     [
-    //         {
-    //         '_id': '68ff87c6bfce5041bb9a564f',
-    //         'speciesName': 'Cricetus cricetus',
-    //         'year': '2016',
-    //         'longitude': '17.08332',
-    //         'latitude': '47.91543'
-    //         },
-    //         {
-    //         '_id': '68ff87c6bfce5041bb9a5650',
-    //         'speciesName': 'Gymnobelideus leadbeateri',
-    //         'year': '2015',
-    //         'longitude': '146.11766',
-    //         'latitude': '-37.68009'
-    //         }
-    //     ]
-    // );
-        
+  it('Should populate the endangered animal collection', async() => {
+    const databaseCreateManySpy = sinon.stub(db, 'createMany');
+    await myHelper.populateTheDataStore();        
     expect(databaseCreateManySpy.callCount).to.equal(2);
   });
+
+  it('Should close the db at the end', async() => {
+    await myHelper.populateTheDataStore(); 
+    expect(databaseCloseStub.callCount).to.equal(1);
+  })
+
 });
