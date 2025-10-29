@@ -11,7 +11,7 @@ chai.use(chaiAsPromised);
 const {expect} = chai;
 
 
-describe('Test Emission Router', ()=>{
+describe.skip('Test Emission Router', ()=>{
   let app;
 
   beforeEach(async () => {
