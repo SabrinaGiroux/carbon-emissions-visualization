@@ -7,6 +7,7 @@ const expect = chai.expect;
 chai.use(chaiAsPromised);
 
 import { db } from '../db/db.js';
+import { myHelper } from '../utils/seed.js';
 
 // Verifies if the data is being filtered
 describe('Filter Data', () => {
@@ -15,7 +16,8 @@ describe('Filter Data', () => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
-      resolves('species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\nbear\t 2011\t canada\t-47\t 64');
+      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude
+        bear\t 2011\t canada\t-47\t 64`);
   });
 
   afterEach(() => {
@@ -41,7 +43,7 @@ describe('Populate the DB', () => {
   let databaseCloseStub = '';
 
   // Each stub had to be done twice, as this is the logic of the function
-    // Because we are populating twice, onto different collections
+  // Because we are populating twice, onto different collections
   beforeEach(() => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
@@ -49,7 +51,8 @@ describe('Populate the DB', () => {
       resolves('year, country, Total including LUCF (per capita)\n2011, canada, 64');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
-      resolves('species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\nbear\t 2011\t canada\t-47\t 64');
+      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude
+        bear\t 2011\t canada\t-47\t 64`);
         
     const filterAnimalDataStub = sinon.stub(myHelper, 'filterCarbonEmissionData');
     filterAnimalDataStub.
@@ -87,12 +90,12 @@ describe('Populate the DB', () => {
     databaseConnectStub.resolves();
 
     const databaseSetCollectionStub = sinon.stub(db, 'setCollection');
-    databaseSetCollectionStub
-        .withArgs('endangered_animals')
-        .resolves('endangered_animals');
-    databaseSetCollectionStub
-        .withArgs('emissions')
-        .resolves('emissions');
+    databaseSetCollectionStub.
+      withArgs('endangered_animals').
+      resolves('endangered_animals');
+    databaseSetCollectionStub.
+      withArgs('emissions').
+      resolves('emissions');
 
     databaseCloseStub = sinon.stub(db, 'close');
     databaseCloseStub.resolves();
@@ -109,7 +112,7 @@ describe('Populate the DB', () => {
   it('Should connect to the db once', async() => {
     await myHelper.populateTheDataStore(); 
     expect(databaseConnectStub.callCount).to.equal(1);
-  })
+  });
 
   // Verifies that the db is populated
   it('Should populate the endangered animal collection', async() => {
@@ -122,6 +125,6 @@ describe('Populate the DB', () => {
   it('Should close the db at the end', async() => {
     await myHelper.populateTheDataStore(); 
     expect(databaseCloseStub.callCount).to.equal(1);
-  })
+  });
 
 });
