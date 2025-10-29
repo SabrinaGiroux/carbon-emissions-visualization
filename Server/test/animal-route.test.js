@@ -9,11 +9,13 @@ chai.use(chaiAsPromised);
 import { myHelper } from '../utils/read-db.js';
 import app from '../app.js';
 
+// Checks that all the entries are displayed on the root page
 describe('GET / ', () => {
   afterEach(() => {
     sinon.restore();
   });
 
+  // Valid data
   it('It should return all the entries in the database', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
@@ -56,6 +58,7 @@ describe('GET / ', () => {
     expect(response.statusCode).to.equal(200);
   });
 
+  // Invalid data
   it('It should return status code 500', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     // Server throws an error: https://sinonjs.org/releases/latest/stubs/
@@ -68,11 +71,13 @@ describe('GET / ', () => {
   });
 });
 
+// Checks that all entries related to the year are displayed on the year sub directory
 describe('GET / ', () => {
   afterEach(() => {
     sinon.restore();
   });
 
+  // Valid data
   it('It should return all the entries in the database based on the year', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
@@ -108,6 +113,7 @@ describe('GET / ', () => {
     expect(response.statusCode).to.equal(200);
   });
 
+  // Invalid data
   it('It should return status code 404', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
@@ -136,11 +142,13 @@ describe('GET / ', () => {
   });
 });
 
+// Checks that all entries related to the name are displayed on the year sub directory
 describe('GET / ', () => {
   afterEach(() => {
     sinon.restore();
   });
 
+  // Valid data
   it('It should return all the entries in the database based on the species name', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
@@ -176,6 +184,7 @@ describe('GET / ', () => {
     expect(response.statusCode).to.equal(200);
   });
 
+  // Invalid data
   it('It should return status code 404', async() => {
     const readDatasetStub = sinon.stub(myHelper, 'readDataset');
     readDatasetStub.resolves(
