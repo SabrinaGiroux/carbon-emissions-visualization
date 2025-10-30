@@ -9,10 +9,8 @@ import { db } from '../db/db.js';
  */
 export async function readDataset(collection){
   try{
-    await db.connect('WebDevProject');
     await db.setCollection(collection);
     const data = await db.readAll();
-    await db.close();
     return data;
   // eslint-disable-next-line no-unused-vars
   } catch(e){
