@@ -1,5 +1,23 @@
 import app from '../app.js';
+import { db } from '../db/db.js'
 
-app.listen(3000, () => {
-  console.log(`Server listening on port 3000`);
+// Connect to db before listening
+try {
+  await db.connect('WebDevProject');
+  app.listen(3000, () => {
+    console.log(`Server listening on port 3000`);
+  });
+}
+catch {
+  if (db) {
+     await db.close();
+  }
+}
+
+// Add code to shutdown server
+process.on('SIGTERM', () => {
+  console.debug('SIGTERM signal received: closing HTTP server');
+  server.close(() => {
+    console.debug('HTTP server closed');
+  });
 });
