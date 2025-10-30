@@ -3,12 +3,12 @@ import { readDataset } from '../utils/read-db.js';
 
 const router = express.Router();
 
-const trends = await readDataset('trends');
-
 /** 
  * Gets all trends optionally filtered by year or country
  */
 router.get('/', async (req, res) => {
+  const trends = await readDataset('trends');
+
   const { year, country } = req.query;
   let trendsData = trends;
 
