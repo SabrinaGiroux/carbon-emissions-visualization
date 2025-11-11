@@ -55,10 +55,7 @@ export default function createEmissionRouter(readDataset) {
 
   });
 
-<<<<<<< HEAD
-  // by country
-=======
-
+  
   /**
  * @swagger
  * /api/emission/{country}:
@@ -81,7 +78,7 @@ export default function createEmissionRouter(readDataset) {
  *       404:
  *         description: Error if no matching entries were found
  */
->>>>>>> aaac8c6d100630139d8b191b57820a302db05303
+
   emissionRouter.get('/:country', async (req, res) => {
     const {country} = req.params;
     //   const results = emissions.filter(e => e.country === country);
