@@ -34,7 +34,11 @@ router.get('/logYear', async (req, res) => {
   try{
     const logYear = await myHelper.readDataset('endangered_animals');
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
-    const uniqueYears = new Set(logYear.map((animal) => animal.year));
+    // https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
+    const uniqueYears = [...new Set(logYear
+      .map((animal) => Number(animal.year))
+      .filter((year) => !isNaN(year)))]
+      .sort((a, b) => a - b);
     res.json(uniqueYears);
   } catch(e){
     console.log(e);

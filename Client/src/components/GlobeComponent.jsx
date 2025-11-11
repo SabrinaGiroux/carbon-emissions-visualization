@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Globe from 'react-globe.gl';
+import { EndangeredAnimalsLocation } from './GlobeMarkers'; 
 
 const GlobeComponent = () => {
   return (
@@ -7,6 +8,7 @@ const GlobeComponent = () => {
       <Globe
         globeImageUrl='//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
       />
+      <EndangeredAnimalsLocation/>
     </div>
   );
 };
