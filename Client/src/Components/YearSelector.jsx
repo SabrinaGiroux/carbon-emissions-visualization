@@ -2,48 +2,48 @@
 // TODO: refactor logic to backend, for now keep it
 import React, { useState, useEffect } from 'react';
 
-export default function YearSelector({ country, onYearChange, selectedYear }) {
-  const [availableYears, setAvailableYears] = useState([]);
+export default function YearSelector({ onYearChange, selectedYear, availableYears }) {
+//   const [availableYears, setAvailableYears] = useState([]);
 
   // Fetch available years for country 
-  useEffect(() => {
-    if (!country) {
-      setAvailableYears([]);
-      return;
-    }
+//   useEffect(() => {
+//     if (!country) {
+//       setAvailableYears([]);
+//       return;
+//     }
 
-    const fetchYears = async () => {
-      try {
-        const response = await fetch(`/api/emission/${encodeURIComponent(country)}/years`);
-        const years = await response.json();
-        setAvailableYears(years);
+//     const fetchYears = async () => {
+//       try {
+//         const response = await fetch(`/api/emission/${encodeURIComponent(country)}/years`);
+//         const years = await response.json();
+//         setAvailableYears(years);
         
-        // select recent year as defeault
-        if (years.length > 0 && !selectedYear) {
-          onYearChange(years[years.length - 1]);
-        }
+//         // select recent year as defeault
+//         if (years.length > 0 && !selectedYear) {
+//           onYearChange(years[years.length - 1]);
+//         }
 
-      } catch (error) {
-        setAvailableYears([]);
-      }
-    };
+//       } catch (error) {
+//         setAvailableYears([]);
+//       }
+//     };
 
-    fetchYears();
-  }, [country, onYearChange, selectedYear]);
+//     fetchYears();
+//   }, [country, onYearChange, selectedYear]);
 
-  if (!country || availableYears.length === 0) {
-    return null;
-  }
+//   if (!country || availableYears.length === 0) {
+//     return null;
+//   }
 
   return (
     <div className="year-selector-emission">
       <label>
-        Select Year for {country}: 
+        Select Year: 
         <select 
-          value={selectedYear || ''} 
+          value={selectedYear} 
           onChange={(e) => onYearChange(e.target.value)}
         >
-          <option value="">Choose a year</option>
+          <option value="">All years</option>
           {availableYears.map(year => (
             <option key={year} value={year}>{year}</option>
           ))}
