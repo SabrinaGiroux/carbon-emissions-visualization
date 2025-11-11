@@ -30,6 +30,18 @@ router.get('/', async (req, res) => {
   } 
 });
 
+router.get('/logYear', async (req, res) => {
+  try{
+    const logYear = await myHelper.readDataset('endangered_animals');
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+    const uniqueYears = new Set(logYear.map((animal) => animal.year));
+    res.json(uniqueYears);
+  } catch(e){
+    console.log(e);
+    return res.status(500).json({ error: `Server could not load data` });
+  }
+})
+
 /***
  * @param year
  * @return either an array with all the common year or an HTTP status
