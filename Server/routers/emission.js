@@ -5,7 +5,34 @@ import express from 'express';
 // factory function
 export default function createEmissionRouter(readDataset) {
   const emissionRouter = express.Router();
-  //default
+  
+  /**
+ * @swagger
+ * /api/emission:
+ *   get:
+ *     summary: Returns all the entries in the emissions collection
+ *     description: Returns all the entries in the emissions collection
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         required: false
+ *         schema:
+ *           type: integer
+ *       - in: query
+ *         name: country
+ *         required: false
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of emissions.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *          
+ *
+*/
   emissionRouter.get('/', async (req, res) => {
 
     const { country, year } = req.query;

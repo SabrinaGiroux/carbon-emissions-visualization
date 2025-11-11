@@ -3,9 +3,34 @@ import { readDataset } from '../utils/read-db.js';
 
 const router = express.Router();
 
-/** 
- * Gets all trends optionally filtered by year or country
- */
+
+/**
+ * @swagger
+ * /api/trends:
+ *   get:
+ *     summary: Returns all the entries in the trends collection
+ *     description: Returns all the entries in the trends collection
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         required: false
+ *         schema:
+ *           type: integer
+ *       - in: query
+ *         name: country
+ *         required: false
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of trends.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *          
+ *
+*/
 router.get('/', async (req, res) => {
   const trends = await readDataset('trends');
 

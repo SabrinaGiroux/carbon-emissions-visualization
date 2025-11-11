@@ -16,15 +16,21 @@ export const router = express.Router();
  *       - in: query
  *         name: year
  *         required: false
- *         description: Entries with specific year to retrieve
  *         schema:
  *           type: integer
  *       - in: query
  *         name: speciesName
  *         required: false
- *         description: Entries with specific species name to retrieve
  *         schema:
- *           type: integer
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of endangered animals.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *          
  *
 */
 router.get('/', async (req, res) => {
