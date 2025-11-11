@@ -19,36 +19,7 @@ router.get('/', async (req, res) => {
 
   if (country){
     // filter trends by country
-    // send stub/mock data / this will be implemented in phase 3!
-    const mockData = [{
-      'country':'Canada',
-      'year':'1996',
-      'emission':'3',
-      'wildlife': '10',
-      'animalName': 'Eubalaena glacialis'
-    },
-    {
-      'country':'Canada',
-      'year':'2002',
-      'emission':'12',
-      'wildlife': '6',
-      'animalName': 'Eubalaena glacialis'
-    },
-    {
-      'country':'Canada',
-      'year':'2007',
-      'emission':'4',
-      'wildlife': '3',
-      'animalName': 'Eubalaena glacialis'
-    },
-    {'country':'Canada',
-      'year':'2009',
-      'emission':'20',
-      'wildlife': '1',
-      'animalName': 'Eubalaena glacialis'
-    }];
-    res.json(mockData);
-
+    trendsData = trends.filter(() => country === 'Canada');
   }
   res.status(501).send('route not yet implemented!' + trendsData);
 
@@ -67,8 +38,36 @@ router.get('/summary', (req, res) => {
  * Get trends by a specific species to see if some animals 
  * are more affected by emissions
  */
-router.get('/:speciesId', (req, res) => {
-  res.status(501).send('route not yet implemented!');
+router.get('/:speciesName', (req, res) => {
+  // send stub/mock data / this will be implemented in phase 3!
+  const mockData = [{
+    'country':'Canada',
+    'year':'1996',
+    'emission':'3',
+    'wildlife': '10',
+    'animalName': 'Eubalaena glacialis'
+  },
+  {
+    'country':'Canada',
+    'year':'2002',
+    'emission':'12',
+    'wildlife': '6',
+    'animalName': 'Eubalaena glacialis'
+  },
+  {
+    'country':'Canada',
+    'year':'2007',
+    'emission':'4',
+    'wildlife': '3',
+    'animalName': 'Eubalaena glacialis'
+  },
+  {'country':'Canada',
+    'year':'2009',
+    'emission':'20',
+    'wildlife': '1',
+    'animalName': 'Eubalaena glacialis'
+  }];
+  res.json(mockData);
 });
 
 
