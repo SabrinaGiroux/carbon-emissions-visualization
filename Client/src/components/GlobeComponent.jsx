@@ -7,7 +7,13 @@ const markerSvg =
     <circle fill="black" cx="14" cy="14" r="7"></circle>
   </svg>`;
 
+/***
+ * @param endangeredAnimals
+ * @return globe
+ * Creates the globe component which returns markers on the globe for the documented animals at the selected year
+ */
 function GlobeComponent({endangeredAnimals}){
+  // Gets data for the markdown
   const gData = endangeredAnimals.map((e) => ({
     lat: parseFloat(e.latitude),
     lng: parseFloat(e.longitude),
@@ -19,8 +25,11 @@ function GlobeComponent({endangeredAnimals}){
 
   return (
     <div id='globe'>
+      {/* Globe component */}
       <Globe
+      // Design used
         globeImageUrl='//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+        // Displays the markers on the globe
         htmlElementsData={gData}
         htmlElement={d => {
           const el = document.createElement('div');
@@ -31,6 +40,7 @@ function GlobeComponent({endangeredAnimals}){
 
           el.style['pointer-events'] = 'auto';
           el.style.cursor = 'pointer';
+          // When a marker is clicked, the data is shown on the console
           el.onclick = () => console.info(d);
           return el;
         }}

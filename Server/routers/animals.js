@@ -30,6 +30,9 @@ router.get('/', async (req, res) => {
   } 
 });
 
+/***
+ * Returns all the recorded years and filters based on null and duplicated data
+ */
 router.get('/logYear', async (req, res) => {
   try{
     const logYear = await myHelper.readDataset('endangered_animals');

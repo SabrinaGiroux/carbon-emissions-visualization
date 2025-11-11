@@ -1,10 +1,18 @@
 import { useState, useEffect } from 'react';
 import GlobeComponent from './GlobeComponent';
 
+/***
+ * @param years
+ * @param selectedYear
+ * @param onChange
+ * @return dropdown menu
+ * Creates the drop down menu with the fetched years
+ * Set the selected year when the user clicks on any of the options
+ */
 function RecordYearsDropDown({years, selectedYear, onChange}){
     return(
         <div id="years">
-            {'Recorded Year:'}
+            {'Recorded Years: '}
             <select value={selectedYear} onChange={(e) => onChange(e.target.value)}>
                 <option value="">Select a recorded year</option>
                 {years.map((year, index) => 
@@ -17,11 +25,19 @@ function RecordYearsDropDown({years, selectedYear, onChange}){
     );
 }
 
+/***
+ * @return div
+ * Fetches data from the routes and passes them to the needed functions/components
+ */
 export function EndangeredAnimalsLocation(){
+    // Recorded years
     const [years, setYears] = useState([]);
+    // Selected years (dropdown)
     const [selectedYear, setSelectedYear] = useState('');
+    // Endangered species based on the selected year
     const [endangeredAnimals, setEndangeredAnimals] = useState([]);
 
+    // Fetches the years that the data was recorded in
     useEffect(() => {
         fetch('/api/endangered_animal/logYear')
         .then((res) => {
@@ -36,6 +52,7 @@ export function EndangeredAnimalsLocation(){
         .catch((err) => console.error('Error fetching recorded years:', err))
     }, []);
 
+    // Fetches the animals that were observed during the selected year
     useEffect(() => {
         if (!selectedYear){
             return;
