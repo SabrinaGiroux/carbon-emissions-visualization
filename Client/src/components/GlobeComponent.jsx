@@ -12,7 +12,7 @@ const markerSvg =
  * @return globe
  * Creates the globe component which returns markers on the globe for the documented animals at the selected year
  */
-function GlobeComponent({endangeredAnimals}){
+function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
   // Gets data for the markdown
   const gData = endangeredAnimals.map((e) => ({
     lat: parseFloat(e.latitude),
@@ -41,7 +41,7 @@ function GlobeComponent({endangeredAnimals}){
           el.style['pointer-events'] = 'auto';
           el.style.cursor = 'pointer';
           // When a marker is clicked, the data is shown on the console
-          el.onclick = () => console.info(d);
+          el.onclick = () => setSelectedAnimal(d.speciesName);
           return el;
         }}
         htmlElementVisibilityModifier={(el, isVisible) => el.style.opacity = isVisible ? 1 : 0}

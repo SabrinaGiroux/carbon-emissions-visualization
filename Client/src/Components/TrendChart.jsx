@@ -4,34 +4,36 @@ import { useEffect, useState } from 'react';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title);
 
-function TrendChart({chosenCountry}){
+function TrendChart({chosenAnimal}){
   const [trends, setTrends] = useState(null)
 
   useEffect(()=>{
   // Fetch from the trends route (this can be moved to another file)
-    fetch(`/api/trends?country=${chosenCountry}`)
-    .then(response => {
-      if (!response.ok){
-        throw Error(response);
-      }
-      return response.json()
-    })
-    .then(result=>{
-      // Get all years, emissoins and wildlife into one json object
-      const formattedResult = {
-          years: result.map(row => row.year),
-          emissions: result.map(row => Number(row.emission)),
-          wildlife: result.map(row => Number(row.wildlife))
-        };
-      setTrends(formattedResult);
-    })
-    .catch(error => {
-      console.error(error)
-    })
-  }, [chosenCountry])
+    if (chosenAnimal !== null) {
+    fetch(`/api/trends/${chosenAnimal}`)
+      .then(response => {
+        if (!response.ok){
+          throw Error(response);
+        }
+        return response.json()
+      })
+      .then(result=>{
+        // Get all years, emissoins and wildlife into one json object
+        const formattedResult = {
+            years: result.map(row => row.year),
+            emissions: result.map(row => Number(row.emission)),
+            wildlife: result.map(row => Number(row.wildlife))
+          };
+        setTrends(formattedResult);
+      })
+      .catch(error => {
+        console.error(error)
+      })
+    }
+  }, [chosenAnimal])
 
   if (trends == null) {
-    return <p> No data found. Select a country on the map to learn more!</p>
+    return <p> No data found. Select an animal on the map to learn more!</p>
   }
   
   // Format the values returned from trends properly
@@ -53,9 +55,12 @@ function TrendChart({chosenCountry}){
   };
 
   return (
+    <>
+    <h2> Trends for {chosenAnimal}</h2>
     <Line
       data={lineData}
     />
+     </>
   )
 }
 

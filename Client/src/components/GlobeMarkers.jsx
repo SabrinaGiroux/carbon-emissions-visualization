@@ -37,6 +37,8 @@ export function EndangeredAnimalsLocation(){
     const [selectedYear, setSelectedYear] = useState('');
     // Endangered species based on the selected year
     const [endangeredAnimals, setEndangeredAnimals] = useState([]);
+    // Selected animal (chosen marker)
+    const [selectedAnimal, setSelectedAnimal] = useState(null);
 
     // Fetches the years that the data was recorded in
     useEffect(() => {
@@ -83,8 +85,9 @@ export function EndangeredAnimalsLocation(){
             </form>
             <GlobeComponent
                 endangeredAnimals={endangeredAnimals}
+                setSelectedAnimal={setSelectedAnimal}
             />
-            <TrendChart/>
+            <TrendChart chosenAnimal={selectedAnimal}/>
         </div>
     )
 }
