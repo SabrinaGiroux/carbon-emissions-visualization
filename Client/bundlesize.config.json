@@ -2,11 +2,11 @@
   "files": [
     {
       "path": "dist/assets/*.js",
-      "maxSize": "900 kB"
+      "maxSize": "675 kB"
     },
     {
       "path": "dist/assets/*.css",
-      "maxSize": "30 kB"
+      "maxSize": "20 kB"
     }
   ]
 }
