@@ -17,7 +17,13 @@ function TrendChart({chosenCountry}){
       return response.json()
     })
     .then(result=>{
-      setTrends(result);
+      // Get all years, emissoins and wildlife into one json object
+      const formattedResult = {
+          years: result.map(row => row.year),
+          emissions: result.map(row => Number(row.emission)),
+          wildlife: result.map(row => Number(row.wildlife))
+        };
+      setTrends(formattedResult);
     })
     .catch(error => {
       console.error(error)
@@ -30,16 +36,16 @@ function TrendChart({chosenCountry}){
   
   // Format the values returned from trends properly
   const lineData = {
-    labels: trends.year,
+    labels: trends.years,
 
     datasets: [
       {
         label: 'Emission Totals',
-        data: trends.emission,
+        data: trends.emissions,
       },
       {
-        label: 'Emission Totals',
-        data: trends.emission,
+        label: 'Wildlife Observations',
+        data: trends.wildlife,
       }
     ]
   };
