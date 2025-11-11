@@ -9,7 +9,7 @@ import MapEmission from './Components/MapEmission.jsx';
 import './App.css'
 import './Components/GlobeComponent.css'
 import './Components/GlobeComponent.css'
-import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.js';
+import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.jsx';
 
 function App() {  
   return (
