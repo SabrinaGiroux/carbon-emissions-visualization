@@ -13,10 +13,16 @@ export const router = express.Router();
  *     summary: Returns all the entries in the endangered_animals collection
  *     description: Returns all the entries in the endangered_animals collection
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         description: Numeric ID of the user to retrieve.
+ *       - in: query
+ *         name: year
+ *         required: false
+ *         description: Entries with specific year to retrieve
+ *         schema:
+ *           type: integer
+ *       - in: query
+ *         name: speciesName
+ *         required: false
+ *         description: Entries with specific species name to retrieve
  *         schema:
  *           type: integer
  *
