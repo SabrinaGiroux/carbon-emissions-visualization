@@ -1,16 +1,11 @@
-
 import express from 'express';
-
 
 // factory function
 export default function createEmissionRouter(readDataset) {
   const emissionRouter = express.Router();
   //default
   emissionRouter.get('/', async (req, res) => {
-
     const { country, year } = req.query;
-
-    //   let results = emissions;
     try{
       const emissions = await readDataset('emissions');
       let results = emissions;
@@ -32,7 +27,6 @@ export default function createEmissionRouter(readDataset) {
     }
 
   });
-
 
   // by country
   emissionRouter.get('/:country', async (req, res) => {
@@ -99,5 +93,3 @@ export default function createEmissionRouter(readDataset) {
 
   return emissionRouter;
 }
-
-// export default emissionRouter;
