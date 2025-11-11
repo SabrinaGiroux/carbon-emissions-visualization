@@ -1,6 +1,7 @@
 import './App.css'
 import './components/GlobeComponent.css'
 import GlobeComponent from './components/GlobeComponent.jsx';
+import { EndangeredAnimalsLocation } from './components/GlobeMarkers.jsx';
 
 function App() {  
   return (
@@ -29,7 +30,7 @@ function App() {
           Ad litora torquent per conubia nostra inceptos himenaeos.</p>
       </section>
       <section>
-        <GlobeComponent />
+        <EndangeredAnimalsLocation />
       </section>
       <footer>
         <p>© 2025 The impact of carbon emissions on wildlife</p>
