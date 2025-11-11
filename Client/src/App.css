@@ -1,8 +1,7 @@
 #root {
-  max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
   text-align: center;
+  height: 100%;
 }
 
 .logo {
@@ -39,4 +38,25 @@
 
 .read-the-docs {
   color: #888;
+}
+
+header {
+  padding: 1rem;
+  background-color: #1a1a1a;
+  color: white;
+  text-align: center;
+}
+
+footer {
+  padding: 1rem;
+  background-color: #333;
+  color: #eee;
+  text-align: center;
+}
+
+#carbon-emission-intro, #endangered-animals-into{
+  border: 1px solid #1a1a1a;
+  padding: 1rem;
+  margin: 1rem;
+  border-radius: 12px;
 }

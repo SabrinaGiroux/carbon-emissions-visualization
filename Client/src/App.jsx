@@ -6,27 +6,42 @@ import viteLogo from '/earth-icon.svg'
 import ClientDisplay from './ClientDisplay.jsx';
 import './App.css'
 
-function App() {
-  // eslint-disable-next-line no-unused-vars
-  const [count, setCount] = useState(0)
-  // this below is just for the stub to display
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    // this is only for display purpose
-    // setting to year = 2002 to limit nb of results shown on screen
-    fetch('/api/emission?year=2002') 
-      .then(res => res.json())
-      .then(json => setData(json))
-      .catch(error => console.error(error));
-  }, []);
-
-
+function App() {  
   return (
     <div>
-      {/* the below name is tempo */}
-      <h1>Environment App</h1>
-      <ClientDisplay data={data} />
+      <header>
+        <h1>The impact of carbon emissions on wildlife</h1>
+      </header>
+      <section id="carbon-emission-intro">
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. 
+          Quisque faucibus ex sapien vitae pellentesque sem placerat. 
+          In id cursus mi pretium tellus duis convallis. 
+          Tempus leo eu aenean sed diam urna tempor. 
+          Pulvinar vivamus fringilla lacus nec metus bibendum egestas. 
+          Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+          Ut hendrerit semper vel class aptent taciti sociosqu. 
+          Ad litora torquent per conubia nostra inceptos himenaeos.</p>
+      </section>
+      <section id="endangered-animals-into">
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. 
+          Quisque faucibus ex sapien vitae pellentesque sem placerat. 
+          In id cursus mi pretium tellus duis convallis. 
+          Tempus leo eu aenean sed diam urna tempor. 
+          Pulvinar vivamus fringilla lacus nec metus bibendum egestas. 
+          Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+          Ut hendrerit semper vel class aptent taciti sociosqu. 
+          Ad litora torquent per conubia nostra inceptos himenaeos.</p>
+      </section>
+      <footer>
+        <p>© 2025 The impact of carbon emissions on wildlife</p>
+        <p>
+          <a href='https://www.climatewatchdata.org'>Climate Watch. 2024. Washington, DC: World Resources Institute. Available online</a>
+        </p>
+        <p>
+          <a href='https://doi.org/10.15468/dl.k9psyy'>GBIF.org (06 October 2025) GBIF Occurrence Download</a>
+        </p>
+        <p>Team members: Sabrina Giroux, Hoang Trinh Nguyen, Mahek Patel</p>
+      </footer>
     </div>
   )
 }
