@@ -61,7 +61,28 @@ export default function createEmissionRouter(readDataset) {
   });
 
 
-  // by country
+  /**
+ * @swagger
+ * /api/emission/{country}:
+ *   get:
+ *     summary: Returns all the emissions based on the country parameter
+ *     description: Returns all the emissions based on the country parameter
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of emissions for that specific country.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
+ */
   emissionRouter.get('/:country', async (req, res) => {
     const {country} = req.params;
     //   const results = emissions.filter(e => e.country === country);
@@ -81,7 +102,28 @@ export default function createEmissionRouter(readDataset) {
   });
 
 
-  // filter by year
+  /**
+ * @swagger
+ * /api/emission/year/{year}:
+ *   get:
+ *     summary: Returns all the emissions based on the year parameter
+ *     description: Returns all the emissions based on the year parameter
+ *     parameters:
+ *       - in: path
+ *         name: year
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of emissions for that specific year.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
+ */
   emissionRouter.get('/year/:year', async (req, res) => {
     const { year } = req.params;
     //   const results = emissions.filter(e => e.year === year);
@@ -100,7 +142,28 @@ export default function createEmissionRouter(readDataset) {
   });
 
 
-  // get alls year available for a country
+  /**
+ * @swagger
+ * /api/emission/{country}/years:
+ *   get:
+ *     summary: Returns all the years available for a country
+ *     description: Returns all the years available for a country
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of years for that country
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
+ */
   emissionRouter.get('/:country/years', async (req, res) => {
     const { country } = req.params;
 
