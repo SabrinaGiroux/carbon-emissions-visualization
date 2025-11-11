@@ -211,4 +211,37 @@ describe('GET / ', () => {
     });
     expect(response.statusCode).to.equal(404);
   });
+
+  
+});
+
+describe('GET / ', () => {
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('It should return an array with unique years', async () => {
+    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    readDatasetStub.resolves([
+      { year: '2016' },
+      { year: '2015' },
+      { year: '2016' },
+      { year: null },
+      { year: 'abc' }, 
+      { year: '2017' }
+    ]);
+
+    const response = await request(app).get('/api/endangered_animal/logYear');
+    expect(response.statusCode).to.equal(200);
+    expect(response.body).to.deep.equal([0, 2015, 2016, 2017]);
+  });
+
+  it('It should return an empty array if dataset is empty', async () => {
+    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    readDatasetStub.resolves([]);
+
+    const response = await request(app).get('/api/endangered_animal/logYear');
+    expect(response.statusCode).to.equal(200);
+    expect(response.body).to.deep.equal([]);
+  });
 });
