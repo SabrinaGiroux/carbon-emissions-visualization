@@ -1,6 +1,6 @@
 import './App.css'
 import './components/GlobeComponent.css'
-import GlobeComponent from './components/GlobeComponent.jsx';
+import './components/GlobeComponent.css'
 import { EndangeredAnimalsLocation } from './components/GlobeMarkers.jsx';
 
 function App() {  

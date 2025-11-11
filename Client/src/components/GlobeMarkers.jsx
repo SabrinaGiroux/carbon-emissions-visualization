@@ -4,9 +4,9 @@ import GlobeComponent from './GlobeComponent';
 function RecordYearsDropDown({years, selectedYear, onChange}){
     return(
         <div id="years">
-            {'Select a recorded year: '}
+            {'Recorded Year:'}
             <select value={selectedYear} onChange={(e) => onChange(e.target.value)}>
-                <option value="">--Select Year--</option>
+                <option value="">Select a recorded year</option>
                 {years.map((year, index) => 
                     <option key={index} value={year}>
                         {year}
