@@ -54,9 +54,17 @@ router.get('/', async (req, res) => {
   } 
 });
 
-/***
- * Returns all the recorded years and filters based on null and duplicated data
- */
+
+
+/**
+ * @swagger
+ * /api/endangered_animal/logYear:
+ *   get:
+ *     summary: Returns all the recorded years and filters based on null and duplicated data
+ *     description: Returns all the recorded years and filters based on null and duplicated data
+ *          
+ *
+*/
 router.get('/logYear', async (req, res) => {
   try{
     const logYear = await myHelper.readDataset('endangered_animals');
@@ -73,10 +81,28 @@ router.get('/logYear', async (req, res) => {
   }
 });
 
-/***
- * @param year
- * @return either an array with all the common year or an HTTP status
- * Returns all the species based on the year parameter
+
+/**
+ * @swagger
+ * /api/endangered_animal/year/{year}:
+ *   get:
+ *     summary: Returns all the species based on the year parameter
+ *     description: Returns all the species based on the year parameter
+ *     parameters:
+ *       - in: path
+ *         name: year
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: A list of endangered animals for that specific year.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
  */
 router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
@@ -90,10 +116,29 @@ router.get('/year/:year', async (req, res) => {
   res.json(results);
 });
 
-/***
- * @param speciesName
- * @return either an array with all the common names or an HTTP status
- * Returns all the species based on the name parameter
+
+
+/**
+ * @swagger
+ * /api/endangered_animal/speciesName/{speciesName}:
+ *   get:
+ *     summary: Returns all the species based on the name parameter
+ *     description: Returns all the species based on the name parameter
+ *     parameters:
+ *       - in: path
+ *         name: speciesName
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: A list of endangered animals for that specific species.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
  */
 router.get('/speciesName/:speciesName', async (req, res) => {
   const { speciesName } = req.params;
