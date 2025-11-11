@@ -31,6 +31,25 @@ router.get('/', async (req, res) => {
 });
 
 /***
+ * Returns all the recorded years and filters based on null and duplicated data
+ */
+router.get('/logYear', async (req, res) => {
+  try{
+    const logYear = await myHelper.readDataset('endangered_animals');
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+    // https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
+    const uniqueYears = [...new Set(logYear.
+      map((animal) => Number(animal.year)).
+      filter((year) => !isNaN(year)))].
+      sort((a, b) => a - b);
+    res.json(uniqueYears);
+  } catch(e){
+    console.log(e);
+    return res.status(500).json({ error: `Server could not load data` });
+  }
+});
+
+/***
  * @param year
  * @return either an array with all the common year or an HTTP status
  * Returns all the species based on the year parameter
