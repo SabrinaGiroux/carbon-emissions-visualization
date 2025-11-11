@@ -64,9 +64,49 @@ export default function MapEmission() {
 
   return (
     <div>
-      {/* Search and Year Selection */}
-      <div>
+      {/*  Year, Country Selection */}
+        <div>
+            {selectedYear && (
+                <p>
+                Showing {selectedCountry || 'all countries'} for year {selectedYear}
+                </p>
+            )}
+
+            {/* current selection
+            {selectedCountry && selectedYear && (
+            <p style={{ marginTop: '10px' }}>
+                {selectedCountry} in {selectedYear}
+            </p>
+            )} */}
+
+        </div>
+
+
+        <MapContainer
+        center={[20, 0]}
+        zoom={2} 
+        style={{ height: '400px', width: '800px' }}
+        >
+
+        <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+
+        {filteredData.map((entry, index) => (
+          <Marker key={index} position={[entry.lat, entry.lon]}>
+            <Popup>
+              <strong>{entry.country}</strong>
+              <br />
+              Year: {entry.year}
+              <br />
+              Total Emissions: {entry.total}
+            </Popup>
+          </Marker>
+        ))}
         
+        </MapContainer>
+
         <div style={{ marginBottom: '10px' }}>
           <label>
             Search Country: 
@@ -97,46 +137,6 @@ export default function MapEmission() {
           availableYears={availableYears}
         />
 
-        {/* current selection
-        {selectedCountry && selectedYear && (
-          <p style={{ marginTop: '10px' }}>
-            {selectedCountry} in {selectedYear}
-          </p>
-        )} */}
-
-        {selectedYear && (
-            <p>
-            Showing {selectedCountry || 'all countries'} for year {selectedYear}
-            </p>
-        )}
-
-    </div>
-
-
-        <MapContainer
-        center={[20, 0]}
-        zoom={2} 
-        style={{ height: '400px', width: '800px' }}
-        >
-
-        <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-
-        {filteredData.map((entry, index) => (
-          <Marker key={index} position={[entry.lat, entry.lon]}>
-            <Popup>
-              <strong>{entry.country}</strong>
-              <br />
-              Year: {entry.year}
-              <br />
-              Total Emissions: {entry.total}
-            </Popup>
-          </Marker>
-        ))}
-        
-        </MapContainer>
     </div>
   );
 }
