@@ -42,10 +42,12 @@ function TrendChart({chosenCountry}){
       {
         label: 'Emission Totals',
         data: trends.emissions,
+         borderColor: 'rgba(180, 181, 177, 1)'
       },
       {
         label: 'Wildlife Observations',
         data: trends.wildlife,
+         borderColor: 'rgba(120, 192, 75, 1)'
       }
     ]
   };
