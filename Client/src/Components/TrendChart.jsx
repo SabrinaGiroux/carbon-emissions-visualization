@@ -1,8 +1,8 @@
-import { CategoryScale, Chart, LinearScale, LineElement, PointElement, Title} from 'chart.js';
+import { CategoryScale, Chart, LinearScale, LineElement, PointElement, Title, Legend, Tooltip} from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { useEffect, useState } from 'react';
 
-Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title);
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Legend, Tooltip);
 
 function TrendChart({chosenAnimal}){
   const [trends, setTrends] = useState(null)
@@ -54,11 +54,29 @@ function TrendChart({chosenAnimal}){
     ]
   };
 
+    const options = {
+      showTooltips: true,
+      responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text:  `Trends for ${chosenAnimal}`,
+              font: {
+              size: 18,
+              weight: 'bold',
+              },
+            }
+          }
+    }
+
   return (
     <>
-    <h2> Trends for {chosenAnimal}</h2>
     <Line
       data={lineData}
+      options={options}
     />
      </>
   )
