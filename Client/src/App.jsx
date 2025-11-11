@@ -4,7 +4,8 @@ import reactLogo from './assets/react.svg'
 // eslint-disable-next-line no-unused-vars
 import viteLogo from '/earth-icon.svg'
 import ClientDisplay from './ClientDisplay.jsx';
-import './App.css'
+import './App.css';
+import MapEmission from './Components/MapEmission.jsx';
 
 function App() {
   // eslint-disable-next-line no-unused-vars
@@ -26,7 +27,8 @@ function App() {
     <div>
       {/* the below name is tempo */}
       <h1>Environment App</h1>
-      <ClientDisplay data={data} />
+      {/* <ClientDisplay data={data} /> */}
+      <MapEmission />
     </div>
   )
 }
