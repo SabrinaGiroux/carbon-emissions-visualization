@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import GlobeComponent from './GlobeComponent';
+import TrendChart from './TrendChart';
 
 /***
  * @param years
@@ -83,6 +84,7 @@ export function EndangeredAnimalsLocation(){
             <GlobeComponent
                 endangeredAnimals={endangeredAnimals}
             />
+            <TrendChart/>
         </div>
     )
 }
