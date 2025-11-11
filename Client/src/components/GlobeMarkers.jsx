@@ -6,6 +6,7 @@ function RecordYearsDropDown({years, selectedYear, onChange}){
         <div id="years">
             {'Select a recorded year: '}
             <select value={selectedYear} onChange={(e) => onChange(e.target.value)}>
+                <option value="">--Select Year--</option>
                 {years.map((year, index) => 
                     <option key={index} value={year}>
                         {year}
