@@ -1,10 +1,6 @@
-import { useState, useEffect } from 'react'
-// eslint-disable-next-line no-unused-vars
-import reactLogo from './assets/react.svg'
-// eslint-disable-next-line no-unused-vars
-import viteLogo from '/earth-icon.svg'
-import ClientDisplay from './ClientDisplay.jsx';
 import './App.css'
+import './components/GlobeComponent.css'
+import GlobeComponent from './components/GlobeComponent.jsx';
 
 function App() {  
   return (
@@ -31,6 +27,9 @@ function App() {
           Iaculis massa nisl malesuada lacinia integer nunc posuere. 
           Ut hendrerit semper vel class aptent taciti sociosqu. 
           Ad litora torquent per conubia nostra inceptos himenaeos.</p>
+      </section>
+      <section>
+        <GlobeComponent />
       </section>
       <footer>
         <p>© 2025 The impact of carbon emissions on wildlife</p>
