@@ -55,6 +55,20 @@ build-frontend:
     paths:
       - Client/build
 
+bundlesize:
+  stage: build
+  dependencies:
+    - build-frontend
+  script:
+    - cd Client && npm run bundlesize
+  allow_failure: false
+  only:
+    refs:
+      - main
+      - master
+      - staging
+
+
 install:
   stage: build
   script:
