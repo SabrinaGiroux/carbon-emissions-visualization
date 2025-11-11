@@ -1,6 +1,4 @@
-import React, { useEffect, useState } from 'react';
 import Globe from 'react-globe.gl';
-import { EndangeredAnimalsLocation } from './GlobeMarkers'; 
 
 // https://github.com/vasturiano/react-globe.gl/blob/master/example/html-markers/index.html
 const markerSvg = 
