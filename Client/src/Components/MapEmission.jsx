@@ -1,0 +1,142 @@
+import React, { useState } from 'react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import YearSelector from './YearSelector'; 
+// TODO: REFACTOR SOME LOGICS TO BACKEND
+
+
+const hardcoded_data = [
+  { country: 'Afghanistan', year: "1990", total: 2.91, lat: 33.9391, lon: 67.7100 },
+  { country: 'Afghanistan', year: "1991", total: 2.96, lat: 33.9391, lon: 67.7100 },
+  { country: 'France', year: "1993", total: 2.67, lat: 46.2276, lon: 2.2137 },
+  { country: 'Canada', year: "1990", total: 14.2, lat: 56.1304, lon: -106.3468 },
+  { country: 'Canada', year: "1991", total: 14.0, lat: 56.1304, lon: -106.3468 },
+  { country: 'Belgium', year: "1995", total: 2.67, lat: 50.5039, lon: 4.4699 },
+];
+
+// filter/sorter for the hardcoded data
+const availableCountries = [...new Set(hardcoded_data.map(d => d.country))];
+const availableYears = [...new Set(hardcoded_data.map(d => d.year))].sort();
+
+export default function MapEmission() {
+// for the future
+
+  const [selectedCountry, setSelectedCountry] = useState('');
+  const [selectedYear, setSelectedYear] = useState('');
+
+//   const [emissionsData, setEmissionsData] = useState([]);
+
+//   const fetchEmissionsData = async (country, year) => {
+//     try {
+//       const response = await fetch(`/api/emission?country=${encodeURIComponent(country)}&year=${year}`);
+//       const data = await response.json();
+//       setEmissionsData(data);
+//     } catch (error) {
+//       console.error('Error fetching emissions:', error);
+//       setEmissionsData([]);
+//     }
+//   };
+
+//   // handle searching for year
+//    const handleYearChange = (year) => {
+//     setSelectedYear(year);
+//     if (selectedCountry && year) {
+//       fetchEmissionsData(selectedCountry, year);
+//     }
+//   };
+
+//   // handle searching for a country
+//   const handleCountrySearch = (countryName) => {
+//     if (!countryName.trim()) {
+//       setSelectedCountry('');
+//       setSelectedYear('');
+//       setEmissionsData([]);
+//       return;
+//     }
+//     setSelectedCountry(countryName);
+//   };
+
+    const filteredData = hardcoded_data.filter(entry => {
+    const matchYear = selectedYear ? entry.year === selectedYear : true;
+    const matchCountry = selectedCountry ? entry.country === selectedCountry : true;
+    return matchYear && matchCountry;
+  });
+
+  return (
+    <div>
+      {/*  Year, Country Selection */}
+        <div>
+            {selectedYear && (
+                <p>
+                Showing {selectedCountry || 'all countries'} for year {selectedYear}
+                </p>
+            )}
+
+            {/* current selection
+            {selectedCountry && selectedYear && (
+            <p style={{ marginTop: '10px' }}>
+                {selectedCountry} in {selectedYear}
+            </p>
+            )} */}
+
+        </div>
+
+
+        <MapContainer
+        center={[20, 0]}
+        zoom={2} 
+        style={{ height: '400px', width: '800px' }}
+        >
+
+        <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+
+        {filteredData.map((entry, index) => (
+          <Marker key={index} position={[entry.lat, entry.lon]}>
+            <Popup>
+              <strong>{entry.country}</strong>
+              <br />
+              Year: {entry.year}
+              <br />
+              Total Emissions: {entry.total}
+            </Popup>
+          </Marker>
+        ))}
+        
+        </MapContainer>
+
+        <div style={{ marginBottom: '10px' }}>
+          <label>
+            Search Country: 
+            {/* <input
+              type="text"
+              placeholder="Enter country name..."
+              onChange={(e) => handleCountrySearch(e.target.value)}
+              style={{ marginLeft: '8px', padding: '8px', width: '200px' }}
+            /> */}
+
+            <select
+            value={selectedCountry}
+            onChange={(e) => setSelectedCountry(e.target.value)}
+            >
+                <option value="">All Countries</option>
+                {availableCountries.map((country) => (
+                <option key={country} value={country}>{country}</option>
+                ))}
+
+            </select>
+          </label>
+
+        </div>
+        
+        <YearSelector 
+          selectedYear={selectedYear}
+          onYearChange={setSelectedYear}
+          availableYears={availableYears}
+        />
+
+    </div>
+  );
+}

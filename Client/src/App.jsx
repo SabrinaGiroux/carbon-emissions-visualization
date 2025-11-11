@@ -7,9 +7,9 @@ import ClientDisplay from './ClientDisplay.jsx';
 import './App.css';
 import MapEmission from './Components/MapEmission.jsx';
 import './App.css'
-import './components/GlobeComponent.css'
-import './components/GlobeComponent.css'
-import { EndangeredAnimalsLocation } from './components/GlobeMarkers.jsx';
+import './Components/GlobeComponent.css'
+import './Components/GlobeComponent.css'
+import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.js';
 
 function App() {  
   return (
