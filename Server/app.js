@@ -1,14 +1,37 @@
 import express from 'express';
-// below is temporary
 import trendsRouter from './routers/trends.js';
 import createEmissionRouter from './routers/emission.js';
 import router from './routers/animals.js';
 import { readDataset } from './utils/read-db.js';
 
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
+
+
+// Swagger Documentation
+
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: 'Express API for Emissions and Wildlife',
+    version: '1.0.0',
+  },
+};
+
+const options = {
+  swaggerDefinition,
+  // Paths to files containing OpenAPI definitions
+  apis: ['Server/routers/*.js'],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
+
 const app = express(); 
 
 //enable JSON parsing for all routes
 app.use(express.json());
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //emission route
 app.use('/api/emission', createEmissionRouter(readDataset));

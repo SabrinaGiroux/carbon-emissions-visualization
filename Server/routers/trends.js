@@ -3,9 +3,34 @@ import { readDataset } from '../utils/read-db.js';
 
 const router = express.Router();
 
-/** 
- * Gets all trends optionally filtered by year or country
- */
+
+/**
+ * @swagger
+ * /api/trends:
+ *   get:
+ *     summary: Returns all the entries in the trends collection
+ *     description: Returns all the entries in the trends collection
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         required: false
+ *         schema:
+ *           type: integer
+ *       - in: query
+ *         name: country
+ *         required: false
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of trends.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *          
+ *
+*/
 router.get('/', async (req, res) => {
   const trends = await readDataset('trends');
 
@@ -25,18 +50,50 @@ router.get('/', async (req, res) => {
 
 });
 
+
 /**
- * Gets trends data and return info such as highest/lowest correlation
-  between emissions and endangered animals found
+ * @swagger
+ * /api/trends/summary:
+ *   get:
+ *     summary: Gets trends data and return info such as highest/lowest correlation
+ *     description: Gets trends data and return info such as highest/lowest correlation
+ *     responses:
+ *       200:
+ *         description: A list of trends with info such as highest/lowest correlation
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *
  */
 router.get('/summary', (req, res) => {
   res.status(501).send('route not yet implemented!');
 });
 
 
+
+
 /**
- * Get trends by a specific species to see if some animals 
- * are more affected by emissions
+ * @swagger
+ * /api/trends/{speciesId}:
+ *   get:
+ *     summary: Returns all the trends for a specific animal
+ *     description: Returns all the trends for a specific animal
+ *     parameters:
+ *       - in: path
+ *         name: speciesId
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of trends for that specific species.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
  */
 router.get('/:speciesName', (req, res) => {
   // send stub/mock data / this will be implemented in phase 3!
@@ -71,8 +128,33 @@ router.get('/:speciesName', (req, res) => {
 });
 
 
+
 /**
- * Gets trend data between a min and max year 
+ * @swagger
+ * /api/trends/{minYear}/{maxYear}:
+ *   get:
+ *     summary: Returns all the trends from one year to another
+ *     description: Returns all the trends from one year to another
+ *     parameters:
+ *       - in: path
+ *         name: minYear
+ *         required: true
+ *         schema:
+ *           type: string
+ *       - in: path
+ *         name: minYear
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: A list of trends for that specific timeframe.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
  */
 router.get('/:minYear/:maxYear', (req, res) => {
   const { maxYear, minYear } = req.params;
