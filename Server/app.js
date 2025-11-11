@@ -21,7 +21,7 @@ const swaggerDefinition = {
 const options = {
   swaggerDefinition,
   // Paths to files containing OpenAPI definitions
-  apis: ['Server/routes/*.js'],
+  apis: ['Server/routers/*.js'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);

@@ -5,10 +5,22 @@ export const router = express.Router();
 
 // const animalData = await readDataset('endangered_animals');
 
-/***
- * @return either an array with all the data or an HTTP status
- * Returns all the entries in the endangered_animals collection
- */
+
+/**
+ * @swagger
+ * /api/endangered_animal:
+ *   get:
+ *     summary: Returns all the entries in the endangered_animals collection
+ *     description: Returns all the entries in the endangered_animals collection
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: Numeric ID of the user to retrieve.
+ *         schema:
+ *           type: integer
+ *
+*/
 router.get('/', async (req, res) => {
   const year = req.query.year;
   const speciesName = req.query.speciesName;
