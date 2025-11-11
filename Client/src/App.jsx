@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 // eslint-disable-next-line no-unused-vars
 import reactLogo from './assets/react.svg'
 // eslint-disable-next-line no-unused-vars

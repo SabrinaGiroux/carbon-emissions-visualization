@@ -1,6 +1,5 @@
 // for selecting the years
 // TODO: refactor logic to backend, for now keep it
-import React, { useState, useEffect } from 'react';
 
 export default function YearSelector({ onYearChange, selectedYear, availableYears }) {
 //   const [availableYears, setAvailableYears] = useState([]);
