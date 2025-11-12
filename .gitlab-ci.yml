@@ -53,7 +53,7 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - Client/build
+      - Client/dist
 
 bundlesize:
   stage: build
