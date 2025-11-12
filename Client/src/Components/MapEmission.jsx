@@ -77,6 +77,7 @@ useEffect(() => {
 
       setEmissionsData(filtered);
 
+    // eslint-disable-next-line no-unused-vars
     } catch (error) {
         setError('Failed to load emissions data');
     } finally {

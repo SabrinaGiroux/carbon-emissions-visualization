@@ -48,11 +48,7 @@ export function EndangeredAnimalsLocation(){
     useEffect(() => {
         setLoadingAnimals(true);
         setErrorAnimals(null);
-        if (!selectedYear) {
-            setEndangeredAnimals([]);
-            setLoadingAnimals(false);
-            return;
-        }
+
 
         fetch('/api/endangered_animal/logYear')
         .then((res) => {
@@ -63,7 +59,7 @@ export function EndangeredAnimalsLocation(){
         })
         .then((data) => {
             setYears(data);
-            setEndangeredAnimals(data);
+            // setEndangeredAnimals(data);
             setLoadingAnimals(false);
         })
         .catch((err) => {
@@ -76,8 +72,13 @@ export function EndangeredAnimalsLocation(){
     // Fetches the animals that were observed during the selected year
     useEffect(() => {
         if (!selectedYear){
+            setEndangeredAnimals([]);
             return;
         }
+
+        setLoadingAnimals(true);
+        setErrorAnimals(null);
+
 
         fetch(`/api/endangered_animal/year/${selectedYear}`)
         .then((res) => {
@@ -88,9 +89,14 @@ export function EndangeredAnimalsLocation(){
         })
         .then((data) => {
             setEndangeredAnimals(data);
+             setLoadingAnimals(false);
         })
-        .catch((err) => console.error('Error fetching animals for recorded years:', err))
-    })
+        .catch((err) => {
+            console.error('Error fetching animals for recorded years:', err);
+            setErrorAnimals(err.message);
+            setLoadingAnimals(false);
+        });
+    }, [selectedYear])
 
     return(
         <div className='drop_down_menu'>
@@ -103,12 +109,11 @@ export function EndangeredAnimalsLocation(){
             </form>
 
             {/* This is the loading/error msg */}
-            {loadingAnimals && <p>Loading animal data...</p>}
+            {loadingAnimals && <p>Loading animals...</p>}
             {errorAnimals && <p>Error: {errorAnimals}</p>}
-            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && (
-                <p>No animals recorded for this year.</p>
-            )}
-            
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>No data for this year.</p>}
+                        
+
             {!loadingAnimals && !errorAnimals && endangeredAnimals.length > 0 && (
 
                 <GlobeComponent

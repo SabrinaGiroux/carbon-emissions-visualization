@@ -12,7 +12,10 @@ function TrendChart({chosenAnimal}){
 
   useEffect(()=>{
   // Fetch from the trends route (this can be moved to another file)
-    if (!chosenAnimal) return;
+    if (!chosenAnimal){
+      setTrends(null);
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -44,17 +47,17 @@ function TrendChart({chosenAnimal}){
     }
   , [chosenAnimal])
 
-  // if (trends == null) {
-  //   return <p> No data found. Select an animal on the map to learn more!</p>
-  // }
+  if (trends == null) {
+    return <p> No data found. Select an animal on the map to learn more!</p>
+  }
 
-  // if (loading){
-  //   return <p>Loading trend data...</p>
-  // }
+  if (loading){
+    return <p>Loading trend data...</p>
+  }
 
-  // if (error){
-  //   return <p>Error: {error}</p>;
-  // }
+  if (error){
+    return <p>Error: {error}</p>;
+  }
   
   // Format the values returned from trends properly
   const lineData = {
@@ -100,10 +103,12 @@ function TrendChart({chosenAnimal}){
         <p>No data found.</p>
       )}
 
-      <Line
-        data={lineData}
-        options={options}
-      />
+      {trends && trends.years.length > 0 && (
+        <Line
+          data={lineData}
+          options={options}
+        />
+       )}
     </div>
   )
 }
