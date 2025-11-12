@@ -13,6 +13,7 @@ const markerSvg =
  * Creates the globe component which returns markers on the globe for the documented animals at the selected year
  */
 function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
+  
   // Gets data for the markdown
   const gData = endangeredAnimals.map((e) => ({
     lat: parseFloat(e.latitude),

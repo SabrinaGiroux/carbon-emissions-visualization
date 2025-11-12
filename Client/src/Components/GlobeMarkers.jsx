@@ -31,6 +31,10 @@ function RecordYearsDropDown({years, selectedYear, onChange}){
  * Fetches data from the routes and passes them to the needed functions/components
  */
 export function EndangeredAnimalsLocation(){
+    // for loading
+    const [loadingAnimals, setLoadingAnimals] = useState(false);
+    const [errorAnimals, setErrorAnimals] = useState(null);
+
     // Recorded years
     const [years, setYears] = useState([]);
     // Selected years (dropdown)
@@ -42,6 +46,14 @@ export function EndangeredAnimalsLocation(){
 
     // Fetches the years that the data was recorded in
     useEffect(() => {
+        setLoadingAnimals(true);
+        setErrorAnimals(null);
+        if (!selectedYear) {
+            setEndangeredAnimals([]);
+            setLoadingAnimals(false);
+            return;
+        }
+
         fetch('/api/endangered_animal/logYear')
         .then((res) => {
             if(!res.ok){
@@ -51,8 +63,14 @@ export function EndangeredAnimalsLocation(){
         })
         .then((data) => {
             setYears(data);
+            setEndangeredAnimals(data);
+            setLoadingAnimals(false);
         })
-        .catch((err) => console.error('Error fetching recorded years:', err))
+        .catch((err) => {
+            console.error('Error fetching recorded years:', err)
+            setErrorAnimals(err.message);
+            setLoadingAnimals(false);
+        })
     }, []);
 
     // Fetches the animals that were observed during the selected year
@@ -83,10 +101,22 @@ export function EndangeredAnimalsLocation(){
                     onChange={setSelectedYear}
                 />
             </form>
-            <GlobeComponent
-                endangeredAnimals={endangeredAnimals}
-                setSelectedAnimal={setSelectedAnimal}
-            />
+
+            {/* This is the loading/error msg */}
+            {loadingAnimals && <p>Loading animal data...</p>}
+            {errorAnimals && <p>Error: {errorAnimals}</p>}
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && (
+                <p>No animals recorded for this year.</p>
+            )}
+            
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length > 0 && (
+
+                <GlobeComponent
+                    endangeredAnimals={endangeredAnimals}
+                    setSelectedAnimal={setSelectedAnimal}
+                />
+
+            )}
             <TrendChart chosenAnimal={selectedAnimal}/>
         </div>
     )
