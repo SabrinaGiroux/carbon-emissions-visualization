@@ -52,6 +52,15 @@ describe.skip('Test Emission Router', ()=>{
       
   });
 
+  // check country years are fetched
+  it('Should get all years in the entries a country has', async () => {
+    const results = await request(app).get('/api/emission/CAnaDa/years');
+    const expectedYears = ['1990', '1991', '1992', '1993', '1994', '1995', '1996', '1997', '1998',
+      '1999', '2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009', 
+      '2010', '2011', '2012', '2013', '2014', '2015', '2016'];
+    expect(results.status).to.equal(200);
+    expect(results.body).to.deep.equal(expectedYears);
+  });
 
   //search emissions data by country
   it('Should get emissions by country ', async () => {
