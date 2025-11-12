@@ -124,5 +124,6 @@ export function EndangeredAnimalsLocation(){
             )}
             <TrendChart chosenAnimal={selectedAnimal}/>
         </div>
+        
     )
 }
