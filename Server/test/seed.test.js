@@ -16,8 +16,8 @@ describe('Filter Data', () => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
-      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude
-        bear\t 2011\t canada\t-47\t 64`);
+      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
+        bear\t 2011\t canada\t-47\t 64\t1`);
   });
 
   afterEach(() => {
@@ -31,7 +31,8 @@ describe('Filter Data', () => {
         'speciesName': 'bear', 
         'year': '2011', 
         'longitude': '-47', 
-        'latitude': '64' 
+        'latitude': '64',
+        'individualCount': '1' 
       }]
     );
   });
@@ -51,8 +52,8 @@ describe('Populate the DB', () => {
       resolves('year, country, Total including LUCF (per capita)\n2011, canada, 64');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
-      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude
-        bear\t 2011\t canada\t-47\t 64`);
+      resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
+        bear\t 2011\t canada\t-47\t 64\t1`);
         
     const filterAnimalDataStub = sinon.stub(myHelper, 'filterCarbonEmissionData');
     filterAnimalDataStub.
@@ -76,13 +77,15 @@ describe('Populate the DB', () => {
           'speciesName': 'bear', 
           'year': '2011', 
           'longitude': '-47', 
-          'latitude': '64' 
+          'latitude': '64',
+          'individualCount': '1' 
         },
         { 
           'speciesName': 'bear', 
           'year': '2011', 
           'longitude': '-47', 
-          'latitude': '64' 
+          'latitude': '64',
+          'individualCount': '1' 
         }]
       );
         

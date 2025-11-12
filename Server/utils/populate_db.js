@@ -1,3 +1,3 @@
-import { populateTheDataStore } from './seed';
+import { populateTheDataStore } from './seed.js';
 
 await populateTheDataStore();
