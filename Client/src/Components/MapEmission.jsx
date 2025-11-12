@@ -65,20 +65,21 @@ useEffect(() => {
     // hardcoded for now
     try {
       
-      const filtered = hardcoded_data.filter(entry => {
+        const filtered = hardcoded_data.filter(entry => {
         const matchYear = selectedYear ? entry.year === selectedYear : true;
         const matchCountry = selectedCountry ? entry.country === selectedCountry : true;
         return matchYear && matchCountry;
-      });
+        });
 
       setEmissionsData(filtered);
 
     } catch (error) {
-      setError('Failed to load emissions data');
+        setError('Failed to load emissions data');
     } finally {
-      setLoading(false);
+        setLoading(false);
     }
-  }, [selectedCountry, selectedYear]);
+    
+    }, [selectedCountry, selectedYear]);
 
     if (loading) {
         return <p>Loading emissions data...</p>
@@ -91,12 +92,6 @@ useEffect(() => {
     if (!emissionsData.length){
         return <p>No data found for this selection.</p>
     }
-
-    const filteredData = hardcoded_data.filter(entry => {
-    const matchYear = selectedYear ? entry.year === selectedYear : true;
-    const matchCountry = selectedCountry ? entry.country === selectedCountry : true;
-    return matchYear && matchCountry;
-  });
 
   return (
     <div>
@@ -129,7 +124,7 @@ useEffect(() => {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {filteredData.map((entry, index) => (
+        {emissionsData.map((entry, index) => (
           <Marker key={index} position={[entry.lat, entry.lon]}>
             <Popup>
               <strong>{entry.country}</strong>
