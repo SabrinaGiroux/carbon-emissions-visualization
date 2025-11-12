@@ -88,6 +88,19 @@ describe('Trends Route Testing', () => {
     });
   });
 
-
-
+  describe('GET /api/trend/:speciesName', () => {
+    it('should return a list of data about an animal', async() => {
+      const response = await request(app).get('/api/trends/Eubalaena%20glacialis');
+      expect(response.statusCode).to.equal(200);
+      expect(response.body[0]).to.deep.equal(
+        {
+          'country':'Canada',
+          'year':'1996',
+          'emission':'3',
+          'wildlife': '10',
+          'animalName': 'Eubalaena glacialis'
+        }
+      );
+    })
+  })
 });

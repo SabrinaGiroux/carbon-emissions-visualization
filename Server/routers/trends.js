@@ -127,8 +127,6 @@ router.get('/:speciesName', (req, res) => {
   res.json(mockData);
 });
 
-
-
 /**
  * @swagger
  * /api/trends/{minYear}/{maxYear}:
