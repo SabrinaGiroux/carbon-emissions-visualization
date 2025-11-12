@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import YearSelector from './YearSelector'; 
@@ -23,8 +23,9 @@ export default function MapEmission() {
 
   const [selectedCountry, setSelectedCountry] = useState('');
   const [selectedYear, setSelectedYear] = useState('');
-
-//   const [emissionsData, setEmissionsData] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [emissionsData, setEmissionsData] = useState([]);
 
 //   const fetchEmissionsData = async (country, year) => {
 //     try {
@@ -55,6 +56,41 @@ export default function MapEmission() {
 //     }
 //     setSelectedCountry(countryName);
 //   };
+
+// stimulate the fetching
+useEffect(() => {
+    setLoading(true);
+    setError(null);
+
+    // hardcoded for now
+    try {
+      
+      const filtered = hardcoded_data.filter(entry => {
+        const matchYear = selectedYear ? entry.year === selectedYear : true;
+        const matchCountry = selectedCountry ? entry.country === selectedCountry : true;
+        return matchYear && matchCountry;
+      });
+
+      setEmissionsData(filtered);
+
+    } catch (error) {
+      setError('Failed to load emissions data');
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedCountry, selectedYear]);
+
+    if (loading) {
+        return <p>Loading emissions data...</p>
+    }
+    
+    if (error){
+        return <p>Error: {error}</p>
+    }
+    
+    if (!emissionsData.length){
+        return <p>No data found for this selection.</p>
+    }
 
     const filteredData = hardcoded_data.filter(entry => {
     const matchYear = selectedYear ? entry.year === selectedYear : true;
