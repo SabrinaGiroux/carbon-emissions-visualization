@@ -53,14 +53,20 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - Client/dist
+      - Client/build
 
 bundlesize:
   stage: build
   dependencies:
     - build-frontend
   script:
+  - echo "Current working directory:"
+    - pwd
+    - echo "List everything here:"
+    - ls -R
+    - echo "Now running bundlesize..."
     - cd Client && npm run bundlesize
+
   allow_failure: false
   only:
     refs:
