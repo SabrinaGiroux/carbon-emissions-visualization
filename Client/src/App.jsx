@@ -12,10 +12,7 @@ import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.jsx';
 
 function App() {  
   return (
-    <div>
-      <h1>Environment App</h1>
-      {/* <ClientDisplay data={data} /> */}
-     
+    <div>     
       <header>
         <h1>The impact of carbon emissions on wildlife</h1>
       </header>

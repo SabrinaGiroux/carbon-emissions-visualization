@@ -12,7 +12,7 @@ import TrendChart from './TrendChart';
  */
 function RecordYearsDropDown({years, selectedYear, onChange}){
     return(
-        <div id="years">
+        <div className="drop-down">
             {'Recorded Years: '}
             <select value={selectedYear} onChange={(e) => onChange(e.target.value)}>
                 <option value="">Select a recorded year</option>

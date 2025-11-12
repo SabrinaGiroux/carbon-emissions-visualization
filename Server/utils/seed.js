@@ -12,14 +12,16 @@ export async function filterEndangeredSpeciesData() {
       speciesName: f.species,
       year: f.year,
       longitude: f.decimalLongitude,
-      latitude: f.decimalLatitude
+      latitude: f.decimalLatitude,
+      individualCount: f.individualCount
     }));
   endangeredSpeciesData = endangeredSpeciesData.
     filter(f =>
       f.speciesName !== null &&
       f.year !== null &&
       f.latitude !== null &&
-      f.longitude !== null
+      f.longitude !== null &&
+      f.individualCount
     ).
     slice(1);
   return endangeredSpeciesData;

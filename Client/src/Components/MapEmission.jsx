@@ -129,7 +129,7 @@ useEffect(() => {
         <MapContainer
         center={[20, 0]}
         zoom={2} 
-        style={{ height: '400px', width: '800px' }}
+        style={{ height: '400px'}}
         >
 
         <TileLayer

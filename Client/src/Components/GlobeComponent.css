@@ -1,4 +1,4 @@
-#years {
+.drop-down {
   padding: 1rem;
   display: flex;
   align-items: center;
@@ -6,7 +6,7 @@
   font-family: 'Inter', sans-serif;
 }
 
-#years select {
+.drop-down select {
   padding: 0.5rem 1rem;
   border: 1px solid #ccc;
   border-radius: 0.5rem;
@@ -14,7 +14,7 @@
   font-size: 1rem;
 }
 
-#years select:hover {
+.drop-down select:hover {
   border-color: #888;
   background-color: #fff;
 }

@@ -13,6 +13,15 @@ The interactive interface lets users:
 2. Hover over countries to view charts showing trends in wildlife observations and emission level.
 3. Explore species by clicking on the displayed name
 
+### User Interface
+The introductory of our website has not been written yet, but the first paragraph should introduce the rise of carbon emission and relate it to the interactive map. The map allows you to select a country and a year, and it will display the carbon emission during that time.
+![alt text](image.png)
+Following the map, we have a second paragraph that will introduce the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
+![alt text](image-1.png)
+With the recorded data, we will display a trend between carbon emmision 
+![alt text](image-2.png)
+![alt text](image-3.png)
+
 ### Data Sources
 - Dataset 01: https://github.com/owid/owid-datasets/tree/master/datasets/CO2%20emissions%20by%20sector%20(CAIT%2C%202020)
 - Dataset 02: https://www.gbif.org/
