@@ -101,6 +101,6 @@ describe('Trends Route Testing', () => {
           'animalName': 'Eubalaena glacialis'
         }
       );
-    })
-  })
+    });
+  });
 });
