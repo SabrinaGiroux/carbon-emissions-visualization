@@ -7,9 +7,16 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Leg
 function TrendChart({chosenAnimal}){
   const [trends, setTrends] = useState(null)
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
   useEffect(()=>{
   // Fetch from the trends route (this can be moved to another file)
-    if (chosenAnimal !== null) {
+    if (!chosenAnimal) return;
+
+    setLoading(true);
+    setError(null);
+  
     fetch(`/api/trends/${chosenAnimal}`)
       .then(response => {
         if (!response.ok){
@@ -28,12 +35,25 @@ function TrendChart({chosenAnimal}){
       })
       .catch(error => {
         console.error(error)
+        setError(error.message)
       })
+      .finally(() => 
+        setLoading(false)
+      );
+      
     }
-  }, [chosenAnimal])
+  , [chosenAnimal])
 
   if (trends == null) {
     return <p> No data found. Select an animal on the map to learn more!</p>
+  }
+
+  if (loading){
+    return <p>Loading trend data...</p>
+  }
+
+  if (error){
+    return <p>Error: {error}</p>;
   }
   
   // Format the values returned from trends properly
