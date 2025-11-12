@@ -18,6 +18,10 @@ const hardcoded_data = [
 const availableCountries = [...new Set(hardcoded_data.map(d => d.country))];
 const availableYears = [...new Set(hardcoded_data.map(d => d.year))].sort();
 
+/**
+ * A function that serves to handle and create the emission leaflet table
+ * @returns a leaflet
+ */
 export default function MapEmission() {
 // for the future
 
