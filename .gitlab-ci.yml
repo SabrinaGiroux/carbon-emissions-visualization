@@ -56,16 +56,13 @@ build-frontend:
       - Client/build
 
 bundlesize:
-  stage: build
+  stage: test
   dependencies:
     - build-frontend
   script:
-  - echo "Current working directory:"
-    - pwd
-    - echo "List everything here:"
-    - ls -R
-    - echo "Now running bundlesize..."
-    - cd Client && npm run bundlesize
+    - cd Client
+    - npm run build
+    - npm run bundlesize
 
   allow_failure: false
   only:
@@ -73,7 +70,6 @@ bundlesize:
       - main
       - master
       - staging
-
 
 install:
   stage: build
