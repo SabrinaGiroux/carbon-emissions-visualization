@@ -100,7 +100,21 @@ For the second view, we will introduce the impact on wildlife and have charts th
 
 ![Page 2](page2.png)
 
+### User Interface
+The introductory of our website has not been written yet, but the first paragraph should introduce the rise of carbon emission and relate it to the interactive map. The map allows you to select a country and a year, and it will display the carbon emission during that time.
 
+![alt text](../image.png)
+
+Following the map, we have a second paragraph that will introduce the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
+
+![alt text](../image-1.png)
+With the recorded data, we will display a trend between carbon emissions and the number of individuals recorded for a species in a selected year. When a marker is selected, the system will retrieve the species name and country from that observation. The country will be used to match entries in the carbon emissions dataset, which will then display the emission values for that country across the years
+
+![alt text](../image-2.png)
+
+From our initial proposal, the only thing that we have changed is the display of trends between emission and endangered animals. We noticed that our datasets made the task much more complicated since they both stored the countries differently. Originally we intended on showing the progress for all animals in a selected country, but we changed it to only one animal (the one selected)
+
+![alt text](../image-3.png)
 
 
 ## Functionality
