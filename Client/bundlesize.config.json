@@ -4,7 +4,6 @@
       "path": "Client/dist/assets/*.js",
       "maxSize": "675 kB"
     },
-    
     {
       "path": "Client/dist/assets/*.css",
       "maxSize": "20 kB"
