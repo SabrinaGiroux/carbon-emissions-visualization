@@ -40,21 +40,21 @@ function TrendChart({chosenAnimal}){
       .finally(() => 
         setLoading(false)
       );
-      
+
     }
   , [chosenAnimal])
 
-  if (trends == null) {
-    return <p> No data found. Select an animal on the map to learn more!</p>
-  }
+  // if (trends == null) {
+  //   return <p> No data found. Select an animal on the map to learn more!</p>
+  // }
 
-  if (loading){
-    return <p>Loading trend data...</p>
-  }
+  // if (loading){
+  //   return <p>Loading trend data...</p>
+  // }
 
-  if (error){
-    return <p>Error: {error}</p>;
-  }
+  // if (error){
+  //   return <p>Error: {error}</p>;
+  // }
   
   // Format the values returned from trends properly
   const lineData = {
@@ -93,12 +93,18 @@ function TrendChart({chosenAnimal}){
     }
 
   return (
-    <>
-    <Line
-      data={lineData}
-      options={options}
-    />
-     </>
+    <div>
+      {loading && <p>Loading trend data...</p>}
+      {error && <p>Error: {error}</p>}
+      {!loading && !error && (!trends || trends.years.length === 0) && (
+        <p>No data found.</p>
+      )}
+
+      <Line
+        data={lineData}
+        options={options}
+      />
+    </div>
   )
 }
 

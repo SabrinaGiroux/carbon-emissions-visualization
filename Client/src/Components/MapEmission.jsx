@@ -20,7 +20,7 @@ const availableYears = [...new Set(hardcoded_data.map(d => d.year))].sort();
 
 /**
  * A function that serves to handle and create the emission leaflet table
- * @returns a leaflet
+ * @returns a leaflet-react component
  */
 export default function MapEmission() {
 // for the future
@@ -116,7 +116,15 @@ useEffect(() => {
 
         </div>
 
+        {/* Error/loading msg */}
+        <div>
+            {loading && <p>Loading emissions data...</p>}
+            {error && <p>Error: {error}</p>}
+            {!loading && !error && emissionsData.length === 0 && <p>No data found for this selection.</p>}
+        </div>
 
+
+        {/* leaflet map */}
         <MapContainer
         center={[20, 0]}
         zoom={2} 
