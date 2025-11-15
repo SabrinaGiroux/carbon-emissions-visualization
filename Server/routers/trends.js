@@ -32,22 +32,27 @@ const router = express.Router();
  *
 */
 router.get('/', async (req, res) => {
-  const trends = await readDataset('trends');
+  try {
+    const trends = await readDataset('trends');
 
-  const { year, country } = req.query;
-  let trendsData = trends;
+    const { year, country } = req.query;
+    let trendsData = trends;
 
-  if (year){
-    // filter trends by year
-    trendsData = trends.filter(() => year === 2009);
+    if (year){
+      // filter trends by year
+      trendsData = trends.filter((trend) => trend.year === year);
+    }
+
+    if (country){
+      // filter trends by country
+      trendsData = trends.filter((trend) => trend.country === country);
+    }
+      
+    res.json(trendsData);
+  } catch (error){
+    console.error('Error: ', error);
+    return res.status(500).json({ error: 'Could not load trends data' });
   }
-
-  if (country){
-    // filter trends by country
-    trendsData = trends.filter(() => country === 'Canada');
-  }
-  res.status(501).send('route not yet implemented!' + trendsData);
-
 });
 
 
@@ -55,19 +60,36 @@ router.get('/', async (req, res) => {
  * @swagger
  * /api/trends/summary:
  *   get:
- *     summary: Gets trends data and return info such as highest/lowest correlation
- *     description: Gets trends data and return info such as highest/lowest correlation
+ *     summary: Gets trends data and return sorted emission/wildlife
+ *     description: Gets trends data and return sorted emission/wildlife
  *     responses:
  *       200:
- *         description: A list of trends with info such as highest/lowest correlation
+ *         description: A list of trends from sorted by emissions/wildlife occurences
  *         content:
  *           application/json:
  *             schema:
  *               type: array
  *
  */
-router.get('/summary', (req, res) => {
-  res.status(501).send('route not yet implemented!');
+router.get('/summary', async (req, res) => {
+  try {
+    const trends = await readDataset('trends');
+
+    const {type = 'emission', order = 'asc'} = req.query;
+
+    trends.sort((a, b)=>{
+      return Number(a[type]) - Number(b[type]); 
+    });
+
+    if (order === 'desc'){
+      trends.reverse();
+    }
+      
+    res.json(trends);
+  } catch (error){
+    console.error('Error: ', error);
+    return res.status(500).json({ error: 'Could not load trends data' });
+  }
 });
 
 
@@ -75,7 +97,7 @@ router.get('/summary', (req, res) => {
 
 /**
  * @swagger
- * /api/trends/{speciesId}:
+ * /api/trends/species/{speciesId}:
  *   get:
  *     summary: Returns all the trends for a specific animal
  *     description: Returns all the trends for a specific animal
@@ -95,8 +117,10 @@ router.get('/summary', (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/:speciesName', (req, res) => {
+router.get('/species/:speciesName', (req, res) => {
   // send stub/mock data / this will be implemented in phase 3!
+  
+  
   const mockData = [{
     'country':'Canada',
     'year':'1996',
@@ -129,7 +153,7 @@ router.get('/:speciesName', (req, res) => {
 
 /**
  * @swagger
- * /api/trends/{minYear}/{maxYear}:
+ * /api/trends/years/{minYear}/{maxYear}:
  *   get:
  *     summary: Returns all the trends from one year to another
  *     description: Returns all the trends from one year to another
@@ -154,14 +178,15 @@ router.get('/:speciesName', (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/:minYear/:maxYear', (req, res) => {
+router.get('/years/:minYear/:maxYear', (req, res) => {
   const { maxYear, minYear } = req.params;
 
   if (minYear < 1990 || maxYear > 2016 || minYear > maxYear){
     res.status(400).send('please enter the correct years');
     return;
-
   }
+
+  
   res.status(501).send('route not yet implemented!');
 });
 
