@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import YearSelector from './YearSelector'; 
+// import YearSelector from './YearSelector'; 
 // TODO: REFACTOR SOME LOGICS TO BACKEND
 
 
@@ -175,11 +175,11 @@ useEffect(() => {
 
         </div>
         
-        <YearSelector 
+        {/* <YearSelector 
           selectedYear={selectedYear}
           onYearChange={setSelectedYear}
           availableYears={availableYears}
-        />
+        /> */}
 
     </div>
   );
