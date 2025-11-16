@@ -157,16 +157,30 @@ router.get('/species/:speciesName', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/years/:minYear/:maxYear', (req, res) => {
-  const { maxYear, minYear } = req.params;
+router.get('/years/:minYear/:maxYear', async (req, res) => {
+  try {
+    const trends = await getTrends();
 
-  if (minYear < 1990 || maxYear > 2016 || minYear > maxYear){
-    res.status(400).send('please enter the correct years');
-    return;
+    const { maxYear, minYear } = req.params;
+
+    // Convert min and Max year to a number
+    const max = Number(maxYear) || 2016;
+    const min = Number(minYear) || 1990;
+    
+    if (min < 1990 || max > 2016 || min > max){
+      res.status(400).json({ error: 'years must be between 1990 and 2016 (inclusive)' });
+      return;
+    };
+
+    const filteredTrends = trends.filter((trend)=> {
+      return Number(trend.year) >= min && Number(trend.year) <= max;
+    });
+      
+    res.json(filteredTrends);
+  } catch (error){
+    console.error('Error: ', error);
+    return res.status(500).json({ error: 'Could not load trends data' });
   }
-
-  
-  res.status(501).send('route not yet implemented!');
 });
 
 /**
