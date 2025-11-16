@@ -9,4 +9,6 @@ markdown_tools/
 .bash_history
 deploy.zip
 **/*.vite/
+dist/
+**/dist/
 **/*.gitkeep
