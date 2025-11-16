@@ -1,5 +1,6 @@
 import { processCSV } from './fileloader.js';
 import { db } from '../db/db.js';
+import { getName } from 'country-list';
 
 /***
  * @return endangeredSpeciesData
@@ -13,7 +14,8 @@ export async function filterEndangeredSpeciesData() {
       year: f.year,
       longitude: f.decimalLongitude,
       latitude: f.decimalLatitude,
-      individualCount: f.individualCount
+      individualCount: f.individualCount,
+      country: getName(f.countryCode) 
     }));
   endangeredSpeciesData = endangeredSpeciesData.
     filter(f =>
@@ -21,7 +23,8 @@ export async function filterEndangeredSpeciesData() {
       f.year !== null &&
       f.latitude !== null &&
       f.longitude !== null &&
-      f.individualCount
+      f.individualCount !== null &&
+      f.country
     ).
     slice(1);
   return endangeredSpeciesData;
