@@ -33,7 +33,7 @@ const router = express.Router();
 */
 router.get('/', async (req, res) => {
   try {
-    const trends = await readDataset('trends');
+    const trends = await getTrends();
 
     const { year, country } = req.query;
     let trendsData = trends;
@@ -201,10 +201,15 @@ async function getTrends(){
 
   // Get occurences of species per country as well as per  year
   animalData.forEach((row)=>{
-    const key = `${row.country}-${row.year}-${row.animalName}`;
+    const key = `${row.country}-${row.year}-${row.speciesName}`;
 
+    if (!animalsByYearAndCountry[key]){
+      animalsByYearAndCountry[key] = 0;
+    }
     animalsByYearAndCountry[key] += 1;
   });
+
+  console.log(animalsByYearAndCountry)
   
 
   const trendsData = [];
