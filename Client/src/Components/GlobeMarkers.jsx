@@ -30,7 +30,7 @@ export function EndangeredAnimalsLocation(){
         fetch('/api/endangered_animal/logYear')
         .then((res) => {
             if(!res.ok){
-                throw new Error('Response is not okay');
+                throw new Error(`Failed to fetch yaers [Response is not okay]: ${res.status} ${res.statusText}`);
             }
             return res.json();
         })
@@ -62,7 +62,9 @@ export function EndangeredAnimalsLocation(){
         fetch(`/api/endangered_animal/year/${year}`)
         .then((res) => {
             if(!res.ok){
-                throw new Error('Response is not okay');
+                // https://developer.mozilla.org/en-US/docs/Web/API/Response
+                throw new Error(`Failed to fetch animals for recorded year [Response is not okay]: 
+                    ${res.status} ${res.statusText}`);
             }
             return res.json();
         })
