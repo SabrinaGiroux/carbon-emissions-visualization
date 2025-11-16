@@ -38,7 +38,7 @@ export default function createEmissionRouter(readDataset) {
         const countryLower = country.toLowerCase();
         results = results.filter(e => 
           e.code?.toLowerCase() === countryLower || 
-          e.entity?.toLowerCase().includes(countryLower)
+          e.country?.toLowerCase().includes(countryLower)
         );
       }
 
@@ -73,13 +73,15 @@ export default function createEmissionRouter(readDataset) {
       
       // get unique country + location
       const countriesMap = new Map();
+
       emissions.forEach(e => {
-        if (e.code && !countriesMap.has(e.code)) {
-          countriesMap.set(e.code, {
-            code: e.code,
+        const key = e.code || e.country;
+        if (key && !countriesMap.has(key)) {
+          countriesMap.set(key, {
+            code: e.code,      
             country: e.country,
-            lat: e.lat,
-            lng: e.lng
+            lat: Number(e.lat), 
+            lng: Number(e.lng)
           });
         }
       });
