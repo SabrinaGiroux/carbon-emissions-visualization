@@ -73,7 +73,7 @@ router.get('/', async (req, res) => {
  */
 router.get('/summary', async (req, res) => {
   try {
-    const trends = await readDataset('trends');
+    const trends = await getTrends();
 
     const {type = 'emission', order = 'asc'} = req.query;
 
@@ -91,8 +91,6 @@ router.get('/summary', async (req, res) => {
     return res.status(500).json({ error: 'Could not load trends data' });
   }
 });
-
-
 
 
 /**
@@ -117,38 +115,19 @@ router.get('/summary', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/species/:speciesName', (req, res) => {
-  // send stub/mock data / this will be implemented in phase 3!
-  
-  
-  const mockData = [{
-    'country':'Canada',
-    'year':'1996',
-    'emission':'3',
-    'wildlife': '10',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {
-    'country':'Canada',
-    'year':'2002',
-    'emission':'12',
-    'wildlife': '6',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {
-    'country':'Canada',
-    'year':'2007',
-    'emission':'4',
-    'wildlife': '3',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {'country':'Canada',
-    'year':'2009',
-    'emission':'20',
-    'wildlife': '1',
-    'animalName': 'Eubalaena glacialis'
-  }];
-  res.json(mockData);
+router.get('/species/:speciesName', async (req, res) => {
+  try {
+    const trends = await getTrends();
+
+    const speciesName = req.params.speciesName;
+
+    trends.filter((trend)=> trend.speciesName = speciesName);
+      
+    res.json(trends);
+  } catch (error){
+    console.error('Error: ', error);
+    return res.status(500).json({ error: 'Could not load trends data' });
+  }
 });
 
 /**
@@ -208,9 +187,6 @@ async function getTrends(){
     }
     animalsByYearAndCountry[key] += 1;
   });
-
-  console.log(animalsByYearAndCountry)
-  
 
   const trendsData = [];
   emissionsData.forEach((row)=>{
