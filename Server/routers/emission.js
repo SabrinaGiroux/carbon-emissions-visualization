@@ -1,4 +1,5 @@
 import express from 'express';
+// TODO: UPDATE SWAGGER
 
 // factory function
 export default function createEmissionRouter(readDataset) {
@@ -11,11 +12,6 @@ export default function createEmissionRouter(readDataset) {
  *     summary: Returns all the entries in the emissions collection
  *     description: Returns all the entries in the emissions collection
  *     parameters:
- *       - in: query
- *         name: year
- *         required: false
- *         schema:
- *           type: integer
  *       - in: query
  *         name: country
  *         required: false
@@ -32,27 +28,75 @@ export default function createEmissionRouter(readDataset) {
  *
 */
   emissionRouter.get('/', async (req, res) => {
-    const { country, year } = req.query;
+    const { country } = req.query;
     try{
       const emissions = await readDataset('emissions');
       let results = emissions;
 
       // country
       if (country) {
-        results = results.filter(e => e.country === country);
-      }
-      
-      // year
-      if (year) {
-        results = results.filter(e => e.year === year);
+        const countryLower = country.toLowerCase();
+        results = results.filter(e => 
+          e.code?.toLowerCase() === countryLower || 
+          e.entity?.toLowerCase().includes(countryLower)
+        );
       }
 
       res.json(results);
-    // eslint-disable-next-line no-unused-vars
-    }catch(error){
+    }catch{
       return res.status(500).json({ error: 'Emissions data could not be loaded' });
     }
 
+  });
+
+
+  /**
+   * @swagger
+   * /api/emission/countries:
+   *   get:
+   *     summary: Get list of all countries with coordinates
+   *     description: Returns unique list of countries with emissions data
+   *     responses:
+   *       200:
+   *         description: List of countries with coordinates
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: array
+   *        404:
+   *         description: Error if no matching entries were found
+   **/
+
+  emissionRouter.get('/countries', async (req, res) => {
+    try {
+      const emissions = await readDataset('emissions');
+      
+      // get unique country + location
+      const countriesMap = new Map();
+      emissions.forEach(e => {
+        if (e.code && !countriesMap.has(e.code)) {
+          countriesMap.set(e.code, {
+            code: e.code,
+            country: e.country,
+            lat: e.lat,
+            lng: e.lng
+          });
+        }
+      });
+
+      const countries = Array.from(countriesMap.values()).sort((a, b) => 
+        a.country.localeCompare(b.country)
+      );
+
+      if(countries.length === 0){
+        return res.status(404).json({ error: 'No Country Matching' });
+      }
+
+      res.json(countries);
+
+    } catch{
+      return res.status(500).json({ error: 'Countries data could not be loaded',});
+    }
   });
 
   
@@ -81,107 +125,26 @@ export default function createEmissionRouter(readDataset) {
 
   emissionRouter.get('/:country', async (req, res) => {
     const {country} = req.params;
-    //   const results = emissions.filter(e => e.country === country);
     try {
       const emissions = await readDataset('emissions');
-      const results = emissions.filter(e => e.country === country);
+      const countryLower = country.toLowerCase();
+
+      // code or country to be sure
+      const results = emissions.filter(e => 
+        e.code?.toLowerCase() === countryLower ||
+        e.country?.toLowerCase() === countryLower
+      );
 
       if(results.length === 0){
         return res.status(404).json({ error: 'No Country Matching' });
       }
 
       res.json(results);
-    // eslint-disable-next-line no-unused-vars
-    }catch(error){
-      return res.status(500).json({ error: 'Emissions data by country not loaded' });
+    }catch{
+      return res.status(500).json({ error: 'Emissions data by country could not be loaded' });
     }
   });
 
-
-  /**
- * @swagger
- * /api/emission/year/{year}:
- *   get:
- *     summary: Returns all the emissions based on the year parameter
- *     description: Returns all the emissions based on the year parameter
- *     parameters:
- *       - in: path
- *         name: year
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: A list of emissions for that specific year.
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *       404:
- *         description: Error if no matching entries were found
- */
-  emissionRouter.get('/year/:year', async (req, res) => {
-    const { year } = req.params;
-    //   const results = emissions.filter(e => e.year === year);
-    try {
-      const emissions = await readDataset('emissions');
-      const results = emissions.filter(e => e.year === year);
-      if (results.length === 0) {
-        return res.status(404).json({ error: 'No Year Matching' });
-      }
-
-      res.json(results);
-    // eslint-disable-next-line no-unused-vars
-    } catch(error){
-      return res.status(500).json({ error: 'Emissions data by year not loaded' });
-    }
-  });
-
-
-  /**
- * @swagger
- * /api/emission/{country}/years:
- *   get:
- *     summary: Returns all the years available for a country
- *     description: Returns all the years available for a country
- *     parameters:
- *       - in: path
- *         name: country
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: A list of years for that country
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *       404:
- *         description: Error if no matching entries were found
- */
-  emissionRouter.get('/:country/years', async (req, res) => {
-    const { country } = req.params;
-
-    try {
-      const emissions = await readDataset('emissions');
-      const countryData = emissions.filter(e => 
-        e.country.toLowerCase() === country.toLowerCase()
-      );
-
-      if (countryData.length === 0) {
-        return res.status(404).json({ error: 'Country not found' });
-      }
-
-      const years = [...new Set(countryData.map(item => item.year))].sort();
-      
-      res.json(years);
-
-    } catch (error) {
-      console.error('Error loading years data:', error);
-      return res.status(500).json({ error: 'Years data could not be loaded' });
-    }
-  });
-
+  
   return emissionRouter;
 }
