@@ -45,7 +45,7 @@ function App() {
         </p>
         <p>
           Using these recorded observations, 
-          our system then displays a chart comparing carbon emission levels to the number of individuals observed 
+          our system then displays a chart comparing carbon emission levels to the number of animals observed 
           for the selected species, 
           allowing users to visualize potential relationships between pollution and wildlife population changes.
         </p>
