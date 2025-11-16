@@ -8,5 +8,5 @@ markdown_tools/
 .ssh
 .bash_history
 deploy.zip
-**/dist
-./Client/.vite
+**/*.vite/
+**/*.gitkeep/
