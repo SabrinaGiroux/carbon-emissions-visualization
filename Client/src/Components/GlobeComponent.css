@@ -18,3 +18,8 @@
   border-color: #888;
   background-color: #fff;
 }
+
+#globe img {
+  border: none;
+  display: block;
+}
