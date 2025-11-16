@@ -190,6 +190,32 @@ router.get('/years/:minYear/:maxYear', (req, res) => {
   res.status(501).send('route not yet implemented!');
 });
 
+async function getTrends(){
+  const animalData = readDataset('endangered_animals');
+  const emissionsData = readDataset('emissions');
 
+  const animalOccurences= {};
+
+  // Get occurences of species per country as well as per  year
+  animalData.forEach((row)=>{
+    const key = `${row.country}-${row.year}-${row.animalName}`;
+
+    animalOccurences[key] += 1;
+  })
+  
+
+  const trendsData = emissionsData.map((row)=>{
+  
+
+    return {
+      'country': row.country,
+      'year': row.year,
+      'emission': row.totalEmission,
+      'wildlife': 
+    }
+  })
+
+
+}
 
 export default router;
