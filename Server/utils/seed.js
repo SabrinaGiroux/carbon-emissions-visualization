@@ -38,9 +38,9 @@ export async function filterCarbonEmissionData() {
       country: f.Entity,
       year: f.Year,
       totalEmission: f['Total including LUCF (per capita) (CAIT)'],
-      code: f.code,
-      lat: f.lat,
-      lng: f.lng,
+      code: f.country_code,
+      lat: f.latitude,
+      lng: f.longitude,
     }));
   emissionBySectorData = emissionBySectorData.
     filter(f =>
@@ -83,8 +83,6 @@ export async function populateTheDataStore() {
     process.exit();
   }
 }
-
-
 
 export const myHelper = {
   filterEndangeredSpeciesData, 

@@ -144,7 +144,6 @@ export default function createEmissionRouter(readDataset) {
       return res.status(500).json({ error: 'Emissions data by country could not be loaded' });
     }
   });
-
   
   return emissionRouter;
 }
