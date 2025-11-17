@@ -1,6 +1,5 @@
 import { processCSV } from './fileloader.js';
 import { db } from '../db/db.js';
-import { getName } from 'country-list';
 
 /***
  * @return endangeredSpeciesData
@@ -14,8 +13,7 @@ export async function filterEndangeredSpeciesData() {
       year: f.year,
       longitude: f.decimalLongitude,
       latitude: f.decimalLatitude,
-      individualCount: f.individualCount,
-      country: getName(f.countryCode || ' ')
+      individualCount: f.individualCount
     }));
   endangeredSpeciesData = endangeredSpeciesData.
     filter(f =>
@@ -23,8 +21,7 @@ export async function filterEndangeredSpeciesData() {
       f.year !== null &&
       f.latitude !== null &&
       f.longitude !== null &&
-      f.individualCount !== null &&
-      f.country !== null
+      f.individualCount
     ).
     slice(1);
   return endangeredSpeciesData;
@@ -35,18 +32,24 @@ export async function filterEndangeredSpeciesData() {
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterCarbonEmissionData() {
-  let emissionBySectorData = await processCSV('Server/data/CO2emissionsbysector(CAIT, 2020).csv');
+  let emissionBySectorData = await processCSV('Server/data/emissions_modified.csv');
   emissionBySectorData = emissionBySectorData.
     map(f => ({
       country: f.Entity,
       year: f.Year,
-      totalEmission: f['Total including LUCF (per capita) (CAIT)']
+      totalEmission: f['Total including LUCF (per capita) (CAIT)'],
+      code: f.country_code,
+      lat: f.latitude,
+      lng: f.longitude,
     }));
   emissionBySectorData = emissionBySectorData.
     filter(f =>
       f.country !== null &&
       f.year !== null &&
-      f.totalEmission !== null
+      f.totalEmission !== null &&
+      f.code !== null &&
+      f.lat !== null &&
+      f.lng !== null
     ).
     slice(1);
   return emissionBySectorData;
