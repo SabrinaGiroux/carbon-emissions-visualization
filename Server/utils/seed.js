@@ -24,7 +24,7 @@ export async function filterEndangeredSpeciesData() {
       f.latitude !== null &&
       f.longitude !== null &&
       f.individualCount !== null &&
-      f.country
+      f.country !== null
     ).
     slice(1);
   return endangeredSpeciesData;
