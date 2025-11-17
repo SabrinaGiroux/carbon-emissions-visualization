@@ -30,6 +30,7 @@ describe('Filter Data', () => {
       [{ 
         'speciesName': 'bear', 
         'year': '2011', 
+        'country': undefined,
         'longitude': '-47', 
         'latitude': '64',
         'individualCount': '1' 

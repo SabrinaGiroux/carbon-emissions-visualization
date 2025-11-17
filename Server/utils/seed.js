@@ -15,7 +15,7 @@ export async function filterEndangeredSpeciesData() {
       longitude: f.decimalLongitude,
       latitude: f.decimalLatitude,
       individualCount: f.individualCount,
-      country: getName(f.countryCode) 
+      country: getName(f.countryCode || ' ')
     }));
   endangeredSpeciesData = endangeredSpeciesData.
     filter(f =>
