@@ -35,17 +35,23 @@ router.get('/', async (req, res) => {
   try {
     const trends = await getTrends();
 
-    const { year, country } = req.query;
+    const { year, country, species } = req.query;
     let trendsData = trends;
 
     if (year){
       // filter trends by year
-      trendsData = trends.filter((trend) => trend.year === year);
+      trendsData = trendsData.filter((trend) => trend.year === year);
     }
 
     if (country){
       // filter trends by country
-      trendsData = trends.filter((trend) => trend.country === country);
+      trendsData = trendsData.filter((trend) => trend.country === country);
+    }
+
+
+    if (species){
+      // filter trends by species
+      trendsData = trendsData.filter((trend) => trend.animalName  === species);
     }
       
     res.json(trendsData);
@@ -121,9 +127,9 @@ router.get('/species/:speciesName', async (req, res) => {
 
     const speciesName = req.params.speciesName;
 
-    trends.filter((trend)=> trend.speciesName = speciesName);
+    const filteredTrends = trends.filter((trend)=> trend.animalName === speciesName);
       
-    res.json(trends);
+    res.json(filteredTrends);
   } catch (error){
     console.error('Error: ', error);
     return res.status(500).json({ error: 'Could not load trends data' });
