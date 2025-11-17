@@ -53,6 +53,9 @@ router.get('/', async (req, res) => {
       // filter trends by species
       trendsData = trendsData.filter((trend) => trend.animalName  === species);
     }
+    
+    // sort by year by default
+    trendsData.sort((a, b) => a.year - b.year);
       
     res.json(trendsData);
   } catch (error){
