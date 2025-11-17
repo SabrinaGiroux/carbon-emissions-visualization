@@ -152,7 +152,29 @@ router.get('/speciesName/:speciesName', async (req, res) => {
   res.json(results);
 });
 
-// Chart 1
+
+/**
+ * @swagger
+ * /api/endangered_animal/record/:country:
+ *   get:
+ *     summary: Returns all instances based on the country parameter
+ *     description: Returns all instances based on the country parameter
+ *     parameters:
+ *       - in: path
+ *         name: speciesName
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: The total individuals found per year, at a selected country
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
+ */
 router.get('/record/:country', async (req, res) => {
   const { country } = req.params;
   const animalData = await readDB.readDataset('endangered_animals');
@@ -177,7 +199,29 @@ router.get('/record/:country', async (req, res) => {
   });
 });
 
-// Chart 2
+
+/**
+ * @swagger
+ * /api/endangered_animal/species-record/:speciesName:
+ *   get:
+ *     summary: Returns all instances based on the name parameter
+ *     description: Returns all instances based on the name parameter
+ *     parameters:
+ *       - in: path
+ *         name: speciesName
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: All the countries and instances found based on the specie selected
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *       404:
+ *         description: Error if no matching entries were found
+ */
 router.get('/species-record/:speciesName', async (req, res) => {
   const { speciesName } = req.params;
   const animalData = await readDB.readDataset('endangered_animals');
