@@ -210,9 +210,7 @@ describe('GET / ', () => {
       error: 'No data was documented for the selected animal'
     });
     expect(response.statusCode).to.equal(404);
-  });
-
-  
+  });  
 });
 
 describe('GET / ', () => {
@@ -243,5 +241,120 @@ describe('GET / ', () => {
     const response = await request(app).get('/api/endangered_animal/logYear');
     expect(response.statusCode).to.equal(200);
     expect(response.body).to.deep.equal([]);
+  });
+});
+
+
+
+
+
+
+
+
+// Checks that all instances are saved
+describe('GET / ', () => {
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  // Valid data
+  it('It should return all the instances based on the country', async() => {
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
+    readDatasetStub.resolves(
+      [
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Lion',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2014',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        }
+      ]
+    );
+    const response = await request(app).get('/api/endangered_animal/record/Germany');
+    expect(response.body).to.deep.equal(
+      {
+        'country': 'Germany',
+        'totalPerCountry': {
+          '2014': 1,
+          '2016': 2
+        }
+      }
+    );
+    expect(response.statusCode).to.equal(200);
+  });
+
+  // Valid data
+  it('It should return all the instances based on the specie', async() => {
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
+    readDatasetStub.resolves(
+      [
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Canada'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2014',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Bear',
+          'year': '2014',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        }
+      ]
+    );
+    const response = await request(app).get('/api/endangered_animal/species-record/Cricetus cricetus');
+    expect(response.body).to.deep.equal(
+      {
+        'speciesName': 'Cricetus cricetus',
+        'totalPerCountry': {
+          'Germany': {
+            '2014': 1,
+            '2016': 1
+          },
+          'Canada':{
+            '2016': 1
+          }
+        }
+      }
+    );
+    expect(response.statusCode).to.equal(200);
   });
 });
