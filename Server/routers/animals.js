@@ -166,16 +166,16 @@ router.get('/record/:country', async (req, res) => {
   const totalPerCountry = results.reduce((acc, cur) => {
     const year = cur.year;
     // Add 1 to the current count for that year
-    acc[year] = (acc[year] || 0)+ 1;
+    acc[year] = (acc[year] || 0) + 1;
     return acc;
     // Initializes the object (starts with nothing)
-  }, {})
+  }, {});
 
   res.json({
     country,
     totalPerCountry
-  })
-})
+  });
+});
 
 // Chart 2
 router.get('/species-record/:speciesName', async (req, res) => {
@@ -196,15 +196,15 @@ router.get('/species-record/:speciesName', async (req, res) => {
       acc[country] = {};
     }
     // Increament the count for that country
-    acc[country][year] = (acc[country][year] || 0)+ 1;
+    acc[country][year] = (acc[country][year] || 0) + 1;
     return acc;
     // Initializes the object (starts with nothing)
-  }, {})
+  }, {});
 
   res.json({
     speciesName,
     totalPerCountry
-  })
-})
+  });
+});
 
 export default router;
