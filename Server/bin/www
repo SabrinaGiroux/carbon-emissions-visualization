@@ -19,7 +19,7 @@ try {
 
 catch (error) {
   if (db) {
-     await db.close();
+    await db.close();
   }
   console.error(error)
 }
