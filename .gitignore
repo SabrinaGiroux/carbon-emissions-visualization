@@ -12,3 +12,4 @@ deploy.zip
 dist/
 **/dist/
 **/*.gitkeep
+*.pem
