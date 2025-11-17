@@ -63,9 +63,9 @@ export default function createEmissionRouter(readDataset) {
    *           application/json:
    *             schema:
    *               type: array
-   *        404:
+   *       404:
    *         description: Error if no matching entries were found
-   **/
+   */
 
   emissionRouter.get('/countries', async (req, res) => {
     try {

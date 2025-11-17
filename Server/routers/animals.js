@@ -129,7 +129,7 @@ router.get('/year/:year', async (req, res) => {
  *         name: speciesName
  *         required: true
  *         schema:
- *           type: integer
+ *           type: string
  *     responses:
  *       200:
  *         description: A list of endangered animals for that specific species.
@@ -155,23 +155,23 @@ router.get('/speciesName/:speciesName', async (req, res) => {
 
 /**
  * @swagger
- * /api/endangered_animal/record/:country:
+ * /api/endangered_animal/record/{country}:
  *   get:
  *     summary: Returns all instances based on the country parameter
  *     description: Returns all instances based on the country parameter
  *     parameters:
  *       - in: path
- *         name: speciesName
+ *         name: country
  *         required: true
  *         schema:
- *           type: integer
+ *           type: string
  *     responses:
  *       200:
  *         description: The total individuals found per year, at a selected country
  *         content:
  *           application/json:
  *             schema:
- *               type: array
+ *               type: object
  *       404:
  *         description: Error if no matching entries were found
  */
@@ -202,7 +202,7 @@ router.get('/record/:country', async (req, res) => {
 
 /**
  * @swagger
- * /api/endangered_animal/species-record/:speciesName:
+ * /api/endangered_animal/species-record/{speciesName}:
  *   get:
  *     summary: Returns all instances based on the name parameter
  *     description: Returns all instances based on the name parameter
@@ -211,14 +211,14 @@ router.get('/record/:country', async (req, res) => {
  *         name: speciesName
  *         required: true
  *         schema:
- *           type: integer
+ *           type: string
  *     responses:
  *       200:
  *         description: All the countries and instances found based on the specie selected
  *         content:
  *           application/json:
  *             schema:
- *               type: array
+ *               type: object
  *       404:
  *         description: Error if no matching entries were found
  */

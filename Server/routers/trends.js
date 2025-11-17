@@ -140,7 +140,7 @@ router.get('/:speciesName', (req, res) => {
  *         schema:
  *           type: string
  *       - in: path
- *         name: minYear
+ *         name: maxYear
  *         required: true
  *         schema:
  *           type: string
