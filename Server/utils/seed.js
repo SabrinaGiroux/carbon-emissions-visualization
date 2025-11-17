@@ -32,7 +32,7 @@ export async function filterEndangeredSpeciesData() {
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterCarbonEmissionData() {
-  let emissionBySectorData = await processCSV('data/emissions_modified.csv');
+  let emissionBySectorData = await processCSV('Server/data/emissions_modified.csv');
   emissionBySectorData = emissionBySectorData.
     map(f => ({
       country: f.Entity,
@@ -83,7 +83,6 @@ export async function populateTheDataStore() {
     process.exit();
   }
 }
-
 
 export const myHelper = {
   filterEndangeredSpeciesData, 

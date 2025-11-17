@@ -9,16 +9,17 @@ import 'leaflet/dist/leaflet.css';
  * @returns a leaflet-react component
  */
 export default function MapEmission() {
-  const [selectedCountry, setSelectedCountry] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState(null);
   const [countries, setCountries] = useState([]);
   const [countryInfo, setCountryInfo] = useState(null);
 
-  const [loading, setLoading] = useState(false);
+  const [mapLoading, setMapLoading] = useState(false);
+  const [countryLoading, setCountryLoading] = useState(false);
   const [error, setError] = useState(null);
 
   // get all countries (to create marker)
   function fetchCountries() {
-    setLoading(true);
+    setMapLoading(true);
     setError(null);
 
     fetch('/api/emission/countries')
@@ -28,20 +29,20 @@ export default function MapEmission() {
       })
       .then(data => {
         setCountries(data);
-        setLoading(false);
+        setMapLoading(false);
       })
       .catch(err => {
         setError(err.message);
-        setLoading(false);
+        setMapLoading(false);
       });
   }
 
   // fetch info for a singular country
-  function fetchCountryInfo(countryCode) {
-    setLoading(true);
+  function fetchCountryInfo(country) {
+    setCountryLoading(true);
     setError(null);
 
-    fetch(`/api/emission/${countryCode}`)
+    fetch(`/api/emission/${country.code}`)
       .then(res => {
         if (!res.ok) {
           throw new Error('Could not load country data');
@@ -50,12 +51,12 @@ export default function MapEmission() {
       })
       .then(data => {
         setCountryInfo(data);
-        setSelectedCountry(countryCode);
-        setLoading(false);
+        setSelectedCountry(country);
+        setCountryLoading(false);
       })
       .catch(err => {
         setError(err.message);
-        setLoading(false);
+        setCountryLoading(false);
       });
   }
 
@@ -63,12 +64,12 @@ export default function MapEmission() {
     fetchCountries();
   }, []);
 
-
-  if (loading) {
-      return <p>Loading emissions data...</p>
+  // only load first time
+  if (mapLoading  && countries.length === 0) {
+    return <p>Loading emissions data...</p>;
   }
   
-  if (error){
+    if (error){
       return(
         <div>
           <p>Error: {error}</p>
@@ -83,12 +84,12 @@ export default function MapEmission() {
 
   return (
     <div>
-        {/* leaflet map */}
-        <MapContainer
+      {/* leaflet map */}
+      <MapContainer
         center={[20, 0]}
         zoom={2} 
         style={{ height: '400px'}}
-        >
+      >
 
         <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -99,24 +100,49 @@ export default function MapEmission() {
           <Marker key={entry.code} 
                   position={[Number(entry.lat), Number(entry.lng)]}
                   eventHandlers={{
-                    click: () => fetchCountryInfo(entry.code)
+                    click: () => fetchCountryInfo(entry)                  
                   }}
           >
 
             <Popup>
-              <strong>{entry.country}</strong>
-              <br />
-              GRAPH HERE (TBA)
+              <div>
+                <strong>{entry.country}</strong>
+                <br />
+                <small>Code: {entry.code}</small>
+                <br />
+                GRAPH HERE (TBA)
+                <br />
+                <button
+                  onClick={() => fetchCountryInfo(entry)}
+                  disabled={countryLoading}
+                >
+                  {countryLoading ? 'Loading...' : 'View Data'}
+                </button>
+              </div>
             </Popup>
           </Marker>
         ))}
-        </MapContainer> 
+      </MapContainer> 
+
+      {countryLoading && (
+        <div>
+          <p>Loading country data...</p>
+        </div>
+      )}
 
 
       {/* Selected Country Info || GRAPH TBA */}
-      {selectedCountry && countryInfo && (
+      {selectedCountry && countryInfo && !countryLoading &&(
         <div style={{ marginTop: '20px' }}>
-          <h3>Selected Country: {selectedCountry}</h3>
+          <h3>Selected Country: {selectedCountry.country}</h3>
+          <button
+              onClick={() => {
+                setSelectedCountry(null);
+                setCountryInfo(null);
+              }}
+              >
+              X
+          </button>
           <p>Data entries available: {countryInfo.length}</p>
         </div>
       )}
