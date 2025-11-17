@@ -152,7 +152,7 @@ router.get('/speciesName/:speciesName', async (req, res) => {
   res.json(results);
 });
 
-
+// Chart 1
 router.get('/record/:country', async (req, res) => {
   const { country } = req.params;
   const animalData = await myHelper.readDataset('endangered_animals');
@@ -162,14 +162,47 @@ router.get('/record/:country', async (req, res) => {
     return res.status(404).json({ error: 'No data was documented for the selected animal' });
   }
 
+  // Count the number of endangered species records per year
   const totalPerCountry = results.reduce((acc, cur) => {
     const year = cur.year;
+    // Add 1 to the current count for that year
     acc[year] = (acc[year] || 0)+ 1;
     return acc;
+    // Initializes the object (starts with nothing)
   }, {})
 
   res.json({
     country,
+    totalPerCountry
+  })
+})
+
+// Chart 2
+router.get('/species-record/:speciesName', async (req, res) => {
+  const { speciesName } = req.params;
+  const animalData = await myHelper.readDataset('endangered_animals');
+  const results = animalData.filter(r => r.speciesName === speciesName);
+
+  if (results.length === 0) {
+    return res.status(404).json({ error: 'No data was documented for the selected animal' });
+  }
+
+  // Count the number of endangered species records per year
+  const totalPerCountry = results.reduce((acc, cur) => {
+    const year = cur.year;
+    const country = cur.country;
+    // If the country isn't added, initialize it as an empty object
+    if (!acc[country]){
+      acc[country] = {};
+    }
+    // Increament the count for that country
+    acc[country][year] = (acc[country][year] || 0)+ 1;
+    return acc;
+    // Initializes the object (starts with nothing)
+  }, {})
+
+  res.json({
+    speciesName,
     totalPerCountry
   })
 })
