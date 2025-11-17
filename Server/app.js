@@ -28,9 +28,6 @@ const swaggerSpec = swaggerJSDoc(options);
 
 const app = express(); 
 
-//enable JSON parsing for all routes
-app.use(express.json());
-
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //emission route
@@ -43,7 +40,7 @@ app.use('/api/endangered_animal', router);
 app.use('/api/trends', trendsRouter);
  
 ///other routes
-app.use(express.static('Client/dist'));
+app.use(express.static('../Client/dist'));
 
 app.use((req, res) => {
   res.status(404).send('Page not found');

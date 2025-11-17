@@ -8,11 +8,21 @@ try {
     console.log(`Server listening on port 3000`);
   });
 
-    // Add code to shutdown server
-  process.on('SIGTERM', () => {
+  // Add code to shutdown server
+  process.on('SIGTERM', async () => {
     console.debug('SIGTERM signal received: closing HTTP server');
-    server.close(() => {
+    server.close(async () => {
       console.debug('HTTP server closed');
+      await db.close();
+    });
+  });
+
+  // Add code to shutdown server
+  process.on('SIGINT', async () => {
+    console.debug('SIGINT signal received: closing HTTP server');
+    server.close(async () => {
+      console.debug('HTTP server closed');
+      await db.close();
     });
   });
 }
