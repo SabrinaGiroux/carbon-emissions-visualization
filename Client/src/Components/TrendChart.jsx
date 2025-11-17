@@ -20,7 +20,7 @@ function TrendChart({chosenAnimal}){
     setLoading(true);
     setError(null);
   
-    fetch(`/api/trends/?species=${chosenAnimal}`)
+    fetch(`/api/trends/?species=${chosenAnimal.speciesName}`)
       .then(response => {
         if (!response.ok){
           throw Error(response);
@@ -86,7 +86,7 @@ function TrendChart({chosenAnimal}){
             },
             title: {
               display: true,
-              text:  `Trends for ${chosenAnimal}`,
+              text:  `Trends for ${chosenAnimal.speciesName}`,
               font: {
               size: 18,
               weight: 'bold',
