@@ -130,7 +130,6 @@ export default function MapEmission() {
         </div>
       )}
 
-
       {/* Selected Country Info || GRAPH TBA */}
       {selectedCountry && countryInfo && !countryLoading &&(
         <div style={{ marginTop: '20px' }}>
