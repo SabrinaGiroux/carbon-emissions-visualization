@@ -6,7 +6,7 @@ import request from 'supertest';
 const expect = chai.expect;
 chai.use(chaiAsPromised);
 
-import { myHelper } from '../utils/read-db.js';
+import { readDB } from '../utils/read-db.js';
 import app from '../app.js';
 
 // Checks that all the entries are displayed on the root page
@@ -17,7 +17,7 @@ describe('GET / ', () => {
 
   // Valid data
   it('It should return all the entries in the database', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves(
       [
         {
@@ -60,7 +60,7 @@ describe('GET / ', () => {
 
   // Invalid data
   it('It should return status code 500', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     // Server throws an error: https://sinonjs.org/releases/latest/stubs/
     readDatasetStub.rejects(new Error('Server Error'));
     const response = await request(app).get('/api/endangered_animal');
@@ -79,7 +79,7 @@ describe('GET / ', () => {
 
   // Valid data
   it('It should return all the entries in the database based on the year', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves(
       [
         {
@@ -115,7 +115,7 @@ describe('GET / ', () => {
 
   // Invalid data
   it('It should return status code 404', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves(
       [
         {
@@ -150,7 +150,7 @@ describe('GET / ', () => {
 
   // Valid data
   it('It should return all the entries in the database based on the species name', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves(
       [
         {
@@ -186,7 +186,7 @@ describe('GET / ', () => {
 
   // Invalid data
   it('It should return status code 404', async() => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves(
       [
         {
@@ -221,7 +221,7 @@ describe('GET / ', () => {
   });
 
   it('It should return an array with unique years', async () => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves([
       { year: '2016' },
       { year: '2015' },
@@ -237,7 +237,7 @@ describe('GET / ', () => {
   });
 
   it('It should return an empty array if dataset is empty', async () => {
-    const readDatasetStub = sinon.stub(myHelper, 'readDataset');
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
     readDatasetStub.resolves([]);
 
     const response = await request(app).get('/api/endangered_animal/logYear');

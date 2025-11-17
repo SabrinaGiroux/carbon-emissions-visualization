@@ -18,5 +18,5 @@ export async function readDataset(collection){
   }
 }
 
-export const myHelper = {readDataset};
-export default myHelper;
+export const readDB = {readDataset};
+export default readDB;

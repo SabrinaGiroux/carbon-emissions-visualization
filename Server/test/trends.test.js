@@ -2,13 +2,13 @@ import * as chai from 'chai';
 const expect = chai.expect;
 import app from '../app.js';
 import request from 'supertest';
-import { myHelper } from '../utils/read-db.js';
+import { readDB } from '../utils/read-db.js';
 import sinon from 'sinon';
 
 describe('Trends Route Testing', () => {
 
   beforeEach(()=>{
-    const dbStub = sinon.stub(myHelper, 'readDataset');
+    const dbStub = sinon.stub(readDB, 'readDataset');
     dbStub.resolves([
       {'trendId': 1, 'country': 'france', 'year': 1999, 'emissionChange': '17', 
         'animalChange': '-23', 'correlation': 0.5},

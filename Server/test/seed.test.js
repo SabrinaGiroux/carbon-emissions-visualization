@@ -7,7 +7,7 @@ const expect = chai.expect;
 chai.use(chaiAsPromised);
 
 import { db } from '../db/db.js';
-import { myHelper } from '../utils/seed.js';
+import { seed } from '../utils/seed.js';
 
 // Verifies if the data is being filtered
 describe('Filter Data', () => {
@@ -25,7 +25,7 @@ describe('Filter Data', () => {
   }); 
 
   it('Should filter the array of endangered animals from the file loader', async() => {
-    const response = await myHelper.filterEndangeredSpeciesData();
+    const response = await seed.filterEndangeredSpeciesData();
     expect(response).to.deep.equal(
       [{ 
         'speciesName': 'bear', 
@@ -56,7 +56,7 @@ describe('Populate the DB', () => {
       resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
         bear\t 2011\t canada\t-47\t 64\t1`);
         
-    const filterAnimalDataStub = sinon.stub(myHelper, 'filterCarbonEmissionData');
+    const filterAnimalDataStub = sinon.stub(seed, 'filterCarbonEmissionData');
     filterAnimalDataStub.
       resolves(
         [{ 
@@ -71,7 +71,7 @@ describe('Populate the DB', () => {
         }]
       );
 
-    const filterEmissionDataStub = sinon.stub(myHelper, 'filterEndangeredSpeciesData');
+    const filterEmissionDataStub = sinon.stub(seed, 'filterEndangeredSpeciesData');
     filterEmissionDataStub.
       resolves(
         [{ 
@@ -112,20 +112,20 @@ describe('Populate the DB', () => {
 
   // Verifies that the user is connected 
   it('Should connect to the db once', async() => {
-    await myHelper.populateTheDataStore(); 
+    await seed.populateTheDataStore(); 
     expect(databaseConnectStub.callCount).to.equal(1);
   });
 
   // Verifies that the db is populated
   it('Should populate the endangered animal collection', async() => {
     const databaseCreateManyStub = sinon.stub(db, 'createMany');
-    await myHelper.populateTheDataStore();        
+    await seed.populateTheDataStore();        
     expect(databaseCreateManyStub.callCount).to.equal(2);
   });
 
   // Verifies that the db is closed at the end
   it('Should close the db at the end', async() => {
-    await myHelper.populateTheDataStore(); 
+    await seed.populateTheDataStore(); 
     expect(databaseCloseStub.callCount).to.equal(1);
   });
 
