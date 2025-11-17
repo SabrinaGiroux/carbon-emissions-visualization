@@ -159,7 +159,7 @@ router.get('/record/:country', async (req, res) => {
   const results = animalData.filter(r => r.country === country);
 
   if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected animal' });
+    return res.status(404).json({ error: 'No data was documented for the selected country' });
   }
 
   // Count the number of endangered species records per year
