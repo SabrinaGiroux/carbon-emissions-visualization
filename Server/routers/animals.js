@@ -152,4 +152,26 @@ router.get('/speciesName/:speciesName', async (req, res) => {
   res.json(results);
 });
 
+
+router.get('/record/:country', async (req, res) => {
+  const { country } = req.params;
+  const animalData = await myHelper.readDataset('endangered_animals');
+  const results = animalData.filter(r => r.country === country);
+
+  if (results.length === 0) {
+    return res.status(404).json({ error: 'No data was documented for the selected animal' });
+  }
+
+  const totalPerCountry = results.reduce((acc, cur) => {
+    const year = cur.year;
+    acc[year] = (acc[year] || 0)+ 1;
+    return acc;
+  }, {})
+
+  res.json({
+    country,
+    totalPerCountry
+  })
+})
+
 export default router;
