@@ -52,9 +52,6 @@ export async function filterCarbonEmissionData() {
   return emissionBySectorData;
 }
 
-// console.log(await filterEndangeredSpeciesData());
-// console.log(await filterCarbonEmissionData());
-
 /***
  * Populates the db by creating two entities 
  */
