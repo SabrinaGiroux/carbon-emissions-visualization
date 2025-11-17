@@ -340,7 +340,8 @@ describe('GET / ', () => {
         }
       ]
     );
-    const response = await request(app).get('/api/endangered_animal/species-record/Cricetus cricetus');
+    const response = await request(app).
+      get('/api/endangered_animal/species-record/Cricetus cricetus');
     expect(response.body).to.deep.equal(
       {
         'speciesName': 'Cricetus cricetus',
