@@ -94,3 +94,4 @@ npm run dev
     - https://github.com/vasturiano/react-globe.gl/blob/master/example/html-markers/index.html
 - https://www.npmjs.com/package/country-list
     - https://github.com/fannarsh/country-list
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
