@@ -31,7 +31,8 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
     el.onclick = () => {
       setSelectedAnimal({
         speciesName: d.speciesName,
-        country: d.country
+        country: d.country,
+        year: d.year
       });
     };
     return el;
