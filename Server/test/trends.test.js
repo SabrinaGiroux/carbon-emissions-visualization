@@ -61,13 +61,28 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends/summary', () => {
-    it.skip('should return a summary of trends as json', async() => {
+    it('should return a summary of trends as json', async() => {
       const response = await request(app).get('/api/trends/summary');
-      expect(response.body[0]).to.deep.equal(
-        [{'country': 'canada', 'overallEmission': 'increase', 
-          'overallEndangeredAnimals:': 'decrease'},
-        {'country': 'austria', 'overallEmission': 'increase', 
-          'overallEndangeredAnimals:': 'decrease'},]
+      expect(response.body).to.deep.equal(
+        [{'country': 'France', 'year': 2006, 'emission': '10.0', 'wildlife': '23',
+          'animalName': 'Whale'},
+        {'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
+          'animalName': 'Hamster'},
+        {'country': 'Brazil', 'year': 2015, 'emission': '18.432', 'wildlife': '107',
+          'animalName': 'Dog'},]
+      );
+      expect(response.statusCode).to.equal(200);
+    });
+
+    it('should return a summary of trends as json sorted in desc order by wildlife', async() => {
+      const response = await request(app).get('/api/trends/summary?type=wildlife&order=desc');
+      expect(response.body).to.deep.equal(
+        [{'country': 'Brazil', 'year': 2015, 'emission': '18.432', 'wildlife': '107',
+          'animalName': 'Dog'},
+        {'country': 'France', 'year': 2006, 'emission': '10.0', 'wildlife': '23',
+          'animalName': 'Whale'},
+        {'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
+          'animalName': 'Hamster'}]
       );
       expect(response.statusCode).to.equal(200);
     });
@@ -93,18 +108,13 @@ describe('Trends Route Testing', () => {
     });
   });
 
-  describe('GET /api/trend/:speciesName', () => {
-    it.skip('should return a list of data about an animal', async() => {
-      const response = await request(app).get('/api/trends/Eubalaena%20glacialis');
+  describe('GET /api/trend/species/:speciesName', () => {
+    it('should return a list of data about an animal', async() => {
+      const response = await request(app).get('/api/trends/species/Dog');
       expect(response.statusCode).to.equal(200);
-      expect(response.body[0]).to.deep.equal(
-        {
-          'country':'Canada',
-          'year':'1996',
-          'emission':'3',
-          'wildlife': '10',
-          'animalName': 'Eubalaena glacialis'
-        }
+      expect(response.body).to.deep.equal(
+        [{'country': 'Brazil', 'year': 2015, 'emission': '18.432', 'wildlife': '107',
+          'animalName': 'Dog'}],
       );
     });
   });
