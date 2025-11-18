@@ -251,4 +251,50 @@ router.get('/species-record/:speciesName', async (req, res) => {
   });
 });
 
+/**
+ * @swagger
+ * /api/endangered_animal/species-record/{speciesName}:
+ *   get:
+ *     summary: Returns all instances based on the name parameter
+ *     description: Returns all instances based on the name parameter
+ *     parameters:
+ *       - in: path
+ *         name: speciesName
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: All the countries and instances found based on the specie selected
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *       404:
+ *         description: Error if no matching entries were found
+ */
+router.get('/species-record/:speciesName/:country', async (req, res) => {
+  const { speciesName, country } = req.params;
+  const animalData = await readDB.readDataset('endangered_animals');
+  const results = animalData.filter(r => r.speciesName === speciesName && r.country === country);
+
+  if (results.length === 0) {
+    return res.status(404).json({ error: 'No data was documented for the selected animal' });
+  }
+
+  // Count the number of endangered species records per year
+  const totalInCountry = results.reduce((acc, cur) => {
+    const year = cur.year;
+    // Increament the count for that country
+    acc[year] = (acc[year] || 0) + 1;
+    return acc;
+    // Initializes the object (starts with nothing)
+  }, {});
+
+  res.json({
+    speciesName,
+    totalInCountry
+  });
+});
+
 export default router;
