@@ -14,6 +14,7 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
     lat: parseFloat(e.latitude),
     lng: parseFloat(e.longitude),
     speciesName: e.speciesName,
+    country: e.country,
     year: e.year,
     size: 35,
     imgUrl: markeIcon
@@ -28,7 +29,10 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
     el.style.cursor = 'pointer';
     el.style['pointer-events'] = 'auto';
     el.onclick = () => {
-      setSelectedAnimal(d.speciesName);
+      setSelectedAnimal({
+        speciesName: d.speciesName,
+        country: d.country
+      });
     };
     return el;
   };
