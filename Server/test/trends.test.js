@@ -41,21 +41,21 @@ describe('Trends Route Testing', () => {
   });
 
   describe('GET /api/trends?country=', () => {
-    it.skip('should return all trends in canada', async () => {
-      const response = await request(app).get('/api/trends?country=canada');
+    it('should return all trends in canada', async () => {
+      const response = await request(app).get('/api/trends?country=Canada');
       expect(response.body[0]).to.deep.equal(
-        [{'trendId': 54, 'country': 'canada', 'year': 1996, 'emissionChange': '-43', 
-          'animalChange': '53', 'correlation': 0.8}]);
+        {'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
+          'animalName': 'Hamster'});
         
       expect(response.statusCode).to.equal(200);
       
     });
 
-    it.skip('should return a 404 error due to wrong input', async () => {
+    it('should return an empty error due to wrong input', async () => {
       const response = await request(app).get('/api/trends?country=bladfsdf');
-      expect(response.body[0]).to.deep.equal('could not find data for country: bladfsdf');
+      expect(response.body).to.deep.equal([]);
         
-      expect(response.statusCode).to.equal(404);
+      expect(response.statusCode).to.equal(200);
       
     });
   });
