@@ -253,19 +253,24 @@ router.get('/species-record/:speciesName', async (req, res) => {
 
 /**
  * @swagger
- * /api/endangered_animal/species-record/{speciesName}:
+ * /api/endangered_animal/species-record/{speciesName}/{country}:
  *   get:
- *     summary: Returns all instances based on the name parameter
- *     description: Returns all instances based on the name parameter
+ *     summary: Returns all instances based on the name and country parameter
+ *     description: Returns all instances based on the name and country parameter
  *     parameters:
  *       - in: path
  *         name: speciesName
  *         required: true
  *         schema:
  *           type: string
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
  *     responses:
  *       200:
- *         description: All the countries and instances found based on the specie selected
+ *         description: All the countries and instances found based on the specie and country selected
  *         content:
  *           application/json:
  *             schema:
