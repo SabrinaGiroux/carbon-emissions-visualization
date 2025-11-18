@@ -8,7 +8,7 @@ import sinon from 'sinon';
 describe('Trends Route Testing', () => {
 
   beforeEach(()=>{
-    const dbStub = sinon.stub(readDB, 'readDataset');
+    const dbStub = sinon.stub(readDB, 'getTrends');
     dbStub.resolves([
       {'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
         'animalName': 'Hamster'},
@@ -19,17 +19,21 @@ describe('Trends Route Testing', () => {
     ]);
   });
 
+  afterEach(() => {
+    sinon.restore();
+  });
+
   describe('GET /api/trends/', () => {
-    it.skip('should return all trends in the db', async() => {
-      const response = await request(app).get('/api/trends');
-      expect(response.body[0]).to.deep.equal(
+    it('should return all trends in the db', async() => {
+      const response = await request(app).get('/api/trends/');
+      expect(response.body).to.deep.equal(
         [
-          {'trendId': 1, 'country': 'france', 'year': 1999, 'emissionChange': '17', 
-            'animalChange': '-23', 'correlation': 0.5},
-          {'trendId': 2, 'country': 'canada', 'year': 2005, 'emissionChange': '30', 
-            'animalChange': '1', 'correlation': 0.02},
-          {'trendId': 3, 'country': 'usa', 'year': 2012, 'emissionChange': '10', 
-            'animalChange': '-10', 'correlation': 0.4}
+          {'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
+            'animalName': 'Hamster'},
+          {'country': 'France', 'year': 2006, 'emission': '10.0', 'wildlife': '23',
+            'animalName': 'Whale'},
+          {'country': 'Brazil', 'year': 2015, 'emission': '18.432', 'wildlife': '107',
+            'animalName': 'Dog'},
         ]
       );
       expect(response.statusCode).to.equal(200);
