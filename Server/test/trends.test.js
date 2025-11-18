@@ -73,21 +73,22 @@ describe('Trends Route Testing', () => {
     });
   });
 
-  describe('GET /api/trends/:minYear/:maxYear', () => {
-    it.skip('should return all trends within min and max year', async() => {
-      const response = await request(app).get('/api/trends/1999/2006');
-      expect(response.body[0]).to.deep.equal(
-        {'trendId': 1, 'country': 'france', 'year': 1999, 'emissionChange': '17', 
-          'animalChange': '-23', 'correlation': 0.5},
-        {'trendId': 2, 'country': 'canada', 'year': 2005, 'emissionChange': '30', 
-          'animalChange': '1', 'correlation': 0.02},
+  describe('GET /api/trends/years/:minYear/:maxYear', () => {
+    it('should return all trends within min and max year', async() => {
+      const response = await request(app).get('/api/trends/years/1990/2007');
+      expect(response.body).to.deep.equal(
+        [{'country': 'Canada', 'year': 1990, 'emission': '15.675', 'wildlife': '3',
+          'animalName': 'Hamster'},
+        {'country': 'France', 'year': 2006, 'emission': '10.0', 'wildlife': '23',
+          'animalName': 'Whale'}]
       );
       expect(response.statusCode).to.equal(200);
     });
 
-    it.skip('should throw error due to invalid input', async() => {
-      const response = await request(app).get('/api/trends/2203223/049345');
-      expect(response.body[0]).to.deep.equal('please enter the correct years');
+    it('should throw error due to invalid input', async() => {
+      const response = await request(app).get('/api/trends/years/hgfghg/gffgd');
+      expect(response.body).to.deep.equal({ 
+        error: 'years must be between 1990 and 2016 (inclusive)' });
       expect(response.statusCode).to.equal(400);
     });
   });

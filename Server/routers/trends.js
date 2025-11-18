@@ -173,8 +173,8 @@ router.get('/years/:minYear/:maxYear', async (req, res) => {
     const { maxYear, minYear } = req.params;
 
     // Convert min and Max year to a number
-    const max = Number(maxYear) || 2016;
-    const min = Number(minYear) || 1990;
+    const max = Number(maxYear) || -1;
+    const min = Number(minYear) || -1;
     
     if (min < 1990 || max > 2016 || min > max){
       res.status(400).json({ error: 'years must be between 1990 and 2016 (inclusive)' });
