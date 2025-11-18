@@ -1,5 +1,5 @@
 import express from 'express';
-import { readDataset } from '../utils/read-db.js';
+import {readDB} from '../utils/read-db.js';
 
 const router = express.Router();
 
@@ -33,7 +33,7 @@ const router = express.Router();
 */
 router.get('/', async (req, res) => {
   try {
-    const trends = await getTrends();
+    const trends = await readDB.getTrends();
 
     const { year, country, species } = req.query;
     let trendsData = trends;
@@ -82,7 +82,7 @@ router.get('/', async (req, res) => {
  */
 router.get('/summary', async (req, res) => {
   try {
-    const trends = await getTrends();
+    const trends = await readDB.getTrends();
 
     const {type = 'emission', order = 'asc'} = req.query;
 
@@ -126,7 +126,7 @@ router.get('/summary', async (req, res) => {
  */
 router.get('/species/:speciesName', async (req, res) => {
   try {
-    const trends = await getTrends();
+    const trends = await readDB.getTrends();
 
     const speciesName = req.params.speciesName;
 
@@ -168,7 +168,7 @@ router.get('/species/:speciesName', async (req, res) => {
  */
 router.get('/years/:minYear/:maxYear', async (req, res) => {
   try {
-    const trends = await getTrends();
+    const trends = await readDB.getTrends();
 
     const { maxYear, minYear } = req.params;
 
@@ -192,47 +192,5 @@ router.get('/years/:minYear/:maxYear', async (req, res) => {
   }
 });
 
-/**
- * Get trends using data from emissions and endangered animals
- */
-async function getTrends(){
-  const animalData = await readDataset('endangered_animals');
-  const emissionsData = await readDataset('emissions');
-
-  const animalsByYearAndCountry = {};
-
-  // Get occurences of species per country as well as per  year
-  animalData.forEach((row)=>{
-    const key = `${row.country}-${row.year}-${row.speciesName}`;
-
-    if (!animalsByYearAndCountry[key]){
-      animalsByYearAndCountry[key] = 0;
-    }
-    animalsByYearAndCountry[key] += 1;
-  });
-
-  const trendsData = [];
-  emissionsData.forEach((row)=>{
-    // Had to research how to get all keys for an object
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
-    Object.keys(animalsByYearAndCountry).forEach((key)=>{
-      const [country, year, animalName] = key.split('-');
-
-      if (row.country === country && row.year === year) {
-        trendsData.push({
-          'country': row.country,
-          'year': row.year,
-          'emission': row.totalEmission,
-          'wildlife': animalsByYearAndCountry[key],
-          'animalName': animalName
-        });
-      }
-     
-    });
-
-  });
-
-  return trendsData;
-}
-
 export default router;
+

@@ -18,5 +18,50 @@ export async function readDataset(collection){
   }
 }
 
-export const readDB = {readDataset};
+
+/**
+ * Get trends using data from emissions and endangered animals
+ */
+async function getTrends(){
+  const animalData = await readDataset('endangered_animals');
+  const emissionsData = await readDataset('emissions');
+
+  const animalsByYearAndCountry = {};
+
+  // Get occurences of species per country as well as per  year
+  animalData.forEach((row)=>{
+    const key = `${row.country}-${row.year}-${row.speciesName}`;
+
+    if (!animalsByYearAndCountry[key]){
+      animalsByYearAndCountry[key] = 0;
+    }
+    animalsByYearAndCountry[key] += 1;
+  });
+
+  const trendsData = [];
+  emissionsData.forEach((row)=>{
+    // Had to research how to get all keys for an object
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+    Object.keys(animalsByYearAndCountry).forEach((key)=>{
+      const [country, year, animalName] = key.split('-');
+
+      if (row.country === country && row.year === year) {
+        trendsData.push({
+          'country': row.country,
+          'year': row.year,
+          'emission': row.totalEmission,
+          'wildlife': animalsByYearAndCountry[key],
+          'animalName': animalName
+        });
+      }
+     
+    });
+
+  });
+
+  return trendsData;
+}
+
+
+export const readDB = {readDataset, getTrends};
 export default readDB;
