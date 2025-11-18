@@ -270,7 +270,7 @@ router.get('/species-record/:speciesName', async (req, res) => {
  *           type: string
  *     responses:
  *       200:
- *         description: All the countries and instances found based on the specie and country selected
+ *         description: All instances found based on the specie and country selected
  *         content:
  *           application/json:
  *             schema:
