@@ -45,13 +45,16 @@ router.get('/', async (req, res) => {
 
     if (country){
       // filter trends by country
-      trendsData = trendsData.filter((trend) => trend.country === country);
+      trendsData = trendsData.filter((trend) => {
+        return country.toLowerCase().includes(trend.country.toLowerCase());
+      });
     }
 
 
     if (species){
       // filter trends by species
-      trendsData = trendsData.filter((trend) => trend.animalName  === species);
+      trendsData = trendsData.filter((trend) => trend.animalName.toLowerCase()  === 
+        species.toLowerCase());
     }
     
     // sort by year by default
