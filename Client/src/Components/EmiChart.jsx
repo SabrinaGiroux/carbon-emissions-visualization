@@ -1,0 +1,1 @@
+// a jsx for the chart in the emission map
