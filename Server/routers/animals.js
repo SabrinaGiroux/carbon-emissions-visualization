@@ -1,7 +1,7 @@
 import express from 'express';
 import { readDB } from '../utils/read-db.js';
 export const router = express.Router();
-import * as cache from '../utils/cache.js'
+import * as cache from '../utils/cache.js';
 
 const TTL = 10 * 60 * 1000;
 

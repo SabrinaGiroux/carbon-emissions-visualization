@@ -2,6 +2,7 @@ import * as chai from 'chai';
 import * as sinon from 'sinon';
 import chaiAsPromised from 'chai-as-promised';
 import request from 'supertest';
+import * as cache from '../utils/cache.js'
 
 const expect = chai.expect;
 chai.use(chaiAsPromised);
@@ -11,6 +12,10 @@ import app from '../app.js';
 
 // Checks that all the entries are displayed on the root page
 describe('GET / ', () => {
+  beforeEach(() => {
+    cache.clearCache();
+  });
+
   afterEach(() => {
     sinon.restore();
   });
@@ -73,6 +78,10 @@ describe('GET / ', () => {
 
 // Checks that all entries related to the year are displayed on the year sub directory
 describe('GET / ', () => {
+  beforeEach(() => {
+    cache.clearCache();
+  });
+
   afterEach(() => {
     sinon.restore();
   });
@@ -144,6 +153,10 @@ describe('GET / ', () => {
 
 // Checks that all entries related to the name are displayed on the year sub directory
 describe('GET / ', () => {
+  beforeEach(() => {
+    cache.clearCache();
+  });
+
   afterEach(() => {
     sinon.restore();
   });
@@ -214,6 +227,10 @@ describe('GET / ', () => {
 });
 
 describe('GET / ', () => {
+  beforeEach(() => {
+    cache.clearCache();
+  });
+
   afterEach(() => {
     sinon.restore();
   });
@@ -244,15 +261,12 @@ describe('GET / ', () => {
   });
 });
 
-
-
-
-
-
-
-
 // Checks that all instances are saved
 describe('GET / ', () => {
+  beforeEach(() => {
+    cache.clearCache();
+  });
+
   afterEach(() => {
     sinon.restore();
   });
@@ -353,6 +367,59 @@ describe('GET / ', () => {
           'Canada':{
             '2016': 1
           }
+        }
+      }
+    );
+    expect(response.statusCode).to.equal(200);
+  });
+
+  // Valid data
+  it('It should return all the instances based on the specie and country', async() => {
+    const readDatasetStub = sinon.stub(readDB, 'readDataset');
+    readDatasetStub.resolves(
+      [
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2016',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Canada'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Cricetus cricetus',
+          'year': '2014',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        },
+        {
+          '_id': '68ff87c6bfce5041bb9a564f',
+          'speciesName': 'Bear',
+          'year': '2014',
+          'longitude': '17.08332',
+          'latitude': '47.91543',
+          'country': 'Germany'
+        }
+      ]
+    );
+    const response = await request(app).
+      get('/api/endangered_animal/species-record/Cricetus cricetus/Germany');
+    expect(response.body).to.deep.equal(
+      {
+        'speciesName': 'Cricetus cricetus',
+        'totalInCountry': {         
+          '2014': 1,
+          '2016': 1
         }
       }
     );
