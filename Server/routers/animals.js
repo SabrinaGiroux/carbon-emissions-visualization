@@ -26,8 +26,8 @@ import { getDBData } from '../utils/cache-db.js';
  *           application/json:
  *             schema:
  *               type: array
- *          
- *
+ *       404:
+ *         description: Error if no data was found
 */
 router.get('/', async (req, res) => {
   const year = req.query.year;
@@ -42,6 +42,10 @@ router.get('/', async (req, res) => {
     }
     if(speciesName){
       results = results.filter(r => r.speciesName === speciesName);
+    }
+
+    if (results.length === 0) {
+      return res.status(404).json({ error: 'Incorrect Route' });
     }
 
     res.json(results);   
@@ -59,8 +63,9 @@ router.get('/', async (req, res) => {
  *   get:
  *     summary: Returns all the recorded years and filters based on null and duplicated data
  *     description: Returns all the recorded years and filters based on null and duplicated data
- *          
- *
+ *     responses:
+ *       404:
+ *         description: Error if no data was found      
 */
 router.get('/logYear', async (req, res) => {
   try{
@@ -72,6 +77,10 @@ router.get('/logYear', async (req, res) => {
       map((animal) => Number(animal.year)).
       filter((year) => !isNaN(year)))].
       sort((a, b) => a - b);
+    
+    if (uniqueYears.length === 0) {
+      return res.status(404).json({ error: 'Incorrect route' });
+    }
     res.json(uniqueYears);
   } catch(e){
     console.log(e);
