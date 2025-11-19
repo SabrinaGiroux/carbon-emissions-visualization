@@ -32,7 +32,7 @@ const app = express();
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //emission route
-app.use('/api/emission', createEmissionRouter(readDataset));
+app.use('/api/emission', createEmissionRouter());
 
 // Animal route
 app.use('/api/endangered_animal', router);

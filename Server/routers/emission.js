@@ -1,7 +1,8 @@
 import express from 'express';
+import { getDBData } from '../utils/cache-db.js';
 
 // factory function
-export default function createEmissionRouter(readDataset) {
+export default function createEmissionRouter() {
   const emissionRouter = express.Router();
   
   /**
@@ -29,7 +30,7 @@ export default function createEmissionRouter(readDataset) {
   emissionRouter.get('/', async (req, res) => {
     const { country } = req.query;
     try{
-      const emissions = await readDataset('emissions');
+      const emissions = await getDBData('emissions');
       let results = emissions;
 
       // country
@@ -68,7 +69,7 @@ export default function createEmissionRouter(readDataset) {
 
   emissionRouter.get('/countries', async (req, res) => {
     try {
-      const emissions = await readDataset('emissions');
+      const emissions = await getDBData('emissions');
       
       // get unique country + location
       const countriesMap = new Map();
@@ -127,7 +128,7 @@ export default function createEmissionRouter(readDataset) {
   emissionRouter.get('/:country', async (req, res) => {
     const {country} = req.params;
     try {
-      const emissions = await readDataset('emissions');
+      const emissions = await getDBData('emissions');
       const countryLower = country.toLowerCase();
 
       // code or country to be sure

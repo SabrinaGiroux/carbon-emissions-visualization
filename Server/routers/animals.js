@@ -1,21 +1,6 @@
 import express from 'express';
-import { readDB } from '../utils/read-db.js';
 export const router = express.Router();
-import * as cache from '../utils/cache.js';
-
-const TTL = 10 * 60 * 1000;
-
-async function getAnimalData(){
-  let animalData = cache.get('endangered_animals');
-  if(!animalData){
-    console.log('Data is not stored in cache: Reading from the DB');
-    animalData = await readDB.readDataset('endangered_animals');
-    cache.set('endangered_animals', animalData, TTL);
-  } else{
-    console.log('Data is stored in cache: Reaching from cache');
-  }
-  return animalData;
-}
+import { getDBData } from '../utils/cache-db.js';
 
 /**
  * @swagger
@@ -50,7 +35,7 @@ router.get('/', async (req, res) => {
 
   try{
     // const animalData = await readDB.readDataset('endangered_animals');
-    const animalData = await getAnimalData();
+    const animalData = await getDBData('endangered_animals');
     let results = animalData;
     if(year){
       results = results.filter(r => r.year === year);
@@ -80,7 +65,7 @@ router.get('/', async (req, res) => {
 router.get('/logYear', async (req, res) => {
   try{
     // const logYear = await readDB.readDataset('endangered_animals');
-    const logYear = await getAnimalData();
+    const logYear = await getDBData('endangered_animals');
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
     // https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
     const uniqueYears = [...new Set(logYear.
@@ -120,7 +105,7 @@ router.get('/logYear', async (req, res) => {
 router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
   // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getAnimalData();
+  const animalData = await getDBData('endangered_animals');
   const results = animalData.filter(r => r.year === year);
 
   if (results.length === 0) {
@@ -157,7 +142,7 @@ router.get('/year/:year', async (req, res) => {
 router.get('/speciesName/:speciesName', async (req, res) => {
   const { speciesName } = req.params;
   // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getAnimalData();
+  const animalData = await getDBData('endangered_animals');
   const results = animalData.filter(r => r.speciesName === speciesName);
 
   if (results.length === 0) {
@@ -193,7 +178,7 @@ router.get('/speciesName/:speciesName', async (req, res) => {
 router.get('/record/:country', async (req, res) => {
   const { country } = req.params;
   // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getAnimalData();
+  const animalData = await getDBData('endangered_animals');
   const results = animalData.filter(r => r.country === country);
 
   if (results.length === 0) {
@@ -241,7 +226,7 @@ router.get('/record/:country', async (req, res) => {
 router.get('/species-record/:speciesName', async (req, res) => {
   const { speciesName } = req.params;
   // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getAnimalData();
+  const animalData = await getDBData('endangered_animals');
   const results = animalData.filter(r => r.speciesName === speciesName);
 
   if (results.length === 0) {
@@ -298,7 +283,7 @@ router.get('/species-record/:speciesName', async (req, res) => {
 router.get('/species-record/:speciesName/:country', async (req, res) => {
   const { speciesName, country } = req.params;
   // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getAnimalData();
+  const animalData = await getDBData('endangered_animals');
   const results = animalData.filter(r => r.speciesName === speciesName && r.country === country);
 
   if (results.length === 0) {

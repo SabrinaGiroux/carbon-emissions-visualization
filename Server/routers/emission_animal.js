@@ -2,6 +2,7 @@
 // used by the emission map
 
 import express from 'express';
+import { getDBData } from '../utils/cache-db.js';
 
 // factory function
 export default function createEmissionChartsRouter(readDataset) {
@@ -32,8 +33,8 @@ export default function createEmissionChartsRouter(readDataset) {
     const countryParam = req.params.country.toLowerCase();
 
     try {
-      const emissions = await readDataset('emissions');
-      const animals = await readDataset('endangered_animals');
+      const emissions = await getDBData('emissions');
+      const animals = await getDBData('endangered_animals');
 
       // Filter by country
       const filteredEmissions = emissions.filter(
