@@ -1,5 +1,4 @@
 import express from 'express';
-// TODO: UPDATE SWAGGER
 
 // factory function
 export default function createEmissionRouter(readDataset) {
