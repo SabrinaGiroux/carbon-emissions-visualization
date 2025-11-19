@@ -20,7 +20,7 @@ function TrendChart({chosenAnimal}){
     setLoading(true);
     setError(null);
   
-    fetch(`/api/trends/?species=${chosenAnimal.speciesName}`)
+    fetch(`/api/trends/?species=${chosenAnimal.speciesName}&country=${chosenAnimal.country}`)
       .then(response => {
         if (!response.ok){
           throw Error(response);
