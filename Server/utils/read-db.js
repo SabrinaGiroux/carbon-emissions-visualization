@@ -1,6 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import { read } from 'fs';
 import { db } from '../db/db.js';
+import { getDBData } from '../utils/cache-db.js';
 
 /***
  * @param collection
@@ -23,8 +24,8 @@ export async function readDataset(collection){
  * Get trends using data from emissions and endangered animals
  */
 async function getTrends(){
-  const animalData = await readDataset('endangered_animals');
-  const emissionsData = await readDataset('emissions');
+  const animalData = await getDBData('endangered_animals');
+  const emissionsData = await getDBData('emissions');
 
   const animalsByYearAndCountry = {};
 
