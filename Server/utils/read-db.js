@@ -46,8 +46,15 @@ async function getTrends(){
     Object.keys(animalsByYearAndCountry).forEach((key)=>{
       const [country, year, animalName] = key.split('-');
 
-      if (row.country.slice(0, 2).toLowerCase().
-        includes(country.slice(0, 2).toLowerCase()) && row.year === year) {
+      // Ensure country name is lowercase and sliced for comparison
+      const safeRowCountry = row.country?.slice(0, 2).toLowerCase() ?? null;
+      const safeCountry = country?.slice(0, 2).toLowerCase() ?? null;
+
+      if (safeCountry === null || safeRowCountry === null){
+        return;
+      }
+
+      if (safeRowCountry.includes(safeCountry) && row.year === year) {
         trendsData.push({
           'country': row.country,
           'year': row.year,
