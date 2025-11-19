@@ -57,7 +57,7 @@ export default function createEmissionChartsRouter(readDataset) {
         country: e.country,
         year: Number(e.year),
         emissions: Number(e.totalEmission),
-        endangeredRecordCount: animalCountsByYear[e.year] ??
+        endangeredRecordCount: animalCountsByYear[e.year] ?? 0
       }));
 
       if(merged.length === 0){
