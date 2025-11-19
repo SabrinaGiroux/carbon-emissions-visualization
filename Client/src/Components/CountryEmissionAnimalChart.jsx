@@ -64,6 +64,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
                text: `Emissions vs Endangered Animals per Year - ${selectedCountry?.country || ''}`
              }
     },
+  
     scales: {
       y: { beginAtZero: true },
       x: { title: { display: true, 
