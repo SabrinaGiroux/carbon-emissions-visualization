@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import CountryEmissionAnimalChart from './CountryEmissionAnimalChart.jsx';
 // TODO: REFACTOR SOME LOGICS TO BACKEND
 
 
@@ -109,15 +110,6 @@ export default function MapEmission() {
                 <strong>{entry.country}</strong>
                 <br />
                 <small>Code: {entry.code}</small>
-                <br />
-                GRAPH HERE (TBA)
-                <br />
-                <button
-                  onClick={() => fetchCountryInfo(entry)}
-                  disabled={countryLoading}
-                >
-                  {countryLoading ? 'Loading...' : 'View Data'}
-                </button>
               </div>
             </Popup>
           </Marker>
@@ -130,17 +122,12 @@ export default function MapEmission() {
         </div>
       )}
 
-      {/* Selected Country Info || GRAPH TBA */}
+      {/* Selected Country Info and graph */}
       {selectedCountry && countryInfo && !countryLoading &&(
         <div style={{ marginTop: '20px' }}>
           <h3>Selected Country: {selectedCountry.country}</h3>
-          <button
-              onClick={() => {
-                setSelectedCountry(null);
-                setCountryInfo(null);
-              }}
-              >
-          </button>
+
+          <CountryEmissionAnimalChart selectedCountry={selectedCountry} />
         </div>
       )}
     </div>

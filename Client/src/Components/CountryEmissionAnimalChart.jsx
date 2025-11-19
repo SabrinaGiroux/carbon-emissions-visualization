@@ -39,12 +39,12 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
 
           datasets: [
             {
-              label: 'Emissions',
+              label: 'Emissions (rounded up and in thousands)',
               data: data.map(d => Number(d.emissions)),
               borderColor: 'rgba(182, 143, 66, 1)'
             },
             {
-              label: 'Endangered Animals',
+              label: 'Endangered Animals Found in Country',
               data: data.map(d => Number(d.endangeredRecordCount)),
               borderColor: 'rgba(120, 192, 75, 1)'
             }
