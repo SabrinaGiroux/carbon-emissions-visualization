@@ -45,7 +45,8 @@ async function getTrends(){
     Object.keys(animalsByYearAndCountry).forEach((key)=>{
       const [country, year, animalName] = key.split('-');
 
-      if (row.country === country && row.year === year) {
+      if (row.country.slice(0, 2).toLowerCase().
+        includes(country.slice(0, 2).toLowerCase()) && row.year === year) {
         trendsData.push({
           'country': row.country,
           'year': row.year,
