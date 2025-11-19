@@ -56,10 +56,8 @@ export default function createEmissionChartsRouter(readDataset) {
       const merged = filteredEmissions.map(e => ({
         country: e.country,
         year: Number(e.year),
-        lat: Number(e.lat),
-        lng: Number(e.lng),
         emissions: Number(e.totalEmission),
-        endangeredRecordCount: animalCountsByYear[e.year] ?? 0
+        endangeredRecordCount: animalCountsByYear[e.year] ??
       }));
 
       if(merged.length === 0){
