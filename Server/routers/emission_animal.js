@@ -37,8 +37,7 @@ export default function createEmissionChartsRouter(readDataset) {
 
       // Filter by country
       const filteredEmissions = emissions.filter(
-        e =>
-          e.country?.toLowerCase() === countryParam
+        e => e.country?.toLowerCase() === countryParam
       );
 
       const filteredAnimals = animals.filter(
