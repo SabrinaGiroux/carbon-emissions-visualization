@@ -52,7 +52,8 @@ describe('Populate the DB', () => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
       withArgs('Server/data/emissions_modified.csv').
-      resolves('year, country, Total including LUCF (per capita), country_code, latitude, longitude\n2011, canada, 64, CAD, 1, 1');
+      resolves('year, country, Total including LUCF (per capita), country_code, latitude, longitude\
+        2011, canada, 64, CAD, 1, 1');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
       resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
