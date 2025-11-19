@@ -26,6 +26,8 @@ export default function createEmissionChartsRouter(readDataset) {
    *           application/json:
    *             schema:
    *               type: array
+   *        404:
+   *          description: Error if no matching entries were found
    */
 
   router.get('/matching_data/:country', async (req, res) => {
@@ -59,6 +61,10 @@ export default function createEmissionChartsRouter(readDataset) {
         emissions: Number(e.totalEmission),
         endangeredRecordCount: animalCountsByYear[e.year] ?? 0
       }));
+
+      if(merged.length === 0){
+        return res.status(404).json({ error: 'No Data Merged' });
+      }
 
       res.json(merged);
     } catch{
