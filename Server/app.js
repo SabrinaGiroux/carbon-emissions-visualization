@@ -3,7 +3,6 @@ import trendsRouter from './routers/trends.js';
 import createEmissionRouter from './routers/emission.js';
 import router from './routers/animals.js';
 import createEmissionChartsRouter from './routers/emission_animal.js';
-import { readDataset } from './utils/read-db.js';
 
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
@@ -41,7 +40,7 @@ app.use('/api/endangered_animal', router);
 app.use('/api/trends', trendsRouter);
 
 // route to handle animal + emission data for chart
-app.use('/api/charts', createEmissionChartsRouter(readDataset));
+app.use('/api/charts', createEmissionChartsRouter());
  
 ///other routes
 app.use(express.static('../Client/dist'));

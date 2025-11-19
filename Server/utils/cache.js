@@ -36,6 +36,7 @@ export function get(key){
   return entry.value;
 }
 
+// Created for testing purposes
 export function clearCache(){
   cache.clear();
 }
