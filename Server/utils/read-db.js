@@ -49,7 +49,7 @@ async function getTrends(){
       // Ensure country name is lowercase and sliced for comparison
       const safeRowCountry = row.country?.slice(0, 2).toLowerCase() ?? null;
       const safeCountry = country?.slice(0, 2).toLowerCase() ?? null;
-
+      
       if (safeCountry === null || safeRowCountry === null){
         return;
       }

@@ -27,7 +27,7 @@ export default function createEmissionChartsRouter() {
    *           application/json:
    *             schema:
    *               type: array
-   *        404:
+   *       404:
    *          description: Error if no matching entries were found
    */
 
