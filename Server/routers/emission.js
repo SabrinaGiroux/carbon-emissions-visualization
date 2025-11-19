@@ -86,7 +86,7 @@ export default function createEmissionRouter() {
         }
       });
 
-      const countries = Array.from(countriesMap.values()).sort((a, b) => 
+      const countries = Array.from(emissions.values()).sort((a, b) => 
         a.country.localeCompare(b.country)
       );
 

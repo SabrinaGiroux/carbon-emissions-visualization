@@ -11,7 +11,7 @@ const TTL = 10 * 60 * 1000;
  * If there is none, it reads from the db and stores the metadata in the cache
  */
 export async function getDBData(dbCollection){
-  let data = cache.get('endangered_animals');
+  let data = cache.get(dbCollection);
   if(!data){
     console.log('Data is not stored in cache: Reading from the DB');
     data = await readDB.readDataset(dbCollection);
