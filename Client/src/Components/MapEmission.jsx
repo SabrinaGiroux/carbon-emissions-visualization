@@ -141,7 +141,6 @@ export default function MapEmission() {
               }}
               >
           </button>
-          <p>Data entries available: {countryInfo.length}</p>
         </div>
       )}
     </div>
