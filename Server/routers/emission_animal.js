@@ -5,7 +5,7 @@ import express from 'express';
 import { getDBData } from '../utils/cache-db.js';
 
 // factory function
-export default function createEmissionChartsRouter(readDataset) {
+export default function createEmissionChartsRouter() {
   const router = express.Router();
 
   /**
