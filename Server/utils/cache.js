@@ -37,5 +37,5 @@ export function get(key){
 }
 
 export function clearCache(){
-    cache.clear();
+  cache.clear();
 }
