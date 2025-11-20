@@ -89,7 +89,7 @@ class DB {
    * @param {*} pipeline 
    * @returns an array of information
    */
-  async aggregate(pipeline = []) {
+  async aggregateData(pipeline = []) {
     this.helperCheckTargetCollection();
     return this.collection.aggregate(pipeline).toArray();
   }
