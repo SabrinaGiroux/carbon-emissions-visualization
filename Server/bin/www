@@ -14,6 +14,7 @@ try {
     server.close(async () => {
       console.debug('HTTP server closed');
       await db.close();
+      process.exit(1);
     });
   });
 
@@ -23,6 +24,7 @@ try {
     server.close(async () => {
       console.debug('HTTP server closed');
       await db.close();
+      process.exit(1);
     });
   });
 }
