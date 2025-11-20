@@ -2,7 +2,8 @@
 // used by the emission map
 
 import express from 'express';
-import { getDBData } from '../utils/cache-db.js';
+// import { getDBData } from '../utils/cache-db.js';
+import { readDB } from '../utils/read-db.js';
 
 // factory function
 export default function createEmissionChartsRouter() {
@@ -31,35 +32,11 @@ export default function createEmissionChartsRouter() {
    *          description: Error if no matching entries were found
    */
 
-  router.get('/matching_data/:country', async (req, res) => {
-    const countryParam = req.params.country.toLowerCase();
+  router.get('/matching_data/:code', async (req, res) => {
+    const countryParam = req.params.code.toUpperCase();
 
     try {
-      const emissions = await getDBData('emissions');
-      const animals = await getDBData('endangered_animals');
-
-      // Filter by country
-      const filteredEmissions = emissions.filter(
-        e => e.country?.toLowerCase() === countryParam
-      );
-
-      const filteredAnimals = animals.filter(
-        a => a.country?.toLowerCase() === countryParam
-      );
-
-      // Count animals per year
-      const animalCountsByYear = filteredAnimals.reduce((acc, r) => {
-        acc[r.year] = (acc[r.year] || 0) + 1;
-        return acc;
-      }, {});
-
-      // Merge datasets by year
-      const merged = filteredEmissions.map(e => ({
-        country: e.country,
-        year: Number(e.year),
-        emissions: Number(e.totalEmission),
-        endangeredRecordCount: animalCountsByYear[e.year] ?? 0
-      }));
+      const merged = await readDB.getMergedDataByCountry(countryParam);
 
       if(merged.length === 0){
         return res.status(404).json({ error: 'No Data Merged' });

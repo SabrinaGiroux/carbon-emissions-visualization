@@ -139,12 +139,74 @@ async function getUniqueCountries() {
   }
 }
 
+/**
+ * Function that merge the data of two tables together
+ * @param countryCode the country code we want to match to merge table
+ * @returns an array of data created from emission + animal
+ */
+async function getMergedDataByCountry(countryCode) {
+  try {
+    await db.setCollection('emissions');
+    
+    const pipeline = [
+      { 
+        // match  code
+        $match: { 
+          code: countryCode.toUpperCase()
+        } 
+      },
+      {
+        // lookup is join
+        $lookup: {
+          from: 'endangered_animals',
+          let: { emissionCode: '$code', emissionYear: { $toInt: '$year' } },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ['$code', '$$emissionCode'] },
+                    { $eq: [{ $toInt: '$year' }, '$$emissionYear'] }
+                  ]
+                }
+              }
+            }
+          ],
+          as: 'animalData'
+        }
+      },
+      {
+        $addFields: {
+          endangeredRecordCount: { $size: '$animalData' }
+        }
+      },
+      {
+        // reject _id
+        $project: {
+          _id: 0,
+          country: 1,
+          year: { $toInt: '$year' },
+          emissions: { $toDouble: '$totalEmission' },
+          endangeredRecordCount: 1
+        }
+      },
+      { $sort: { year: 1 } }
+    ];
+    
+    return await db.aggregateData(pipeline);
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+}
+
 
 
 export const readDB = {
   readDataset, 
   getTrends, 
   getEmissionsByCountry,
-  getUniqueCountries
+  getUniqueCountries,
+  getMergedDataByCountry
 };
 export default readDB;
