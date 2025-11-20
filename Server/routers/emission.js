@@ -35,15 +35,14 @@ export default function createEmissionRouter() {
 
       // get emission per country
       if (country) {
-        results = await readDB.getEmissionsByCountry(country);
+        results = await readDB.getEmissionsByCountry(country.toLowerCase());
         
-        // if result is still empty (fallback)
         if (results.length === 0) {
           return res.status(404).json({ error: 'No Country Matching' });
-        
-        } else {
-          results = await readDB.readDataset('emissions');
         }
+        
+      }else {
+        results = await readDB.readDataset('emissions');
       }
       res.json(results);
     }catch{
