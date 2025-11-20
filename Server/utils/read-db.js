@@ -90,9 +90,6 @@ async function getEmissionsByCountry(country) {
   try {
     await db.setCollection('emissions');
 
-<<<<<<< HEAD
-export const readDB = {readDataset, getTrends, readDistinctDataset};
-=======
     // $or is the match any conditions for mongodb
     // ex: https://www.mongodb.com/docs/manual/reference/operator/query/or/
 
@@ -153,13 +150,10 @@ async function getUniqueCountries() {
   }
 }
 
-
-
 export const readDB = {
   readDataset, 
   getTrends, 
   getEmissionsByCountry,
   getUniqueCountries
 };
->>>>>>> f97003135356ec4860c05630d4407cd0e0355301
 export default readDB;
