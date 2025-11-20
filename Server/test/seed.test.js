@@ -2,6 +2,7 @@ import * as chai from 'chai';
 import * as sinon from 'sinon';
 import chaiAsPromised from 'chai-as-promised';
 import fs from 'node:fs/promises';
+import * as cache from '../utils/cache.js';
 
 const expect = chai.expect;
 chai.use(chaiAsPromised);
@@ -13,6 +14,7 @@ import { seed } from '../utils/seed.js';
 describe('Filter Data', () => {
   // Stub fileloader
   beforeEach(() => {
+    cache.clearCache();
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
@@ -49,8 +51,9 @@ describe('Populate the DB', () => {
   beforeEach(() => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
-      withArgs('Server/data/CO2emissionsbysector(CAIT, 2020).csv').
-      resolves('year, country, Total including LUCF (per capita)\n2011, canada, 64');
+      withArgs('Server/data/emissions_modified.csv').
+      resolves('year, country, Total including LUCF (per capita), country_code, latitude, longitude\
+        2011, canada, 64, CAD, 1, 1');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
       resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
@@ -62,12 +65,18 @@ describe('Populate the DB', () => {
         [{ 
           'country': 'Canada', 
           'year': '2011', 
-          'totalEmission': '64' 
+          'totalEmission': '64',
+          'code': 'CAD',
+          'lat' : 1,
+          'lng': 1
         },
         { 
           'country': 'Canada', 
           'year': '2011', 
-          'totalEmission': '64'
+          'totalEmission': '64',
+          'code': 'CAD',
+          'lat' : 1,
+          'lng': 1
         }]
       );
 
@@ -117,7 +126,7 @@ describe('Populate the DB', () => {
   });
 
   // Verifies that the db is populated
-  it('Should populate the endangered animal collection', async() => {
+  it('Should populate the db collections', async() => {
     const databaseCreateManyStub = sinon.stub(db, 'createMany');
     await seed.populateTheDataStore();        
     expect(databaseCreateManyStub.callCount).to.equal(2);

@@ -72,6 +72,27 @@ class DB {
     return instance.collection.find().toArray();
   }
 
+  /**
+   * Find the data based on filter
+   * @param {*} filter 
+   * @returns an array of filtered information
+   */
+  async findData(filter = {}){
+    this.helperCheckTargetCollection();
+    return this.collection.find(filter).toArray();
+  }
+
+
+  /**
+   * Aggregate a database, just in case the find() wasn't enough
+   * ex: https://www.w3schools.com/mongodb/mongodb_aggregations_intro.php 
+   * @param {*} pipeline 
+   * @returns an array of information
+   */
+  async aggregateData(pipeline = []) {
+    this.helperCheckTargetCollection();
+    return this.collection.aggregate(pipeline).toArray();
+  }
 
   /**
    *  Insert into the database a data

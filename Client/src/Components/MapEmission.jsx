@@ -101,16 +101,15 @@ export default function MapEmission() {
           <Marker key={entry.code} 
                   position={[Number(entry.lat), Number(entry.lng)]}
                   eventHandlers={{
-                    click: () => fetchCountryInfo(entry)                  
+                    click: () => fetchCountryInfo(entry),
+                    mouseover: (event) => event.target.openPopup()                
                   }}
           >
-
             <Popup>
-              <div>
                 <strong>{entry.country}</strong>
                 <br />
                 <small>Code: {entry.code}</small>
-              </div>
+
             </Popup>
           </Marker>
         ))}

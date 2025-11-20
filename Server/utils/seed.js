@@ -43,7 +43,7 @@ export async function filterCarbonEmissionData() {
       totalEmission: f['Total including LUCF (per capita) (CAIT)'],
       code: f.country_code,
       lat: f.latitude,
-      lng: f.longitude,
+      lng: f.longitude
     }));
   emissionBySectorData = emissionBySectorData.
     filter(f =>
