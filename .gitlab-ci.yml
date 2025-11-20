@@ -100,13 +100,13 @@ install:
     paths:
       - node_modules/
 
-test:
-  stage: test
-  dependencies:
-    - install
-  # script:
-  #   - cd Server && npm run test
-  # allow_failure: true
+# test:
+#   stage: test
+#   dependencies:
+#     - install
+#   # script:
+#   #   - cd Server && npm run test
+#   # allow_failure: true
 
 lint:
   stage: test
