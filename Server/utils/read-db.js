@@ -140,7 +140,7 @@ async function getUniqueCountries() {
 }
 
 /**
- * Function that merge the data of two tables together
+ * Function that merge the data of emission and endangered_animal together
  * @param country the country we want to match to merge table
  * @returns an array of data created from emission + animal
  */
@@ -149,23 +149,36 @@ async function getMergedDataByCountry(country) {
     await db.setCollection('emissions');
     
     const pipeline = [
-      { 
-        // match
-        $match: { 
-          country: country
-        } 
+      {
+        // match country
+        $match: {
+          // $expr is expression
+          // allows for easier coomparaison
+          // essentially: match field $country with the country received
+          $expr: {
+            $eq: [{ $toLower: '$country' }, country.toLowerCase()]
+          }
+        }
       },
       {
         // lookup is join
+        // essentially: for each emission row, 
+        // check if matching value(country and year) in endangered_animal
+        // create animalData value from it
         $lookup: {
           from: 'endangered_animals',
-          let: { emissionCountry: '$country', emissionYear: { $toInt: '$year' } },
+          let: {
+            emissionCountry: { $toLower: '$country' },
+            emissionYear: { $toInt: '$year' }
+          },
+          // this is essentially a subquery
+          // only match/keep data if conditions in $and are true
           pipeline: [
             {
               $match: {
                 $expr: {
                   $and: [
-                    { $eq: ['$country', '$$emissionCountry'] },
+                    { $eq: [{ $toLower: '$country' }, '$$emissionCountry'] },
                     { $eq: [{ $toInt: '$year' }, '$$emissionYear'] }
                   ]
                 }
@@ -176,12 +189,14 @@ async function getMergedDataByCountry(country) {
         }
       },
       {
+        // $size counts numb of element in retrieved array
+        // add it as new field
         $addFields: {
           endangeredRecordCount: { $size: '$animalData' }
         }
       },
       {
-        // reject _id
+        // reformat with project
         $project: {
           _id: 0,
           country: 1,
