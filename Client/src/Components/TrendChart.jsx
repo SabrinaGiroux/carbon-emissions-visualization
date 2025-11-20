@@ -66,12 +66,14 @@ function TrendChart({chosenAnimal}){
       {
         label: 'Emission Totals',
         data: trends.emissions,
-         borderColor: 'rgba(182, 143, 66, 1)'
+         borderColor: 'rgba(182, 143, 66, 1)',
+         yAxisID: 'emissionsAxis'
       },
       {
         label: 'Wildlife Observations',
         data: trends.wildlife,
-         borderColor: 'rgba(120, 192, 75, 1)'
+         borderColor: 'rgba(120, 192, 75, 1)',
+         yAxisID: 'wildlifeAxis'
       }
     ]
   };
@@ -91,7 +93,44 @@ function TrendChart({chosenAnimal}){
               weight: 'bold',
               },
             }
-          }
+          },
+          // Add two axis so data is properly scaled
+         scales: { 
+            emissionsAxis: {
+              type: 'linear',
+              position: 'left',
+              title: {
+                display: true,
+                text: 'Emission Totals',
+                font: {
+                size: 16,
+                weight: 'bold',
+                },
+              },
+              
+              ticks: {
+                beginAtZero: true,
+              },
+            },
+            wildlifeAxis: {
+              type: 'linear',
+              position: 'right',
+              title: {
+                display: true,
+                text: 'Wildlife Observations',
+                font: {
+                size: 16,
+                weight: 'bold',
+                },
+              },
+              ticks: {
+                beginAtZero: true,
+              },
+              grid: {
+                drawOnChartArea: false, 
+              },
+            },
+          },
     }
 
   return (
