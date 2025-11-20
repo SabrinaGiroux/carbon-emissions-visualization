@@ -46,7 +46,7 @@ function TrendChart({chosenAnimal}){
     }
   , [chosenAnimal])
 
-  if (trends == null) {
+  if (trends == null || chosenAnimal == null) {
     return <p> No data found. Select an animal on the map to learn more!</p>
   }
 
