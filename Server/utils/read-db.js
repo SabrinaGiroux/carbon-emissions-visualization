@@ -42,51 +42,14 @@ export async function readDistinctDataset(collection, field, filter = {}){
  * Get trends using data from emissions and endangered animals
  */
 async function getTrends(){
-  const animalData = await getDBData('endangered_animals');
-  const emissionsData = await getDBData('emissions');
+  await db.setCollection('emissions');
 
-  const animalsByYearAndCountry = {};
+  const trendsData = db.findData(
+    
+  );
 
-  // Get occurences of species per country as well as per  year
-  animalData.forEach((row)=>{
-    const key = `${row.country}-${row.year}-${row.speciesName}`;
 
-    if (!animalsByYearAndCountry[key]){
-      animalsByYearAndCountry[key] = 0;
-    }
-    animalsByYearAndCountry[key] += 1;
-  });
-
-  const trendsData = [];
-  emissionsData.forEach((row)=>{
-    // Had to research how to get all keys for an object
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
-    Object.keys(animalsByYearAndCountry).forEach((key)=>{
-      const [country, year, animalName] = key.split('-');
-
-      // Ensure country name is lowercase and sliced for comparison
-      const safeRowCountry = row.country?.slice(0, 2).toLowerCase() ?? null;
-      const safeCountry = country?.slice(0, 2).toLowerCase() ?? null;
-      
-      if (safeCountry === null || safeRowCountry === null){
-        return;
-      }
-
-      if (safeRowCountry.includes(safeCountry) && row.year === year) {
-        trendsData.push({
-          'country': row.country,
-          'year': row.year,
-          'emission': row.totalEmission,
-          'wildlife': animalsByYearAndCountry[key],
-          'animalName': animalName
-        });
-      }
-     
-    });
-
-  });
-
-  return trendsData;
+  return [];
 }
 
 /**
