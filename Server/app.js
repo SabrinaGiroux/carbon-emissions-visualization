@@ -7,6 +7,8 @@ import createEmissionChartsRouter from './routers/emission_animal.js';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 
+import compression from 'compression';
+
 
 // Swagger Documentation
 
@@ -27,6 +29,8 @@ const options = {
 const swaggerSpec = swaggerJSDoc(options);
 
 const app = express(); 
+
+app.use(compression());
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
