@@ -95,6 +95,12 @@ async function getEmissionsByCountry(country) {
   }
 }
 
+
+/**
+ * Get from the db a list of countries
+ * and then filter it to only get unique ones
+ * @returns An array of unique countries
+ */
 async function getUniqueCountries() {
   try {
     await db.setCollection('emissions');
@@ -137,6 +143,7 @@ async function getUniqueCountries() {
 export const readDB = {
   readDataset, 
   getTrends, 
-  getEmissionsByCountry
+  getEmissionsByCountry,
+  getUniqueCountries
 };
 export default readDB;
