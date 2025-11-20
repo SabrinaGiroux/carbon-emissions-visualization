@@ -27,6 +27,9 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
     el.style.transition = 'opacity 250ms';
     el.style.cursor = 'pointer';
     el.style['pointer-events'] = 'auto';
+
+    el.title = `${d.speciesName} — ${d.country}`;
+
     el.onclick = () => {
       setSelectedAnimal({
         speciesName: d.speciesName,
