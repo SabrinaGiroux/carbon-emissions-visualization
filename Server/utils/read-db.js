@@ -159,8 +159,23 @@ async function getMergedDataByCountry(country) {
         // lookup is join
         $lookup: {
           from: 'endangered_animals',
-          localField: 'country',
-          foreignField: 'country',
+          let: {
+            emissionCountryLower: { $toLower: '$country' },
+            emissionYearInt: { $toInt: '$year' }
+          },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: [{ $toLower: '$country' }, '$$emissionCountryLower'] },
+
+                    { $eq: [{ $toInt: '$year' }, '$$emissionYearInt'] }
+                  ]
+                }
+              }
+            }
+          ],
           as: 'animalData'
         }
       },
@@ -188,6 +203,7 @@ async function getMergedDataByCountry(country) {
     throw e;
   }
 }
+
 
 
 export const readDB = {
