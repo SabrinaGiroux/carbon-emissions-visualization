@@ -46,6 +46,7 @@ export default function createEmissionChartsRouter() {
     } catch{
       res.status(500).json({ error: 'Failed to merge datasets' });
     }
+    
   });
   return router;
 }
