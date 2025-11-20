@@ -36,3 +36,10 @@ export async function getDistinctDBData(dbCollection, field, filter){
   }
   return data;
 }
+
+export const queryDBData = {
+  getDBData,
+  getDistinctDBData
+};
+
+export default queryDBData;

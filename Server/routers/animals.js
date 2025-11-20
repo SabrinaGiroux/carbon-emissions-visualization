@@ -1,6 +1,6 @@
 import express from 'express';
 export const router = express.Router();
-import { getDBData, getDistinctDBData } from '../utils/cache-db.js';
+import { queryDBData } from '../utils/cache-db.js';
 
 /**
  * @swagger
@@ -13,7 +13,7 @@ router.get('/logYear', async (req, res) => {
   try{
     // Verifies that the year value is not null
     let query = {year: { $nin: [null, "", "null"] }};
-    const logYear = await getDistinctDBData('endangered_animals', 'year', query);
+    const logYear = await queryDBData.getDistinctDBData('endangered_animals', 'year', query);
     const uniqueYears = logYear;
         
     if (uniqueYears.length === 0) {
@@ -53,7 +53,7 @@ router.get('/logYear', async (req, res) => {
 router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
   const filter = { year: year };
-  const results = await getDBData('endangered_animals', filter);
+  const results = await queryDBData.getDBData('endangered_animals', filter);
    
   if (results.length === 0) {
     return res.status(404).json({ error: 'No data was documented for the selected year' });

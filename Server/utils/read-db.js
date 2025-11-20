@@ -152,6 +152,7 @@ async function getUniqueCountries() {
 
 export const readDB = {
   readDataset, 
+  readDistinctDataset,
   getTrends, 
   getEmissionsByCountry,
   getUniqueCountries
