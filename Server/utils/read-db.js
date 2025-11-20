@@ -139,11 +139,62 @@ async function getUniqueCountries() {
   }
 }
 
+/**
+ * Function that merge the data of two tables together
+ * @param country the country we want to match to merge table
+ * @returns an array of data created from emission + animal
+ */
+async function getMergedDataByCountry(country) {
+  try {
+    await db.setCollection('emissions');
+    
+    const pipeline = [
+      { 
+        // match by country
+        $match: { 
+          country: { $regex: new RegExp(`^${country}$`, 'i') } 
+        } 
+      },
+      {
+        // lookup is join
+        $lookup: {
+          from: 'endangered_animals',
+          localField: 'country',
+          foreignField: 'country',
+          as: 'animalData'
+        }
+      },
+      {
+        $addFields: {
+          endangeredRecordCount: { $size: '$animalData' }
+        }
+      },
+      {
+        // reject _id
+        $project: {
+          _id: 0,
+          country: 1,
+          year: { $toInt: '$year' },
+          emissions: { $toDouble: '$totalEmission' },
+          endangeredRecordCount: 1
+        }
+      },
+      { $sort: { year: 1 } }
+    ];
+    
+    return await db.aggregateData(pipeline);
+  } catch (e) {
+    console.error('Could not get merged data by country from database');
+    throw e;
+  }
+}
+
 
 export const readDB = {
   readDataset, 
   getTrends, 
   getEmissionsByCountry,
-  getUniqueCountries
+  getUniqueCountries,
+  getMergedDataByCountry
 };
 export default readDB;
