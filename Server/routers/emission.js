@@ -1,5 +1,6 @@
 import express from 'express';
-import { getDBData } from '../utils/cache-db.js';
+// import { getDBData } from '../utils/cache-db.js';
+import { readDB } from '../utils/read-db.js';
 
 // factory function
 export default function createEmissionRouter() {
@@ -30,18 +31,20 @@ export default function createEmissionRouter() {
   emissionRouter.get('/', async (req, res) => {
     const { country } = req.query;
     try{
-      const emissions = await getDBData('emissions');
-      let results = emissions;
+      let results;
 
-      // country
+      // get emission per country
       if (country) {
-        const countryLower = country.toLowerCase();
-        results = results.filter(e => 
-          e.code?.toLowerCase() === countryLower || 
-          e.country?.toLowerCase().includes(countryLower)
-        );
+        results = await readDB.getEmissionsByCountry(country);
+        
+        // if result is still empty (fallback)
+        if (results.length === 0) {
+          return res.status(404).json({ error: 'No Country Matching' });
+        
+        } else {
+          results = await readDB.readDataset('emissions');
+        }
       }
-
       res.json(results);
     }catch{
       return res.status(500).json({ error: 'Emissions data could not be loaded' });
@@ -69,26 +72,8 @@ export default function createEmissionRouter() {
 
   emissionRouter.get('/countries', async (req, res) => {
     try {
-      const emissions = await getDBData('emissions');
-      
       // get unique country + location
-      const countriesMap = new Map();
-
-      emissions.forEach(e => {
-        const key = e.code || e.country;
-        if (key && !countriesMap.has(key)) {
-          countriesMap.set(key, {
-            code: e.code,      
-            country: e.country,
-            lat: Number(e.lat), 
-            lng: Number(e.lng)
-          });
-        }
-      });
-
-      const countries = Array.from(countriesMap.values()).sort((a, b) => 
-        a.country.localeCompare(b.country)
-      );
+      const countries = await readDB.getUniqueCountries();
 
       if(countries.length === 0){
         return res.status(404).json({ error: 'No Country Matching' });
@@ -128,14 +113,8 @@ export default function createEmissionRouter() {
   emissionRouter.get('/:country', async (req, res) => {
     const {country} = req.params;
     try {
-      const emissions = await getDBData('emissions');
       const countryLower = country.toLowerCase();
-
-      // code or country to be sure
-      const results = emissions.filter(e => 
-        e.code?.toLowerCase() === countryLower ||
-        e.country?.toLowerCase() === countryLower
-      );
+      const results = await readDB.getEmissionsByCountry(countryLower);
 
       if(results.length === 0){
         return res.status(404).json({ error: 'No Country Matching' });
