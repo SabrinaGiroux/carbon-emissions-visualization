@@ -34,7 +34,6 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
         country: d.country,
         year: d.year
       });
-      console.log(d);
     };
     return el;
   };

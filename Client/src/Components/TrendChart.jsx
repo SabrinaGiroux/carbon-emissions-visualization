@@ -37,7 +37,6 @@ function TrendChart({chosenAnimal}){
         setTrends(formattedResult);
       })
       .catch(error => {
-        console.error(error)
         setError(error.message)
       })
       .finally(() => 
