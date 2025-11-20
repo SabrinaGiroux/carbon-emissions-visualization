@@ -28,37 +28,23 @@ const router = express.Router();
  *           application/json:
  *             schema:
  *               type: array
+ *       500:
+ *         description: Returns an error if could not load trend data
  *          
  *
 */
 router.get('/', async (req, res) => {
   try {
-    const trends = await readDB.getTrends();
-
     const { year, country, species } = req.query;
-    let trendsData = trends;
 
-    if (year){
-      // filter trends by year
-      trendsData = trendsData.filter((trend) => trend.year === year);
-    }
+    const query = {};
 
-    if (country){
-      // filter trends by country
-      trendsData = trendsData.filter((trend) => {
-        return country.toLowerCase().includes(trend.country.toLowerCase());
-      });
-    }
+    // Create query based on user query strings
+    if (year) query.year = year;
+    if (country) query.country = new RegExp(country, 'i');
+    if (species) query.animalName = new RegExp(`^${species}$`, 'i'); 
 
-
-    if (species){
-      // filter trends by species
-      trendsData = trendsData.filter((trend) => trend.animalName.toLowerCase()  === 
-        species.toLowerCase());
-    }
-    
-    // sort by year by default
-    trendsData.sort((a, b) => a.year - b.year);
+    const trendsData = await readDB.getTrends(query);
       
     res.json(trendsData);
   } catch (error){
@@ -67,3 +53,4 @@ router.get('/', async (req, res) => {
   }
 });
 
+export default router;
