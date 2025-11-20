@@ -1,5 +1,6 @@
 import express from 'express';
 import { getDBData } from '../utils/cache-db.js';
+import { db } from '../db/db.js';
 
 // factory function
 export default function createEmissionRouter() {
@@ -30,16 +31,13 @@ export default function createEmissionRouter() {
   emissionRouter.get('/', async (req, res) => {
     const { country } = req.query;
     try{
-      const emissions = await getDBData('emissions');
-      let results = emissions;
+      let results;
 
       // country
       if (country) {
         const countryLower = country.toLowerCase();
-        results = results.filter(e => 
-          e.code?.toLowerCase() === countryLower || 
-          e.country?.toLowerCase().includes(countryLower)
-        );
+
+        results = await 
       }
 
       res.json(results);

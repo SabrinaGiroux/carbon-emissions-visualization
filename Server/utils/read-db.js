@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import { read } from 'fs';
-import { db } from '../db/db.js';
+import { db } from '../utils/read-db.js';
 import { getDBData } from '../utils/cache-db.js';
 
 /***
@@ -13,8 +13,7 @@ export async function readDataset(collection){
     await db.setCollection(collection);
     const data = await db.readAll();
     return data;
-  // eslint-disable-next-line no-unused-vars
-  } catch(e){
+  } catch{
     console.error('Could not read from the database');
   }
 }
@@ -71,6 +70,35 @@ async function getTrends(){
   return trendsData;
 }
 
+/**
+ * A function to get all our emissions, its filtered by the db
+ * @param country is the country that we want, despite name can be code too
+ * @returns emissions
+ */
+async function getEmissionsByCountry(country) {
+  try {
+    await db.setCollection('emissions');
 
-export const readDB = {readDataset, getTrends};
+    // $or is the match any conditions for mongodb
+    // ex: https://www.mongodb.com/docs/manual/reference/operator/query/or/
+
+    //country or code
+    return await db.findData({
+      $or: [
+        { code: { $regex: new RegExp(`^${country}$`, 'i') } },
+        { country: { $regex: new RegExp(`^${country}$`, 'i') } }
+      ]
+    });
+  } catch(e){
+    console.error('Could not read emissions by country from database');
+    throw e;
+  }
+}
+
+
+export const readDB = {
+  readDataset, 
+  getTrends, 
+  getEmissionsByCountry
+};
 export default readDB;
