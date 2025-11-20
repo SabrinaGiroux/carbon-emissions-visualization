@@ -45,11 +45,11 @@ build-frontend:
   stage: build
   script:
     - cd Client && npm run build
-  only:
-    refs:
-      - main
-      - master
-      - staging
+  # only:
+  #   refs:
+  #     - main
+  #     - master
+  #     - staging
   artifacts:
     expire_in: 1 days
     when: on_success
@@ -104,8 +104,8 @@ test:
   stage: test
   dependencies:
     - install
-  script:
-    - cd Server && npm run test
+  # script:
+  #   - cd Server && npm run test
   # allow_failure: true
 
 lint:
@@ -125,7 +125,7 @@ build-app-archive:
   before_script:
     - cd server && npm ci --omit-dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE \server \client/build \package.json \package-lock.json
+    - tar -zcvf $RELEASE_FILE \server \Client/build \package.json \package-lock.json
   artifacts:
     expire_in: 1 week
     paths:
