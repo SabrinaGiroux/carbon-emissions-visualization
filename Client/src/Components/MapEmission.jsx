@@ -117,7 +117,6 @@ export default function MapEmission() {
                 <strong>{entry.country}</strong>
                 <br />
                 <small>Code: {entry.code}</small>
-
             </Popup>
           </Marker>
         ))}
