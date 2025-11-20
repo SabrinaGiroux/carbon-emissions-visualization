@@ -13,8 +13,7 @@ export async function readDataset(collection){
     await db.setCollection(collection);
     const data = await db.readAll();
     return data;
-  // eslint-disable-next-line no-unused-vars
-  } catch(e){
+  } catch{
     console.error('Could not read from the database');
   }
 }
@@ -71,6 +70,81 @@ async function getTrends(){
   return trendsData;
 }
 
+/**
+ * A function to get all our emissions, its filtered by the db
+ * @param country is the country that we want, despite name can be code too
+ * @returns emissions
+ */
+async function getEmissionsByCountry(country) {
+  try {
+    await db.setCollection('emissions');
 
-export const readDB = {readDataset, getTrends};
+    // $or is the match any conditions for mongodb
+    // ex: https://www.mongodb.com/docs/manual/reference/operator/query/or/
+
+    //country or code
+    return await db.findData({
+      $or: [
+        { code: { $regex: new RegExp(`^${country}$`, 'i') } },
+        { country: { $regex: new RegExp(`^${country}$`, 'i') } }
+      ]
+    });
+  } catch(e){
+    console.error('Could not read emissions by country from database');
+    throw e;
+  }
+}
+
+
+/**
+ * Get from the db a list of countries
+ * and then filter it to only get unique ones
+ * @returns An array of unique countries
+ */
+async function getUniqueCountries() {
+  try {
+    await db.setCollection('emissions');
+    
+    const pipeline = [
+      {
+        $group: {
+          // group by code, if not found group by country
+          // _id is basically the GROUP BY of mongodb
+          // $first mean keep the first instance it appears in each group
+          _id: { $ifNull: ['$code', '$country'] },
+          code: { $first: '$code' },
+          country: { $first: '$country' },
+          lat: { $first: '$lat' },
+          lng: { $first: '$lng' }
+        }
+      },
+      // ignore id bc 0
+      // code, country keep bc 1
+      // convert lat and lng to double (number)
+      {
+        $project: {
+          _id: 0,
+          code: 1,
+          country: 1,
+          lat: { $toDouble: '$lat' },
+          lng: { $toDouble: '$lng' }
+        }
+      }
+    ];
+    
+    return await db.aggregateData(pipeline);
+  } catch (e) {
+    console.error('Could not get unique countries');
+    throw e;
+  }
+}
+
+
+
+export const readDB = {
+  readDataset, 
+  getTrends, 
+  getEmissionsByCountry,
+  getUniqueCountries
+};
 export default readDB;
