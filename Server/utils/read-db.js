@@ -41,15 +41,61 @@ export async function readDistinctDataset(collection, field, filter = {}){
 /**
  * Get trends using data from emissions and endangered animals
  */
-async function getTrends(){
+async function getTrends(filter){
   await db.setCollection('emissions');
 
-  const trendsData = db.findData(
+  const pipeline = [
+    {
+      $lookup: {
+        from: 'endangered_animals',
+        let: { emissionCountry: '$country', emissionYear: '$year' },
+        pipeline: [
+          {
+            // Returns rows from the foreign collection (animal counts)
+            $match: {
+              $expr: {
+                // $and makes sure both equality checks are true
+                $and: [
+                  { $eq: ['$country', '$$emissionCountry'] },
+                  { $eq: ['$year', '$$emissionYear'] },
+                ]
+              }
+            }
+          }
+        ],
+        as: 'trendsData'
+      }
+    },
+    {
+      // code for adding field copied from hoang
+      $addFields: {
+        wildlife: { $size: '$trendsData' }
+      }
+    },
+    {
+      $match: {
+        ...filter.country ? { country: new RegExp(filter.country, 'i') } : {}
+      }
+    },
+    {
+      // Project the desired fields
+      $project: {
+        _id: 0,
+        country: 1,
+        year: 1,
+        emission: '$totalEmission',
+        wildlife: 1,
+        animalName: '$trendsData.animalName'
+      }
+      
+    },
+    {
+      $sort: { year: 1 } 
+    }
     
-  );
+  ];
 
-
-  return [];
+  return db.aggregateData(pipeline);
 }
 
 /**
