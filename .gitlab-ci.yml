@@ -125,7 +125,7 @@ build-app-archive:
   before_script:
     - cd Server && npm ci --omit-dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE \Server \Client/build
+    - tar -zcvf $RELEASE_FILE \Server \Client/dist
   artifacts:
     expire_in: 1 week
     paths:
