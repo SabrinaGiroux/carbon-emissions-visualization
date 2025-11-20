@@ -95,3 +95,4 @@ npm run dev
 - https://www.npmjs.com/package/country-list
     - https://github.com/fannarsh/country-list
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+- https://raw.githubusercontent.com/google/dspl/master/samples/google/canonical/countries.csv 
