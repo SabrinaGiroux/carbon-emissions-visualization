@@ -8,16 +8,18 @@ import { getDBData, getDistinctDBData } from '../utils/cache-db.js';
  *   get:
  *     summary: Returns all the recorded years and filters based on null and duplicated data
  *     description: Returns all the recorded years and filters based on null and duplicated data
- *          
- *
 */
 router.get('/logYear', async (req, res) => {
   try{
+    // Verifies that the year value is not null
     let query = {year: { $nin: [null, "", "null"] }};
     const logYear = await getDistinctDBData('endangered_animals', 'year', query);
-    const uniqueYears = [...new Set(logYear.
-      map(Number))].
-      sort((a, b) => a - b);
+    const uniqueYears = logYear;
+        
+    if (uniqueYears.length === 0) {
+      return res.status(404).json({ error: 'Invalid route' });
+    }
+
     res.json(uniqueYears);
   } catch(e){
     console.log(e);

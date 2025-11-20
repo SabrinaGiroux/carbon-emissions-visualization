@@ -96,7 +96,8 @@ class DB {
 
   async distinct(field, filter = {}){
     this.helperCheckTargetCollection();
-    return this.collection.distinct(field, filter);
+    const r = await this.collection.distinct(field, filter);
+    return r.sort();
   }
 
   /**

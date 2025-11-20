@@ -41,7 +41,8 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
   return (
     <div id='globe'>
       {/* Globe component */}
-      <Globe
+      <Globe 
+        height={600}
       // Design used
         globeImageUrl='//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
         // Displays the markers on the globe
