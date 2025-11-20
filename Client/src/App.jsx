@@ -1,19 +1,16 @@
-// eslint-disable-next-line no-unused-vars
-import reactLogo from './assets/react.svg'
-// eslint-disable-next-line no-unused-vars
-import viteLogo from '/earth-icon.svg'
-import ClientDisplay from './ClientDisplay.jsx';
 import './App.css';
 import MapEmission from './Components/MapEmission.jsx';
 import './App.css'
 import './Components/GlobeComponent.css'
 import './Components/GlobeComponent.css'
 import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.jsx';
+import emissionImage from './source/emissions.png'
 
 function App() {  
   return (
     <div>     
       <header>
+        <img src={emissionImage}/> 
         <h1>The impact of carbon emissions on wildlife</h1>
       </header>
       <section id="carbon-emission-intro">
