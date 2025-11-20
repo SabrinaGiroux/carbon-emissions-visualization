@@ -95,6 +95,44 @@ async function getEmissionsByCountry(country) {
   }
 }
 
+async function getUniqueCountries() {
+  try {
+    await db.setCollection('emissions');
+    
+    const pipeline = [
+      {
+        $group: {
+          // group by code, if not found group by country
+          // _id is basically the GROUP BY of mongodb
+          // $first mean keep the first instance it appears in each group
+          _id: { $ifNull: ['$code', '$country'] },
+          code: { $first: '$code' },
+          country: { $first: '$country' },
+          lat: { $first: '$lat' },
+          lng: { $first: '$lng' }
+        }
+      },
+      // ignore id bc 0
+      // code, country keep bc 1
+      // convert lat and lng to double (number)
+      {
+        $project: {
+          _id: 0,
+          code: 1,
+          country: 1,
+          lat: { $toDouble: '$lat' },
+          lng: { $toDouble: '$lng' }
+        }
+      }
+    ];
+    
+    return await db.aggregateData(pipeline);
+  } catch (e) {
+    console.error('Could not get unique countries');
+    throw e;
+  }
+}
+
 
 export const readDB = {
   readDataset, 
