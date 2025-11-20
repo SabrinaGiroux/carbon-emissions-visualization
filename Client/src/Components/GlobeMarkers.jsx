@@ -55,8 +55,8 @@ export function EndangeredAnimalsLocation(){
         }
 
         setLoadingAnimals(true);
+        setSelectedAnimal(null);
         setErrorAnimals(null);
-
 
         fetch(`/api/endangered_animal/year/${year}`)
         .then((res) => {

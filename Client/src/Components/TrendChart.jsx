@@ -87,7 +87,7 @@ function TrendChart({chosenAnimal}){
             },
             title: {
               display: true,
-              text:  `Trends for ${chosenAnimal.speciesName}`,
+              text:  `Trends for ${chosenAnimal.speciesName ?? null} - ${chosenAnimal.country ?? null}`,
               font: {
               size: 18,
               weight: 'bold',
