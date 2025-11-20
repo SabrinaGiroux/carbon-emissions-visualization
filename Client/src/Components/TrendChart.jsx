@@ -134,7 +134,7 @@ function TrendChart({chosenAnimal}){
     }
 
   return (
-    <div>
+    <div id="trend-chart">
       {loading && <p>Loading trend data...</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && (!trends || trends.years.length === 0) && (

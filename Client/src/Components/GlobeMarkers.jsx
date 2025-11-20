@@ -3,6 +3,7 @@ import GlobeComponent from './GlobeComponent';
 import TrendChart from './TrendChart';
 import RecordYearsDropDown from './RecordYearsDropDown';
 
+
 /***
  * @return div
  * Fetches data from the routes and passes them to the needed functions/components
@@ -99,7 +100,24 @@ export function EndangeredAnimalsLocation(){
                 />
             )}
 
-            <TrendChart chosenAnimal={selectedAnimal}/>
+
+            <div id="trend">
+
+                { selectedAnimal && <div id="trend-info">
+                
+                        The chart shown above tries to observe if there is any noticeable impact that emissions can have on wildlife. 
+                        Despite this, there are certain issues that may impact the results:
+                        <ul>
+                            <li><b>Lack of observations:</b> Our data for wildlife occurences is based on human observation. A small amount of observations
+                            can make it hard to see emission's possible impact on wildlife</li>
+
+                            <li> <b>Geographical gaps</b> Certain countries have fewer reported animals, while others have many. This geographical gap leads
+                            alot of our emissions data to be unused.</li>
+                            
+                        </ul>
+                </div>}
+                 <TrendChart chosenAnimal={selectedAnimal}/>
+            </div>
         </div>
         
     )
