@@ -74,4 +74,30 @@ describe('Test Emission Router', ()=>{
     expect(results.body).to.deep.equal({ error: 'No Country Matching' });
   });
 
+
+  it('Should return unique countries', async () => {
+    sinon.stub(readDB, 'getUniqueCountries').resolves([
+      { code:'FR', country: 'France', lat: 46.227638, lng: 2.213749 },
+      { code:'GY', country: 'Guyana', lat: 4.860416, lng: -58.93018 }
+    ]);
+
+    const res = await request(app).get('/api/emission/countries');
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    expect(res.body.length).to.equal(2);
+    expect(res.body[0]).to.have.property('code');
+    expect(res.body[0]).to.have.property('country');
+    expect(res.body[0]).to.have.property('lat');
+    expect(res.body[0]).to.have.property('lng');
+  });
+
+  it('Should return 404 if no countries found', async () => {
+    sinon.stub(readDB, 'getUniqueCountries').resolves([]);
+    
+    const res = await request(app).get('/api/emission/countries');
+    expect(res.status).to.equal(404);
+    expect(res.body).to.deep.equal({ error: 'No Country Matching' });
+  });
+
+
 });
