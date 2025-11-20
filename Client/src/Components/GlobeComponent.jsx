@@ -7,8 +7,7 @@ import markeIcon from '../source/location.png'
  * @return globe
  * Creates the globe component which returns markers on the globe for the documented animals at the selected year
  */
-function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
-  
+function GlobeComponent({endangeredAnimals, setSelectedAnimal}){  
   // Gets data for the markdown
   const gData = endangeredAnimals.map((e) => ({
     lat: parseFloat(e.latitude),

@@ -10,12 +10,27 @@ const TTL = 10 * 60 * 1000;
  * Verfies if there is any stored data in the cache
  * If there is none, it reads from the db and stores the metadata in the cache
  */
-export async function getDBData(dbCollection){
-  let data = cache.get(dbCollection);
+export async function getDBData(dbCollection, filter = {}){
+  const cacheKey = `${dbCollection}:${JSON.stringify(filter)}`;
+  let data = cache.get(cacheKey);
   if(!data){
     console.log('Data is not stored in cache: Reading from the DB');
-    data = await readDB.readDataset(dbCollection);
-    cache.set(dbCollection, data, TTL);
+    data = await readDB.readDataset(dbCollection, filter);
+    cache.set(cacheKey, data, TTL);
+  } else{
+    console.log('Data is stored in cache: Reaching from cache');
+  }
+  return data;
+}
+
+export async function getDistinctDBData(dbCollection, field, filter){
+  const cacheKey = `${dbCollection}:${JSON.stringify(filter)}:${field}`;
+  let data = cache.get(cacheKey);
+  if(!data){
+    console.log('Data is not stored in cache: Reading from the DB');
+    data = await readDB.readDistinctDataset(dbCollection, field, filter);
+    cache.set(cacheKey, data, TTL);
+
   } else{
     console.log('Data is stored in cache: Reaching from cache');
   }

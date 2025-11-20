@@ -95,3 +95,7 @@ npm run dev
 - https://www.npmjs.com/package/country-list
     - https://github.com/fannarsh/country-list
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+- https://www.mongodb.com/docs/manual/tutorial/query-documents/?msockid=12ab0e2fd42966a92ddd1b7cd57367d6
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+- https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
+- https://www.mongodb.com/docs/manual/reference/method/db.collection.distinct/?msockid=12ab0e2fd42966a92ddd1b7cd57367d6

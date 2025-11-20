@@ -39,7 +39,7 @@ function App() {
         <p>
           Following the map, 
           our project introduces the concept of endangered species and how wildlife populations are affected by human activity. 
-          This section includes an interactive globe where you can select a year from a dropdown menu. 
+          This page includes an interactive globe where you can select a year from a dropdown menu. 
           Once selected, markers will appear across the globe, 
           showing recorded observations of species and the locations where they have been documented.
         </p>

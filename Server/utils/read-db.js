@@ -8,14 +8,24 @@ import { getDBData } from '../utils/cache-db.js';
  * @return data
  * Returns all the entries from the collection in the database
  */
-export async function readDataset(collection){
+export async function readDataset(collection, filter = {}){
   try{
     await db.setCollection(collection);
-    const data = await db.readAll();
+    const data = await db.findData(filter);
     return data;
-  // eslint-disable-next-line no-unused-vars
   } catch(e){
     console.error('Could not read from the database');
+  }
+}
+
+export async function readDistinctDataset(collection, field, filter = {}){
+  try{
+    await db.setCollection(collection);
+    const data = await db.distinct(field, filter);
+    return data;
+  } catch(e){
+      console.error('Could not read from the database');
+      throw(e);
   }
 }
 
@@ -72,5 +82,5 @@ async function getTrends(){
 }
 
 
-export const readDB = {readDataset, getTrends};
+export const readDB = {readDataset, getTrends, readDistinctDataset};
 export default readDB;

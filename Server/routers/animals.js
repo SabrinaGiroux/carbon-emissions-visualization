@@ -1,6 +1,8 @@
 import express from 'express';
 export const router = express.Router();
-import { getDBData } from '../utils/cache-db.js';
+import { getDBData, getDistinctDBData } from '../utils/cache-db.js';
+import { db } from '../db/db.js';
+import readDB from '../utils/read-db.js';
 
 /**
  * @swagger
@@ -26,34 +28,30 @@ import { getDBData } from '../utils/cache-db.js';
  *           application/json:
  *             schema:
  *               type: array
- *       404:
- *         description: Error if no data was found
+ *          
+ *
 */
-router.get('/', async (req, res) => {
-  const year = req.query.year;
-  const speciesName = req.query.speciesName;
+// router.get('/', async (req, res) => {
+//   const year = req.query.year;
+//   const speciesName = req.query.speciesName;
 
-  try{
-    // const animalData = await readDB.readDataset('endangered_animals');
-    const animalData = await getDBData('endangered_animals');
-    let results = animalData;
-    if(year){
-      results = results.filter(r => r.year === year);
-    }
-    if(speciesName){
-      results = results.filter(r => r.speciesName === speciesName);
-    }
+//   try{
+//     // const animalData = await readDB.readDataset('endangered_animals');
+//     const animalData = await getDBData('endangered_animals');
+//     let results = animalData;
+//     if(year){
+//       results = results.filter(r => r.year === year);
+//     }
+//     if(speciesName){
+//       results = results.filter(r => r.speciesName === speciesName);
+//     }
 
-    if (results.length === 0) {
-      return res.status(404).json({ error: 'Incorrect Route' });
-    }
-
-    res.json(results);   
-  } catch(e){
-    console.log(e);
-    return res.status(500).json({ error: `Server could not load data` });
-  } 
-});
+//     res.json(results);   
+//   } catch(e){
+//     console.log(e);
+//     return res.status(500).json({ error: `Server could not load data` });
+//   } 
+// });
 
 
 
@@ -63,24 +61,16 @@ router.get('/', async (req, res) => {
  *   get:
  *     summary: Returns all the recorded years and filters based on null and duplicated data
  *     description: Returns all the recorded years and filters based on null and duplicated data
- *     responses:
- *       404:
- *         description: Error if no data was found      
+ *          
+ *
 */
 router.get('/logYear', async (req, res) => {
   try{
-    // const logYear = await readDB.readDataset('endangered_animals');
-    const logYear = await getDBData('endangered_animals');
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
-    // https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
+    let query = {year: { $nin: [null, "", "null"] }};
+    const logYear = await getDistinctDBData('endangered_animals', 'year', query);
     const uniqueYears = [...new Set(logYear.
-      map((animal) => Number(animal.year)).
-      filter((year) => !isNaN(year)))].
+      map(Number))].
       sort((a, b) => a - b);
-    
-    if (uniqueYears.length === 0) {
-      return res.status(404).json({ error: 'Incorrect route' });
-    }
     res.json(uniqueYears);
   } catch(e){
     console.log(e);
@@ -113,17 +103,15 @@ router.get('/logYear', async (req, res) => {
  */
 router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
-  // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getDBData('endangered_animals');
-  const results = animalData.filter(r => r.year === year);
-
+  const filter = { year: year };
+  const results = await getDBData('endangered_animals', filter);
+   
   if (results.length === 0) {
     return res.status(404).json({ error: 'No data was documented for the selected year' });
   }
 
   res.json(results);
 });
-
 
 
 /**
@@ -148,18 +136,18 @@ router.get('/year/:year', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/speciesName/:speciesName', async (req, res) => {
-  const { speciesName } = req.params;
-  // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getDBData('endangered_animals');
-  const results = animalData.filter(r => r.speciesName === speciesName);
+// router.get('/speciesName/:speciesName', async (req, res) => {
+//   const { speciesName } = req.params;
+//   // const animalData = await readDB.readDataset('endangered_animals');
+//   const animalData = await getDBData('endangered_animals');
+//   const results = animalData.filter(r => r.speciesName === speciesName);
 
-  if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected animal' });
-  }
+//   if (results.length === 0) {
+//     return res.status(404).json({ error: 'No data was documented for the selected animal' });
+//   }
 
-  res.json(results);
-});
+//   res.json(results);
+// });
 
 
 /**
@@ -184,30 +172,30 @@ router.get('/speciesName/:speciesName', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/record/:country', async (req, res) => {
-  const { country } = req.params;
-  // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getDBData('endangered_animals');
-  const results = animalData.filter(r => r.country === country);
+// router.get('/record/:country', async (req, res) => {
+//   const { country } = req.params;
+//   // const animalData = await readDB.readDataset('endangered_animals');
+//   const animalData = await getDBData('endangered_animals');
+//   const results = animalData.filter(r => r.country === country);
 
-  if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected country' });
-  }
+//   if (results.length === 0) {
+//     return res.status(404).json({ error: 'No data was documented for the selected country' });
+//   }
 
-  // Count the number of endangered species records per year
-  const totalPerCountry = results.reduce((acc, cur) => {
-    const year = cur.year;
-    // Add 1 to the current count for that year
-    acc[year] = (acc[year] || 0) + 1;
-    return acc;
-    // Initializes the object (starts with nothing)
-  }, {});
+//   // Count the number of endangered species records per year
+//   const totalPerCountry = results.reduce((acc, cur) => {
+//     const year = cur.year;
+//     // Add 1 to the current count for that year
+//     acc[year] = (acc[year] || 0) + 1;
+//     return acc;
+//     // Initializes the object (starts with nothing)
+//   }, {});
 
-  res.json({
-    country,
-    totalPerCountry
-  });
-});
+//   res.json({
+//     country,
+//     totalPerCountry
+//   });
+// });
 
 
 /**
@@ -232,35 +220,35 @@ router.get('/record/:country', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/species-record/:speciesName', async (req, res) => {
-  const { speciesName } = req.params;
-  // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getDBData('endangered_animals');
-  const results = animalData.filter(r => r.speciesName === speciesName);
+// router.get('/species-record/:speciesName', async (req, res) => {
+//   const { speciesName } = req.params;
+//   // const animalData = await readDB.readDataset('endangered_animals');
+//   const animalData = await getDBData('endangered_animals');
+//   const results = animalData.filter(r => r.speciesName === speciesName);
 
-  if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected animal' });
-  }
+//   if (results.length === 0) {
+//     return res.status(404).json({ error: 'No data was documented for the selected animal' });
+//   }
 
-  // Count the number of endangered species records per year
-  const totalPerCountry = results.reduce((acc, cur) => {
-    const year = cur.year;
-    const country = cur.country;
-    // If the country isn't added, initialize it as an empty object
-    if (!acc[country]){
-      acc[country] = {};
-    }
-    // Increament the count for that country
-    acc[country][year] = (acc[country][year] || 0) + 1;
-    return acc;
-    // Initializes the object (starts with nothing)
-  }, {});
+//   // Count the number of endangered species records per year
+//   const totalPerCountry = results.reduce((acc, cur) => {
+//     const year = cur.year;
+//     const country = cur.country;
+//     // If the country isn't added, initialize it as an empty object
+//     if (!acc[country]){
+//       acc[country] = {};
+//     }
+//     // Increament the count for that country
+//     acc[country][year] = (acc[country][year] || 0) + 1;
+//     return acc;
+//     // Initializes the object (starts with nothing)
+//   }, {});
 
-  res.json({
-    speciesName,
-    totalPerCountry
-  });
-});
+//   res.json({
+//     speciesName,
+//     totalPerCountry
+//   });
+// });
 
 /**
  * @swagger
@@ -289,29 +277,29 @@ router.get('/species-record/:speciesName', async (req, res) => {
  *       404:
  *         description: Error if no matching entries were found
  */
-router.get('/species-record/:speciesName/:country', async (req, res) => {
-  const { speciesName, country } = req.params;
-  // const animalData = await readDB.readDataset('endangered_animals');
-  const animalData = await getDBData('endangered_animals');
-  const results = animalData.filter(r => r.speciesName === speciesName && r.country === country);
+// router.get('/species-record/:speciesName/:country', async (req, res) => {
+//   const { speciesName, country } = req.params;
+//   // const animalData = await readDB.readDataset('endangered_animals');
+//   const animalData = await getDBData('endangered_animals');
+//   const results = animalData.filter(r => r.speciesName === speciesName && r.country === country);
 
-  if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected animal' });
-  }
+//   if (results.length === 0) {
+//     return res.status(404).json({ error: 'No data was documented for the selected animal' });
+//   }
 
-  // Count the number of endangered species records per year
-  const totalInCountry = results.reduce((acc, cur) => {
-    const year = cur.year;
-    // Increament the count for that country
-    acc[year] = (acc[year] || 0) + 1;
-    return acc;
-    // Initializes the object (starts with nothing)
-  }, {});
+//   // Count the number of endangered species records per year
+//   const totalInCountry = results.reduce((acc, cur) => {
+//     const year = cur.year;
+//     // Increament the count for that country
+//     acc[year] = (acc[year] || 0) + 1;
+//     return acc;
+//     // Initializes the object (starts with nothing)
+//   }, {});
 
-  res.json({
-    speciesName,
-    totalInCountry
-  });
-});
+//   res.json({
+//     speciesName,
+//     totalInCountry
+//   });
+// });
 
 export default router;

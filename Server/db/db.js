@@ -31,7 +31,7 @@ class DB {
     this.mongoClient = new MongoClient(dbUrl, {
       serverApi: {
         version: ServerApiVersion.v1,
-        strict: true,
+        strict: false,
         deprecationErrors: true,
       }
     });
@@ -92,6 +92,11 @@ class DB {
   async aggregateData(pipeline = []) {
     this.helperCheckTargetCollection();
     return this.collection.aggregate(pipeline).toArray();
+  }
+
+  async distinct(field, filter = {}){
+    this.helperCheckTargetCollection();
+    return this.collection.distinct(field, filter);
   }
 
   /**
