@@ -72,6 +72,11 @@ class DB {
     return instance.collection.find().toArray();
   }
 
+  // Find data based on filtering
+  async findData(filter = {}){
+    this.helperCheckTargetCollection();
+    return this.collection.find(filter).toArray();
+  }
 
   /**
    *  Insert into the database a data
