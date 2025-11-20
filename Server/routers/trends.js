@@ -35,14 +35,13 @@ const router = express.Router();
 */
 router.get('/', async (req, res) => {
   try {
-    const { year, country, species } = req.query;
+    const {country, species } = req.query;
 
     const query = {};
 
-    // Create query based on user query strings
-    if (year) query.year = year;
+    // Create query based on the user query strings
     if (country) query.country = new RegExp(country, 'i');
-    if (species) query.animalName = new RegExp(`^${species}$`, 'i'); 
+    if (species) query.speciesName = species;
 
     const trendsData = await readDB.getTrends(query);
       
