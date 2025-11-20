@@ -32,8 +32,8 @@ export default function createEmissionChartsRouter() {
    *          description: Error if no matching entries were found
    */
 
-  router.get('/matching_data/:code', async (req, res) => {
-    const countryParam = req.params.code.toUpperCase();
+  router.get('/matching_data/:country', async (req, res) => {
+    const countryParam = req.params.country.toLowerCase();
 
     try {
       const merged = await readDB.getMergedDataByCountry(countryParam);

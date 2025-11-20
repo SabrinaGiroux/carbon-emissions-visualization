@@ -141,31 +141,31 @@ async function getUniqueCountries() {
 
 /**
  * Function that merge the data of two tables together
- * @param countryCode the country code we want to match to merge table
+ * @param country the country we want to match to merge table
  * @returns an array of data created from emission + animal
  */
-async function getMergedDataByCountry(countryCode) {
+async function getMergedDataByCountry(country) {
   try {
     await db.setCollection('emissions');
     
     const pipeline = [
       { 
-        // match  code
+        // match
         $match: { 
-          code: countryCode.toUpperCase()
+          country: country
         } 
       },
       {
         // lookup is join
         $lookup: {
           from: 'endangered_animals',
-          let: { emissionCode: '$code', emissionYear: { $toInt: '$year' } },
+          let: { emissionCountry: '$country', emissionYear: { $toInt: '$year' } },
           pipeline: [
             {
               $match: {
                 $expr: {
                   $and: [
-                    { $eq: ['$code', '$$emissionCode'] },
+                    { $eq: ['$country', '$$emissionCountry'] },
                     { $eq: [{ $toInt: '$year' }, '$$emissionYear'] }
                   ]
                 }

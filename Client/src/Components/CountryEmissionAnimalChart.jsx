@@ -21,7 +21,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
     setLoading(true);
     setError(null);
 
-    fetch(`/api/charts/matching_data/${selectedCountry.code}`)
+    fetch(`/api/charts/matching_data/${selectedCountry.country}`)
       .then(res => {
         if (!res.ok) throw new Error('Could not fetch chart data');
         return res.json();
