@@ -201,7 +201,7 @@ async function getMergedDataByCountry(country) {
           _id: 0,
           country: 1,
           year: { $toInt: '$year' },
-          emissions: { $toDouble: '$totalEmission' },
+          emissions: { $toDouble: '$totalEmission', onError: 0, onNull: 0},
           endangeredRecordCount: 1
         }
       },

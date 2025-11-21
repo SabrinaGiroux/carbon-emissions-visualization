@@ -88,7 +88,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
       {!loading && !error && (!memoChart  || memoChart .labels.length === 0) && (
         <p>No data available for {selectedCountry?.country}</p>
       )}
-      {chartData && chartData.labels.length > 0 && (
+      {memoChart  && memoChart .labels.length > 0 && (
         <Line data={memoChart} options={options} />
       )}
     </div>
