@@ -1,16 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import CountryEmissionAnimalChart from './CountryEmissionAnimalChart.jsx';
 import markerImg from '../source/location.png';
 
-const customIcon = L.icon({
-  iconUrl: markerImg,
-  iconSize: [35, 35],   
-  iconAnchor: [15, 35],   
-  popupAnchor: [0, -30], 
-});
+
 
 /**
  * A function that serves to handle and create the emission leaflet table
@@ -19,11 +14,18 @@ const customIcon = L.icon({
 export default function MapEmission() {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [countries, setCountries] = useState([]);
-  const [countryInfo, setCountryInfo] = useState(null);
+  const [countryInfo, setCountryInfo] = useState({});
 
   const [mapLoading, setMapLoading] = useState(false);
   const [countryLoading, setCountryLoading] = useState(false);
   const [error, setError] = useState(null);
+
+   const customIcon = useMemo(() => L.icon({
+    iconUrl: markerImg,
+    iconSize: [35, 35],
+    iconAnchor: [15, 35],
+    popupAnchor: [0, -30],
+  }), []);
 
   // get all countries (to create marker)
   function fetchCountries() {
