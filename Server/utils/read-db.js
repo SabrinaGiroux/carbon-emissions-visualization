@@ -66,8 +66,15 @@ async function getTrends(filter){
                 // $and makes sure both equality checks are true
                 $and: [
                   { $eq: [{ $toLower: '$country' }, { $toLower: '$$emissionCountry' }] },
-                  { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] }
+                  { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] },
+                  filter.species ? {
+                    $eq: [
+                      { $toLower: '$animalName' },
+                      filter.species
+                    ]
+                  } : true
                 ]
+                
               }
             }
           }
