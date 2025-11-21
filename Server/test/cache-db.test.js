@@ -39,6 +39,36 @@ describe('Cache-DB Tests', () => {
     });
   });
 
+  //Tests for getDistinctDBData
+  describe('getDistinctDBData: ', ()=> {
+    beforeEach(() => {
+      cache.clearCache();
+      const dbStub = sinon.stub(readDB, 'readDistinctDataset');
+      dbStub.resolves([
+        {'school': 'dawson', 'program': 'arts'}
+      ]);
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+
+    it('should retrieve distinct value from the db and not cache', async () => {
+      expect(cache.get('dataset:{}:program')).to.be.null;
+
+      const value = await getDistinctDBData('dataset', 'program', {});
+
+      expect(value[0]).to.deep.equal( {'school': 'dawson', 'program': 'arts'});
+    });
+
+    it('should retrieve distinct value from the cache and not the db', async () => {
+      cache.set('data:{}:field', 'This is my data!');
+      const value = await getDistinctDBData('data', 'field', {});
+      expect(value).to.equal('This is my data!');
+    });
+  });
+
+
 
 
 
