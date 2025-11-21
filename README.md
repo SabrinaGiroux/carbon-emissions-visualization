@@ -21,12 +21,19 @@ The interactive interface lets users:
 ### User Interface
 The first paragraph introduces the rise of carbon emission and relates it to the interactive map. The map allows you to select a country, which will dynamically display a chart.
 
+![alt text](image-4.png)
+
 The chart reflects the country's carbon emission throughout the year 1990 and 2016 and the total endangered animals recorded in that country.
+
+![alt text](image-5.png)
 
 The second paragraph introduces the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
 
+![alt text](image-6.png)
+
 With the recorded data, we will display a trend between carbon emissions and the number of individuals recorded for a species in a selected year and selected country. When a marker is selected, the system will retrieve the species name and country from that observation. The country will be used to match entries in the carbon emissions dataset, which will then display the emission values for that country across the years
 
+![alt text](image-7.png)
 
 ### Data Sources
 - Dataset 01: https://github.com/owid/owid-datasets/tree/master/datasets/CO2%20emissions%20by%20sector%20(CAIT%2C%202020)
