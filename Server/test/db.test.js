@@ -36,7 +36,16 @@ describe('Test for the DB class', ()=>{
     close: sinon.stub().resolves()
   };
 
+  sinon.stub(MongoClient.prototype, 'connect').callsFake(TestClientMongo.connect);
+  sinon.stub(MongoClient.prototype, 'db').callsFake(() => TestDB);
+  sinon.stub(MongoClient.prototype, 'close').callsFake(TestClientMongo.close);
+
   afterEach(() => {
     sinon.restore();
   });
+  
+  it('should connect to database', async () => {
+    await expect(db.connect('TestDB')).to.eventually.be.fulfilled;
+  });
+  
 });
