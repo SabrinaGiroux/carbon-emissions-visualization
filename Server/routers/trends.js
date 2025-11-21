@@ -40,7 +40,7 @@ router.get('/', async (req, res) => {
     const query = {};
 
     // Create query based on the user query strings
-    if (country) query.country = new RegExp(country, 'i');
+    if (country) query.country = country;
     if (species) query.speciesName = species;
 
     const trendsData = await readDB.getTrends(query);

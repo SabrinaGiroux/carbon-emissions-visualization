@@ -42,9 +42,18 @@ export async function readDistinctDataset(collection, field, filter = {}){
  * Get trends using data from emissions and endangered animals
  */
 async function getTrends(filter){
+
   await db.setCollection('emissions');
 
   const pipeline = [
+    {
+      // Match should be at the beginning. It causes issues after lookup
+      $match: {
+        $expr: {
+          $eq: [{ $toLower: '$country' }, filter.country.toLowerCase()]
+        }
+      }
+    },
     {
       $lookup: {
         from: 'endangered_animals',
@@ -81,18 +90,6 @@ async function getTrends(filter){
           }
         } }
       }
-    },
-    {
-      $match: filter.country
-        ? {
-          $expr: {
-            $eq: [
-              { $toLower: '$country' },
-              filter.country.toLowerCase()
-            ]
-          }
-        }
-        : {}
     },
     {
       // Project the desired fields
