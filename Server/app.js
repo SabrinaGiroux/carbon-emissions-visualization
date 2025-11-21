@@ -34,6 +34,14 @@ app.use(compression());
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
+
+app.use((req, res, next)=>{
+  res.set({
+    'Cache-Control': 'max-age=31536000'
+  });
+  next();
+});
+
 //emission route
 app.use('/api/emission', createEmissionRouter());
 
