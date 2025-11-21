@@ -102,18 +102,15 @@ export function EndangeredAnimalsLocation(){
                 </Suspense> 
             )}
 
-
             <div id="trend">
-
-                { selectedAnimal && <div id="trend-info">
-                
-                        <p>The chart explores whether emissions might have a noticeable impact on wildlife.
-                        However, several factors may affect how accurate the results are:</p>
-                            <p><b>Lack of observations:</b> The wildlife data is based on human reports. 
-                            When only a small number of observations are recorded, 
-                            it becomes difficult to identify any meaningful relationship between emissions and wildlife activity</p>
-                            <p><b>Geographical gaps</b> Some countries report fewer wildlife observations than others. 
-                            These gaps makes it challenging to compare regions and can leave large portions of the emissions data unused</p>
+                { selectedAnimal && <div id="trend-info">   
+                    <p>The chart explores whether emissions might have a noticeable impact on wildlife.
+                    However, several factors may affect how accurate the results are:</p>
+                    <p><b>Lack of observations:</b> The wildlife data is based on human reports. 
+                    When only a small number of observations are recorded, 
+                    it becomes difficult to identify any meaningful relationship between emissions and wildlife activity</p>
+                    <p><b>Geographical gaps</b> Some countries report fewer wildlife observations than others. 
+                    These gaps makes it challenging to compare regions and can leave large portions of the emissions data unused</p>
                 </div>}
                  <TrendChart chosenAnimal={selectedAnimal}/>
             </div>
