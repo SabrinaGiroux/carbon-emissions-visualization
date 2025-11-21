@@ -52,6 +52,7 @@ export function EndangeredAnimalsLocation(){
 
         if (!year){
             setEndangeredAnimals([]);
+            setSelectedAnimal(null);
             return;
         }
 
