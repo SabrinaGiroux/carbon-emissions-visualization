@@ -61,7 +61,7 @@ async function getTrends(filter){
                   { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] },
                   filter.species ? {
                     $eq: [
-                      { $toLower: '$animalName' },
+                      { $toLower: '$speciesName' },
                       filter.species
                     ]
                   } : true
