@@ -1,12 +1,11 @@
 import * as chai from 'chai';
-import chaiAsPromised from 'chai-as-promised';
 import * as sinon from 'sinon';
+import chaiAsPromised from 'chai-as-promised';
+import { db } from '../db/db.js';
 import { MongoClient } from 'mongodb';
 
 const expect = chai.expect;
 chai.use(chaiAsPromised);
-
-let db;
 
 // hardcoded values to test response only
 describe('Test for the DB class', ()=>{
@@ -40,10 +39,8 @@ describe('Test for the DB class', ()=>{
     sinon.stub(MongoClient.prototype, 'connect').callsFake(TestClientMongo.connect);
     sinon.stub(MongoClient.prototype, 'db').callsFake(() => TestDB);
     sinon.stub(MongoClient.prototype, 'close').callsFake(TestClientMongo.close);
-    
-    ({ db } = await import('../db/db.js'));
 
-    await db.connect('testDB');
+    await db.connect('TestDB');
   });
 
   afterEach(() => {
@@ -91,7 +88,7 @@ describe('Test for the DB class', ()=>{
     expect(result).to.deep.equal([{ animal: 'cat' }]);
   });
 
-  it('should close the db connection', async () => {
+  it('should close the database connection', async () => {
     await db.close();
     expect(TestClientMongo.close.calledOnce).to.be.true;
   });
