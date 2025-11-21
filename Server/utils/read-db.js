@@ -1,7 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import { read } from 'fs';
 import { db } from '../db/db.js';
-import { getDBData } from '../utils/cache-db.js';
+// import { getDBData } from '../utils/cache-db.js';
 
 /***
  * @param collection
@@ -24,7 +24,7 @@ export async function readDataset(collection, filter = {}){
  * @param field
  * @param filter
  * @return data
- * Goes through a collection and returns a sorted array of a specific field
+ * Goes through a collection and returns a sorted array of a specific field - cached
  */
 export async function readDistinctDataset(collection, field, filter = {}){
   try{
@@ -41,52 +41,86 @@ export async function readDistinctDataset(collection, field, filter = {}){
 /**
  * Get trends using data from emissions and endangered animals
  */
-async function getTrends(){
-  const animalData = await getDBData('endangered_animals');
-  const emissionsData = await getDBData('emissions');
+async function getTrends(filter){
 
-  const animalsByYearAndCountry = {};
+  await db.setCollection('emissions');
 
-  // Get occurences of species per country as well as per  year
-  animalData.forEach((row)=>{
-    const key = `${row.country}-${row.year}-${row.speciesName}`;
-
-    if (!animalsByYearAndCountry[key]){
-      animalsByYearAndCountry[key] = 0;
-    }
-    animalsByYearAndCountry[key] += 1;
-  });
-
-  const trendsData = [];
-  emissionsData.forEach((row)=>{
-    // Had to research how to get all keys for an object
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
-    Object.keys(animalsByYearAndCountry).forEach((key)=>{
-      const [country, year, animalName] = key.split('-');
-
-      // Ensure country name is lowercase and sliced for comparison
-      const safeRowCountry = row.country?.slice(0, 2).toLowerCase() ?? null;
-      const safeCountry = country?.slice(0, 2).toLowerCase() ?? null;
+  const pipeline = [
+    {
+      $lookup: {
+        from: 'endangered_animals',
+        let: { emissionCountry: '$country', emissionYear: '$year' },
+        pipeline: [
+          {
+            // Returns rows from the foreign collection (animal counts)
+            $match: {
+              $expr: {
+                // $and makes sure both equality checks are true
+                $and: [
+                  { $eq: [{ $toLower: '$country' }, { $toLower: '$$emissionCountry' }] },
+                  { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] },
+                  filter.species ? {
+                    $eq: [
+                      { $toLower: '$animalName' },
+                      filter.species
+                    ]
+                  } : true
+                ]
+                
+              }
+            }
+          }
+        ],
+        as: 'trendsData'
+      }
+    },
+    {
+      // code for adding field copied from hoang
+      $addFields: {
+        wildlife: {  $sum: {
+          // Had to use map to sum up all individual counts
+          // https://www.mongodb.com/docs/manual/reference/operator/aggregation/map/
+          $map: {
+            input: '$trendsData',
+            as: 'd',
+            in: { 
+              $convert: { input: '$$d.individualCount', to: 'int', onError: 0, onNull: 0 } 
+            }
+          }
+        } }
+      }
+    },
+    {
+      // Project the desired fields
+      $project: {
+        _id: 0,
+        country: 1,
+        year: 1,
+        emission: '$totalEmission',
+        wildlife: 1,
+        animalName: '$trendsData.animalName'
+      }
       
-      if (safeCountry === null || safeRowCountry === null){
-        return;
-      }
+    },
+    {
+      $sort: { year: 1 } 
+    }
+    
+  ];
 
-      if (safeRowCountry.includes(safeCountry) && row.year === year) {
-        trendsData.push({
-          'country': row.country,
-          'year': row.year,
-          'emission': row.totalEmission,
-          'wildlife': animalsByYearAndCountry[key],
-          'animalName': animalName
-        });
-      }
-     
-    });
+  if (filter.country){
+    pipeline.push( 
+      {
+        $match: {
+          $expr: {
+            $eq: [{ $toLower: '$country' }, filter.country.toLowerCase()]
+          }
+        }
+      },
+    );
+  }
 
-  });
-
-  return trendsData;
+  return db.aggregateData(pipeline);
 }
 
 /**

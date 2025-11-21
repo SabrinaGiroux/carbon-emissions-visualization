@@ -6,6 +6,7 @@ import request from 'supertest';
 import chaiAsPromised from 'chai-as-promised';
 import createEmissionRouter from '../routers/emission.js';
 import { readDB  } from '../utils/read-db.js';
+import { queryDBData } from '../utils/cache-db.js';
 
 chai.use(chaiAsPromised);
 const {expect} = chai;
@@ -92,7 +93,7 @@ describe('Test Emission Router', ()=>{
   });
 
   it('Should return 404 if no countries found', async () => {
-    sinon.stub(readDB, 'getUniqueCountries').resolves([]);
+    sinon.stub(queryDBData, 'getUniqueCountriesData').resolves([]);
     
     const res = await request(app).get('/api/emission/countries');
     expect(res.status).to.equal(404);
