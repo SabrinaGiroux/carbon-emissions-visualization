@@ -11,7 +11,9 @@ chai.use(chaiAsPromised);
 
 describe('readDB utility functions', () => {
   let stubFindData;
+  // eslint-disable-next-line no-unused-vars
   let stubDistinct;
+  // eslint-disable-next-line no-unused-vars
   let stubAggregateData;
   let stubSetCollection;
 
