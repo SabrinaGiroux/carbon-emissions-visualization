@@ -16,6 +16,7 @@ stages:
   - build
   - test
   - deploy
+  - release
 
 # default section is like putting a copy of these lines in every job  
 default:
@@ -53,7 +54,7 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - Client/build
+      - Client/dist 
 
 bundlesize:
   stage: test
@@ -111,3 +112,21 @@ lint:
   stage: test
   script:
     - cd Server && npm run lint
+
+
+build-app-archive:
+  stage: release
+  variables:
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+  dependencies:
+    - build-frontend 
+  rules:
+  - if: $CI_COMMIT_TAG
+  before_script:
+    - cd Server && npm ci --omit-dev && cd ..
+  script:
+    - tar -zcvf $RELEASE_FILE \Server \Client/dist
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - $RELEASE_FILE

@@ -40,7 +40,6 @@ export function EndangeredAnimalsLocation(){
             setLoadingAnimals(false);
         })
         .catch((err) => {
-            console.error('Error fetching recorded years:', err)
             setErrorAnimals(err.message);
             setLoadingAnimals(false);
         })
@@ -73,7 +72,6 @@ export function EndangeredAnimalsLocation(){
              setLoadingAnimals(false);
         })
         .catch((err) => {
-            console.error('Error fetching animals for recorded years:', err);
             setErrorAnimals(err.message);
             setLoadingAnimals(false);
         });

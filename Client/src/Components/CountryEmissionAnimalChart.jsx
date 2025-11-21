@@ -3,7 +3,7 @@
 
 import { CategoryScale, Chart, LinearScale, LineElement, PointElement, Title, Legend, Tooltip } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo  } from 'react';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Legend, Tooltip);
 
@@ -32,59 +32,64 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
           return;
         }
 
-        data.sort((a, b) => a.year - b.year);
-
-        setChartData({
-          labels: data.map(d => d.year),
-
-          datasets: [
-            {
-              label: 'Emissions (rounded up and in thousands)',
-              data: data.map(d => Number(d.emissions)),
-              borderColor: 'rgba(182, 143, 66, 1)'
-            },
-            {
-              label: 'Endangered Animals Found in Country',
-              data: data.map(d => Number(d.endangeredRecordCount)),
-              borderColor: 'rgba(120, 192, 75, 1)'
-            }
-          ]
-        });
+        setChartData(data);
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
 
   }, [selectedCountry]);
 
-  const options = {
+
+  const memoChart = useMemo(() => {
+    if (!chartData || chartData.length === 0) {
+      return null;
+    }
+
+    const sortedData = [...chartData].sort((a, b) => a.year - b.year);
+
+    return {
+      labels: sortedData.map(d => d.year),
+      datasets: [
+        {
+          label: 'Emissions (rounded up and in thousands)',
+          data: sortedData.map(d => Number(d.emissions)),
+          borderColor: 'rgba(182, 143, 66, 1)',
+        },
+        {
+          label: 'Endangered Animals Found in Country',
+          data: sortedData.map(d => Number(d.endangeredRecordCount)),
+          borderColor: 'rgba(120, 192, 75, 1)',
+        },
+      ],
+    };
+  }, [chartData]);
+
+  const options = useMemo(() => ({
     responsive: true,
     plugins: {
       legend: { position: 'top' },
-      title: { display: true, 
-               text: `Emissions vs Endangered Animals per Year - ${selectedCountry?.country || ''}`
-             }
+      title: {
+        display: true,
+        text: `Emissions vs Endangered Animals per Year - ${selectedCountry?.country || ''}`,
+      },
     },
-    
     scales: {
       y: { beginAtZero: true },
-      x: { title: { display: true, 
-                    text: 'Year' } 
-            }
-    }
-  };
+      x: { title: { display: true, text: 'Year' } },
+    },
+  }), [selectedCountry?.country]);
 
+     
   return (
     <div>
       {!selectedCountry && <p>Select a country to see the chart.</p>}
       {loading && <p>Loading chart data...</p>}
       {error && <p>Error: {error}</p>}
-      {!loading && !error && (!chartData || chartData.labels.length === 0) && (
+      {!loading && !error && (!memoChart  || memoChart .labels.length === 0) && (
         <p>No data available for {selectedCountry?.country}</p>
       )}
-      {chartData && chartData.labels.length > 0 && (
-        <Line data={chartData} 
-              options={options} 
-        />
+      {memoChart  && memoChart .labels.length > 0 && (
+        <Line data={memoChart} options={options} />
       )}
     </div>
   );

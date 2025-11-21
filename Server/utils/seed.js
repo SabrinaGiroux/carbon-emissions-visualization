@@ -84,6 +84,7 @@ export async function populateTheDataStore() {
   }
 }
 
+
 export const seed = {
   filterEndangeredSpeciesData, 
   filterCarbonEmissionData, 
