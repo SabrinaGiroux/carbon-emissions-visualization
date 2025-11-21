@@ -32,8 +32,8 @@ export async function readDistinctDataset(collection, field, filter = {}){
     const data = await db.distinct(field, filter);
     return data;
   } catch(e){
-      console.error('Could not read from the database');
-      throw(e);
+    console.error('Could not read from the database');
+    throw e;
   }
 }
 

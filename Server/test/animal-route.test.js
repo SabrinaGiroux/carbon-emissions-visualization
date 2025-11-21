@@ -26,36 +26,16 @@ describe('GET /year/:year ', () => {
   });
 
   it('It should return all the entries in the database based on the year', async() => {
-    const data = [
-      {
-        "_id": "691e05de562f122ed644d027",
-        "speciesName": "Eubalaena glacialis",
-        "year": "2016",
-        "longitude": "-81.1875",
-        "latitude": "29.6525",
-        "individualCount": "2",
-        "country": "United States of America (the)"
-      },
-      {
-        "_id": "691e05de562f122ed644d4e5",
-        "speciesName": "Eubalaena glacialis",
-        "year": "1992",
-        "longitude": "-66.594",
-        "latitude": "44.566",
-        "individualCount": "1",
-        "country": "Canada"
-      }
-    ];
     sinon.stub(queryDBData, 'getDBData').resolves(
       [
         {
-          "_id": "691e05de562f122ed644d027",
-          "speciesName": "Eubalaena glacialis",
-          "year": "2016",
-          "longitude": "-81.1875",
-          "latitude": "29.6525",
-          "individualCount": "2",
-          "country": "United States of America (the)"
+          '_id': '691e05de562f122ed644d027',
+          'speciesName': 'Eubalaena glacialis',
+          'year': '2016',
+          'longitude': '-81.1875',
+          'latitude': '29.6525',
+          'individualCount': '2',
+          'country': 'United States of America (the)'
         }
       ]
     );
@@ -63,13 +43,13 @@ describe('GET /year/:year ', () => {
     expect(response.body).to.deep.equal(
       [
         {
-          "_id": "691e05de562f122ed644d027",
-          "speciesName": "Eubalaena glacialis",
-          "year": "2016",
-          "longitude": "-81.1875",
-          "latitude": "29.6525",
-          "individualCount": "2",
-          "country": "United States of America (the)"
+          '_id': '691e05de562f122ed644d027',
+          'speciesName': 'Eubalaena glacialis',
+          'year': '2016',
+          'longitude': '-81.1875',
+          'latitude': '29.6525',
+          'individualCount': '2',
+          'country': 'United States of America (the)'
         }
       ]
     );
@@ -96,28 +76,8 @@ describe('GET /logYear ', () => {
   });
 
   it('It should return an array with unique years', async () => {
-    const data = [
-      {
-        "_id": "691e05de562f122ed644d027",
-        "speciesName": "Eubalaena glacialis",
-        "year": "2016",
-        "longitude": "-81.1875",
-        "latitude": "29.6525",
-        "individualCount": "2",
-        "country": "United States of America (the)"
-      },
-      {
-        "_id": "691e05de562f122ed644d4e5",
-        "speciesName": "Eubalaena glacialis",
-        "year": "1992",
-        "longitude": "-66.594",
-        "latitude": "44.566",
-        "individualCount": "1",
-        "country": "Canada"
-      }
-    ];
     const readDatasetStub = sinon.stub(readDB, 'readDistinctDataset');
-    readDatasetStub.resolves(['1992', '2016' ]);
+    readDatasetStub.resolves(['1992', '2016']);
 
     const response = await request(app).get('/api/endangered_animal/logYear');
     expect(response.statusCode).to.equal(200);

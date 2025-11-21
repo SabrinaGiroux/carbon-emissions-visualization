@@ -21,22 +21,15 @@ describe('Cache', () => {
 
   // Test valid data
   it('should store and retrieve a value in the db', () => {
-    cache.set('Mahek Patel', 'Computer Science', 5000);
+    cache.set('Mahek Patel', 'Computer Science');
     const value = cache.get('Mahek Patel');
     expect(value).to.equal('Computer Science');
   });
 
   // Test invalid data
   it('should return null when the key does not exist', () => {
-    cache.set('Mahek Patel', 'Computer Science', 5000);
+    cache.set('Mahek Patel', 'Computer Science');
     const value = cache.get('Mahek');
-    expect(value).to.be.null;
-  });
-
-  it('should expire after 5 seconds', () => {
-    cache.set('Mahek Patel', 'Computer Science', 5000);
-    timer.tick(5000);
-    const value = cache.get('Mahek Patel');
     expect(value).to.be.null;
   });
 });

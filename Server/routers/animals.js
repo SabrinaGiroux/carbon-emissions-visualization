@@ -12,7 +12,7 @@ import { queryDBData } from '../utils/cache-db.js';
 router.get('/logYear', async (req, res) => {
   try{
     // Verifies that the year value is not null
-    let query = {year: { $nin: [null, "", "null"] }};
+    const query = {year: { $nin: [null, '', 'null'] }};
     const logYear = await queryDBData.getDistinctDBData('endangered_animals', 'year', query);
     const uniqueYears = logYear;
         
