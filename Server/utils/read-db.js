@@ -1,7 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import { read } from 'fs';
 import { db } from '../db/db.js';
-import { getDBData } from '../utils/cache-db.js';
+// import { getDBData } from '../utils/cache-db.js';
 
 /***
  * @param collection
