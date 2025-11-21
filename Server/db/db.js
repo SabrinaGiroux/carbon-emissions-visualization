@@ -79,7 +79,7 @@ class DB {
    */
   async findData(filter = {}){
     this.helperCheckTargetCollection();
-    return this.collection.find(filter).toArray();
+    return await this.collection.find(filter).toArray();
   }
 
 
