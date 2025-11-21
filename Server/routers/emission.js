@@ -36,7 +36,7 @@ export default function createEmissionRouter() {
 
       // get emission per country
       if (country) {
-        results = await queryDBData.getCachedData('getEmissionsByCountry', country.toLowerCase())
+        results = await queryDBData.getCachedData('getEmissionsByCountry', country.toLowerCase());
         // results = await readDB.getEmissionsByCountry(country.toLowerCase());
         
         if (results.length === 0) {

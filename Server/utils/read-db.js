@@ -47,14 +47,6 @@ async function getTrends(filter){
 
   const pipeline = [
     {
-      // Match should be at the beginning. It causes issues after lookup
-      $match: {
-        $expr: {
-          $eq: [{ $toLower: '$country' }, filter.country.toLowerCase()]
-        }
-      }
-    },
-    {
       $lookup: {
         from: 'endangered_animals',
         let: { emissionCountry: '$country', emissionYear: '$year' },
@@ -115,6 +107,18 @@ async function getTrends(filter){
     }
     
   ];
+
+  if (filter.country){
+    pipeline.push( 
+      {
+        $match: {
+          $expr: {
+            $eq: [{ $toLower: '$country' }, filter.country.toLowerCase()]
+          }
+        }
+      },
+    );
+  }
 
   return db.aggregateData(pipeline);
 }
