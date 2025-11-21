@@ -87,11 +87,19 @@ Our story will focus on this topic and will attempt to give answers to the follo
 ## Views
 The below view gives a introduction to our project above the fold with the total amount of carbon emissions produced all around the world. 
 
+![alt text](../image-4.png)
+
 In the fold, we will have our map that displays the recorded countries in our dataset. The first paragraph introduces the rise of carbon emission and relates it to the interactive map. The map allows you to select a country, which will dynamically display a chart. The chart reflects the country's carbon emission throughout the year 1990 and 2016 and the total endangered animals recorded in that country.
+
+![alt text](../image-5.png)
 
 For the second paragraph introduces the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
 - We will show the population change throughout the year for all animals observed in that country
 - We will show the amount of emissions per year for that country
+
+![alt text](image-6.png)
+
+![alt text](image-7.png)
 
 ## Functionality
 
