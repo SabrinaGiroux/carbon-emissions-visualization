@@ -4,6 +4,7 @@
   align-items: center;
   gap: 0.75rem;
   font-family: 'Inter', sans-serif;
+  justify-content: center;
 }
 
 .drop-down select {
@@ -22,4 +23,14 @@
 #globe img {
   border: none;
   display: block;
+}
+
+#globe {
+  margin: 2rem auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
