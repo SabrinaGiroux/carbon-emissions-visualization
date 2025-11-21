@@ -2,7 +2,7 @@
 // used by the emission map
 
 import express from 'express';
-import { getDBData } from '../utils/cache-db.js';
+import { queryDBData } from '../utils/cache-db.js';
 import { readDB } from '../utils/read-db.js';
 
 // factory function

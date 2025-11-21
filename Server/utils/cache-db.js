@@ -84,7 +84,7 @@ export async function getUniqueCountriesData(){
 }
 
 export async function getCachedData(filterMethod, param){
-  const cacheKey = `emissions:${param}`;
+  const cacheKey = `emissions:${filterMethod}:${param}`;
   let data = cache.get(cacheKey);
   if(!data){
     console.log('Data is not stored in cache: Reading from the DB');
@@ -92,7 +92,7 @@ export async function getCachedData(filterMethod, param){
     if(filterMethod == 'getMergedDataByCountry'){
       data = await readDB.getMergedDataByCountry(param);
     }
-    else if(filterMethod == 'getEmissionsByCountryData'){
+    else if(filterMethod == 'getEmissionsByCountry'){
       data = await readDB.getEmissionsByCountry(param);
     }
     else if(filterMethod == 'getTrendsData'){
