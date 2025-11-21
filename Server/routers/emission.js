@@ -1,6 +1,6 @@
 import express from 'express';
 // import { getDBData } from '../utils/cache-db.js';
-import { readDB } from '../utils/read-db.js';
+// import { readDB } from '../utils/read-db.js';
 import { queryDBData } from '../utils/cache-db.js';
 
 // factory function

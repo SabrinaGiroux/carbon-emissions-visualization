@@ -95,13 +95,14 @@ export async function getCachedData(filterMethod, param){
     else if(filterMethod == 'getEmissionsByCountry'){
       data = await readDB.getEmissionsByCountry(param);
     }
-    else if(filterMethod == 'getTrendsData'){
-      data = await readDB.getTrends(filter);
+    else if(filterMethod == 'getTrends'){
+      data = await readDB.getTrends(param);
     }
     else{
       console.log('Invalid method name');
       return;
     }
+    
     cache.set(cacheKey, data);
   } else{
     console.log('Data is stored in cache: Reaching from cache');

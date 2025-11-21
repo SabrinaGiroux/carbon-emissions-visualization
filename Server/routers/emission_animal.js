@@ -3,7 +3,7 @@
 
 import express from 'express';
 import { queryDBData } from '../utils/cache-db.js';
-import { readDB } from '../utils/read-db.js';
+// import { readDB } from '../utils/read-db.js';
 
 // factory function
 export default function createEmissionChartsRouter() {

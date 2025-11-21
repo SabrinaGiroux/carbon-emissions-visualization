@@ -2,7 +2,7 @@ import express from 'express';
 import {readDB} from '../utils/read-db.js';
 
 const router = express.Router();
-
+import queryDBData from '../utils/cache-db.js';
 
 /**
  * @swagger
@@ -43,7 +43,8 @@ router.get('/', async (req, res) => {
     if (country) query.country = country;
     if (species) query.speciesName = species;
 
-    const trendsData = await readDB.getTrends(query);
+    const trendsData = await queryDBData.getCachedData('getTrends', query);
+    // const trendsData = await readDB.getTrends(query);
       
     res.json(trendsData);
   } catch (error){
