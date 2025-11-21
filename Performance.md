@@ -1,4 +1,4 @@
-# Performance of <!-- Project Title -->
+# Performance of 520-Web-Project-Hoang-Patel-Giroux
 
 ## Introduction and Methodology
 
@@ -6,15 +6,7 @@
 (which browsers, what browser versions, what kind of device, OS,
 width and height of viewport as reported in the console with `window.screen`) -->
 
-To gather data about performance, we each used different devices:
-
-- Sabrina:
-
-
-- Hoang
-
-
-- Mahek 
+To gather data about performance, we each used different devices. 
 
 ## Baseline Performance
 
@@ -33,9 +25,6 @@ Network Tab:
 - used to see file load times and sizes
 
 ## Summary of Changes 
-
-<!-- Briefly describe each change and the impact it had on performance (be specific). If there
-was no performance improvement, explain why that might be the case -->
 
 ### Change 1: Compression
 
@@ -70,9 +59,9 @@ Link: <!-- gitlab url to specific lines of code -->
 
 ## Conclusion
 
-<!-- Summarize which changes had the greatest impact, note any surprising results and list 2-3 main 
-things you learned from this experience. -->
+
 
 Overall, caching had the greatest impact, both server-side and browser-side. Currently on the Render deployment our Lighthouse Performance score is 84. Before we had a score of 57, so seeing that now is a huge improvement. From this experience, we learned:
 
-- **Not all tools improve performance**
+- **Not all tools improve performance as well**
+
