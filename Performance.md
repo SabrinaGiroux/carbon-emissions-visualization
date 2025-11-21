@@ -8,21 +8,26 @@ width and height of viewport as reported in the console with `window.screen`) --
 
 To gather data about performance, we each used different devices. 
 
+We all used Chrome to calculate performance. 
+
 ## Baseline Performance
 
 <!-- Summarize initial results for each tool that you used. Did the tools
 detect all the performance issues you see as a user? -->
 
-React Profiler:
+The tools didn't always detect every performance issue we saw as a user. We often had to use them in combination with our observations to figure out what was happening.
+
+**React Profiler:**
  - used to see when components are rendering and why
  - initially, MapEmissions was re-rendering each time it's parent did
 
 
-Lighthouse Performance
--
+**Lighthouse Performance**
+- used to flag any performance issues
+- initially, we saw issues with non cached assets, enormous network payloads, and large javascript sizes
 
-Network Tab:
-- used to see file load times and sizes
+**Network Tab:**
+- used to see file load times, sizes, and response / request headers
 
 ## Summary of Changes 
 
@@ -59,9 +64,10 @@ Link: <!-- gitlab url to specific lines of code -->
 
 ## Conclusion
 
-Overall, caching had the greatest impact, both server-side and browser-side. Currently on the Render deployment our Lighthouse Performance score is 84. Before we had a score of 57, so seeing that now is a huge improvement. From this experience, we learned:
+Overall, caching had the greatest impact, both server-side and browser-side. Before adding caching we had a score of 45-57, so seeing that now is a huge improvement. From this experience, we learned:
 
-- **Not all tools improve performance as well**
-- **Issues aren't always easily spotted**: depending on our network speed and computers, we often saw different load times which made it harder to tell how our performance was. Tools like Lighthouse performance, the network tab, 
+**Not all tools improve performance as well**
+
+**Issues aren't always easily spotted**: depending on our network speed and computers, we often saw different load times which made it harder to tell how our performance was. Tools like Lighthouse performance, the network tab, 
 
 
