@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 const GlobeComponent = lazy(() => import('./GlobeComponent'));
 import TrendChart from './TrendChart';
 import RecordYearsDropDown from './RecordYearsDropDown';
@@ -88,10 +88,8 @@ export function EndangeredAnimalsLocation(){
                 />
             </form>
 
-            {/* This is the loading/error msg */}
-            {loadingAnimals && <p>Loading animals</p>}
-            {errorAnimals && <p>Error: {errorAnimals}</p>}
-            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>No data recorded.</p>}
+            {errorAnimals && <p>Unable to retrieving endangered animals data</p>}
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>Select a year from the drop-down to view the globe</p>}
             
             {!loadingAnimals && !errorAnimals && endangeredAnimals.length > 0 && (
                 <Suspense fallback={<Loading/>}>
@@ -112,7 +110,7 @@ export function EndangeredAnimalsLocation(){
                     <p><b>Geographical gaps</b> Some countries report fewer wildlife observations than others. 
                     These gaps makes it challenging to compare regions and can leave large portions of the emissions data unused</p>
                 </div>}
-                 <TrendChart chosenAnimal={selectedAnimal}/>
+                <TrendChart chosenAnimal={selectedAnimal}/>
             </div>
         </div>
         

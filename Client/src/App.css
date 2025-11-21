@@ -76,17 +76,16 @@ footer {
   background-image: 
     linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.55)),
     url('source/wildlife.png');
-  height: 50vh;
   background-size: cover;
   background-repeat: no-repeat;
   color: #f5f5f5;
   text-shadow: 0 2px 8px rgba(0,0,0,0.5);
   flex: 0.5 0.5 35%;
   list-style: none;
+  height: auto;
 }
 
 #trend-chart {
-  height: 50vh;
   flex: 0.5 0.5 50%;
   display: flex;
   justify-content: center;
@@ -100,7 +99,12 @@ footer {
 }
 
 @media (max-width: 900px) {
-  #trend-info #trend-chart {
+  #trend-info, #trend-chart {
     flex: 1 1 100%;
+    max-width: 100%;
   }
+}
+
+#trend-info, #trend-chart {
+  min-height: 50vh;
 }
