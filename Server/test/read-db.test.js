@@ -11,8 +11,8 @@ chai.use(chaiAsPromised);
 
 describe('readDB utility functions', () => {
   let stubFindData;
-  //   let stubDistinct;
-  //   let stubAggregateData;
+  let stubDistinct;
+  let stubAggregateData;
   let stubSetCollection;
 
   beforeEach(() => {
