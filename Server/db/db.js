@@ -94,6 +94,12 @@ class DB {
     return this.collection.aggregate(pipeline).toArray();
   }
 
+  /**
+   * Goes through a collection and returns an array of a specific field
+   * @param {*} field 
+   * @param {*} filter 
+   * @returns 
+   */
   async distinct(field, filter = {}){
     this.helperCheckTargetCollection();
     const r = await this.collection.distinct(field, filter);

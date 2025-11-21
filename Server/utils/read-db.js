@@ -5,8 +5,9 @@ import { getDBData } from '../utils/cache-db.js';
 
 /***
  * @param collection
+ * @param filter
  * @return data
- * Returns all the entries from the collection in the database
+ * Goes through a collection and returns only the filtered values
  */
 export async function readDataset(collection, filter = {}){
   try{
@@ -18,6 +19,13 @@ export async function readDataset(collection, filter = {}){
   }
 }
 
+/***
+ * @param collection
+ * @param field
+ * @param filter
+ * @return data
+ * Goes through a collection and returns a sorted array of a specific field
+ */
 export async function readDistinctDataset(collection, field, filter = {}){
   try{
     await db.setCollection(collection);

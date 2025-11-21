@@ -4,15 +4,10 @@ const cache = new Map();
 /***
  * @param key
  * @param value
- * @param ttl
- * Stores the data in the cache for a set amount of time
+ * Stores the data in the cache
  */
-export function set(key, value, ttl){
-  const expiryTime = Date.now() + ttl;
-  cache.set(key, { value, expiryTime });
-  setTimeout(() => {
-    cache.delete(key);
-  }, ttl);
+export function set(key, value){
+  cache.set(key, value);
 }
 
 /***
@@ -27,13 +22,7 @@ export function get(key){
     return null;
   }
 
-  // Checks if expired
-  if (Date.now() > entry.expiryTime) {
-    cache.delete(key);
-    return null;
-  }
-
-  return entry.value;
+  return entry;
 }
 
 // Created for testing purposes
