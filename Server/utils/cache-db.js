@@ -91,14 +91,11 @@ export async function getCachedData(filterMethod, param){
 
     if(filterMethod == 'getMergedDataByCountry'){
       data = await readDB.getMergedDataByCountry(param);
-    }
-    else if(filterMethod == 'getEmissionsByCountry'){
+    } else if(filterMethod == 'getEmissionsByCountry'){
       data = await readDB.getEmissionsByCountry(param);
-    }
-    else if(filterMethod == 'getTrends'){
+    } else if(filterMethod == 'getTrends'){
       data = await readDB.getTrends(param);
-    }
-    else{
+    } else{
       console.log('Invalid method name');
       return;
     }

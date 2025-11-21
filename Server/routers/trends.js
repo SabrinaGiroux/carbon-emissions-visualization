@@ -1,5 +1,4 @@
 import express from 'express';
-import {readDB} from '../utils/read-db.js';
 
 const router = express.Router();
 import queryDBData from '../utils/cache-db.js';
