@@ -36,7 +36,7 @@ describe('Test for the DB class', ()=>{
       close: sinon.stub().resolves()
     };
 
-    sinon.stub(MongoClient.prototype, 'constructor').returns(TestClientMongo);
+    sinon.stub(MongoClient, 'connect').resolves(TestClientMongo);
     sinon.stub(MongoClient.prototype, 'connect').callsFake(TestClientMongo.connect);
     sinon.stub(MongoClient.prototype, 'db').callsFake(() => TestDB);
     sinon.stub(MongoClient.prototype, 'close').callsFake(TestClientMongo.close);
