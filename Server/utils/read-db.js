@@ -56,8 +56,8 @@ async function getTrends(filter){
               $expr: {
                 // $and makes sure both equality checks are true
                 $and: [
-                  { $eq: ['$country', '$$emissionCountry'] },
-                  { $eq: ['$year', '$$emissionYear'] },
+                  { $eq: [{ $toLower: '$country' }, { $toLower: '$$emissionCountry' }] },
+                  { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] }
                 ]
               }
             }
@@ -69,7 +69,17 @@ async function getTrends(filter){
     {
       // code for adding field copied from hoang
       $addFields: {
-        wildlife: { $size: '$trendsData' }
+        wildlife: {  $sum: {
+          // Had to use map to sum up all individual counts
+          // https://www.mongodb.com/docs/manual/reference/operator/aggregation/map/
+          $map: {
+            input: '$trendsData',
+            as: 'd',
+            in: { 
+              $convert: { input: '$$d.individualCount', to: 'int', onError: 0, onNull: 0 } 
+            }
+          }
+        } }
       }
     },
     {
