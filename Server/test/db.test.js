@@ -16,6 +16,7 @@ describe('Test for the DB class', ()=>{
   beforeEach(async() =>{
     sinon.restore();
   
+    
     TestStub = {
       find: sinon.stub().returns({ toArray: sinon.stub().resolves([{ animal: 'cat' }]) }),
       distinct: sinon.stub().resolves(['AnimalA', 'AnimalB']),
