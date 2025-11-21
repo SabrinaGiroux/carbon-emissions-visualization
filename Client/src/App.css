@@ -45,6 +45,12 @@ header {
   background-color: #1a1a1a;
   color: white;
   text-align: center;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.55)),
+    url('source/emissions.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 footer {
@@ -53,6 +59,9 @@ footer {
   color: #eee;
   text-align: center;
   margin-top: 1rem;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.55)),
+    url('source/leaf.png');
 }
 
 #carbon-emission-intro, #endangered-animals-into, #trend-info, #trend-chart{
@@ -72,12 +81,16 @@ footer {
   color: #f5f5f5;
   text-shadow: 0 2px 8px rgba(0,0,0,0.5);
   flex: 0.5 0.5 35%;
-
+  list-style: none;
 }
 
 #trend-chart {
   height: 50vh;
   flex: 0.5 0.5 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 #trend {

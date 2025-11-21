@@ -10,7 +10,7 @@ function App() {
   return (
     <div>     
       <header>
-        <img src={emissionImage} alt="Image showing industrial emissions"/> 
+        {/* <img src={emissionImage} alt="Image showing industrial emissions"/>  */}
         <h1>The impact of carbon emissions on wildlife</h1>
       </header>
       <section id="carbon-emission-intro">
