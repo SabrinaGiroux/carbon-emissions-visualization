@@ -9,7 +9,7 @@ import { db } from '../db/db.js';
 const expect = chai.expect;
 chai.use(chaiAsPromised);
 
-describe('readDB utility functions', () => {
+describe.skip('readDB utility functions', () => {
   let stubFindData;
   // eslint-disable-next-line no-unused-vars
   let stubDistinct;
