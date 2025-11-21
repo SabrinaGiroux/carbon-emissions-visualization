@@ -39,8 +39,11 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
 
   }, [selectedCountry]);
 
+
   const memoChart = useMemo(() => {
-    if (!chartData || chartData.length === 0) return null;
+    if (!chartData || chartData.length === 0) {
+      return null;
+    }
 
     const sortedData = [...chartData].sort((a, b) => a.year - b.year);
 
@@ -77,19 +80,16 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
   }), [selectedCountry?.country]);
 
      
-
   return (
     <div>
       {!selectedCountry && <p>Select a country to see the chart.</p>}
       {loading && <p>Loading chart data...</p>}
       {error && <p>Error: {error}</p>}
-      {!loading && !error && (!chartData || chartData.labels.length === 0) && (
+      {!loading && !error && (!memoChart  || memoChart .labels.length === 0) && (
         <p>No data available for {selectedCountry?.country}</p>
       )}
       {chartData && chartData.labels.length > 0 && (
-        <Line data={memoChart} 
-              options={options} 
-        />
+        <Line data={memoChart} options={options} />
       )}
     </div>
   );
