@@ -24,7 +24,7 @@ export async function readDataset(collection, filter = {}){
  * @param field
  * @param filter
  * @return data
- * Goes through a collection and returns a sorted array of a specific field
+ * Goes through a collection and returns a sorted array of a specific field - cached
  */
 export async function readDistinctDataset(collection, field, filter = {}){
   try{
