@@ -83,9 +83,16 @@ async function getTrends(filter){
       }
     },
     {
-      $match: {
-        ...filter.country ? { country: new RegExp(filter.country, 'i') } : {}
-      }
+      $match: filter.country
+        ? {
+          $expr: {
+            $eq: [
+              { $toLower: '$country' },
+              filter.country.toLowerCase()
+            ]
+          }
+        }
+        : {}
     },
     {
       // Project the desired fields
