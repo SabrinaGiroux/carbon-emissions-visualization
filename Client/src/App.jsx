@@ -4,13 +4,11 @@ import './App.css'
 import './Components/GlobeComponent.css'
 import './Components/GlobeComponent.css'
 import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.jsx';
-import emissionImage from './source/emissions.png'
 
 function App() {  
   return (
     <div>     
       <header>
-        {/* <img src={emissionImage} alt="Image showing industrial emissions"/>  */}
         <h1>The impact of carbon emissions on wildlife</h1>
       </header>
       <section id="carbon-emission-intro">
