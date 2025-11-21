@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import CountryEmissionAnimalChart from './CountryEmissionAnimalChart.jsx';
+const CountryEmissionAnimalChart = lazy(() => import('./CountryEmissionAnimalChart.jsx'))
 import markerImg from '../source/location.png';
-
-
+import Loading from './Loading.jsx';
 
 /**
  * A function that serves to handle and create the emission leaflet table
@@ -109,8 +108,8 @@ export default function MapEmission() {
 
   return (
     <div>
-      {/* leaflet map */}
-      <MapContainer
+      <Suspense fallback={<Loading/>}>
+        <MapContainer
         center={[20, 0]}
         zoom={2} 
         style={{ 
@@ -119,16 +118,19 @@ export default function MapEmission() {
           borderRadius: '1rem',
           boxShadow: '10px 10px 30px rgba(0, 0, 0, 0.5)'
         }}
-      >
+        >
 
-        <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+          <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
 
-        {markers}
+          {markers}
 
-      </MapContainer> 
+        </MapContainer> 
+      </Suspense>
+      {/* leaflet map */}
+      
 
       {countryLoading && (
         <div>
@@ -140,8 +142,10 @@ export default function MapEmission() {
       {selectedCountry && countryInfo && !countryLoading &&(
         <div style={{ marginTop: '20px' }}>
           <h3>Selected Country: {selectedCountry.country}</h3>
-
-          <CountryEmissionAnimalChart selectedCountry={selectedCountry} />
+          <Suspense fallback={<Loading/>}>
+            <CountryEmissionAnimalChart selectedCountry={selectedCountry} />
+          </Suspense>
+          {/* <CountryEmissionAnimalChart selectedCountry={selectedCountry} /> */}
         </div>
       )}
     </div>

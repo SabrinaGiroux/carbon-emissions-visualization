@@ -1,5 +1,5 @@
 import Globe from 'react-globe.gl';
-import markeIcon from '../source/location.png'
+import markeIcon from '../source/location.png';
 // https://github.com/vasturiano/react-globe.gl/blob/master/example/html-markers/index.html
 
 /***
@@ -42,6 +42,7 @@ function GlobeComponent({endangeredAnimals, setSelectedAnimal}){
 
   return (
     <div id='globe'>
+
       {/* Globe component */}
       <Globe 
         height={600}

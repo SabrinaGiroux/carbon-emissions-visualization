@@ -9,7 +9,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Leg
 
 function CountryEmissionAnimalChart({ selectedCountry }) {
   const [chartData, setChartData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
       return;
     }
 
-    setLoading(true);
+    // setLoading(true);
     setError(null);
 
     fetch(`/api/charts/matching_data/${selectedCountry.country}`)
@@ -35,7 +35,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
         setChartData(data);
       })
       .catch(err => setError(err.message))
-      .finally(() => setLoading(false));
+      // .finally(() => setLoading(false));
 
   }, [selectedCountry]);
 
@@ -92,9 +92,9 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
   return (
     <div>
       {!selectedCountry && <p>Select a country to see the chart.</p>}
-      {loading && <p>Loading chart data...</p>}
+      {/* {loading && <p>Loading chart data...</p>} */}
       {error && <p>Error: {error}</p>}
-      {!loading && !error && (!memoChart  || memoChart .labels.length === 0) && (
+      {!error && (!memoChart  || memoChart .labels.length === 0) && (
         <p>No data available for {selectedCountry?.country}</p>
       )}
       {memoChart  && memoChart .labels.length > 0 && (
