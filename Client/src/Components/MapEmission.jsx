@@ -113,7 +113,12 @@ export default function MapEmission() {
       <MapContainer
         center={[20, 0]}
         zoom={2} 
-        style={{ height: '400px'}}
+        style={{ 
+          height: '400px', 
+          width: '100%',
+          borderRadius: '1rem',
+          boxShadow: '10px 10px 30px rgba(0, 0, 0, 0.5)'
+        }}
       >
 
         <TileLayer

@@ -67,11 +67,20 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
   const options = useMemo(() => ({
     responsive: true,
     plugins: {
-      legend: { position: 'top' },
-      title: {
-        display: true,
-        text: `Emissions vs Endangered Animals per Year - ${selectedCountry?.country || ''}`,
-      },
+      legend: { 
+        position: 'top',
+        title: {
+            display: true,
+            text: 'Note: When animal = 0, it means no records were made for that year/country',
+          }},
+      title: { display: true, 
+               text: `Emissions vs Endangered Animals per Year - ${selectedCountry?.country || ''}`,
+               font: {
+                size: 14,
+                weight: 'bold'
+               }
+             },
+
     },
     scales: {
       y: { beginAtZero: true },

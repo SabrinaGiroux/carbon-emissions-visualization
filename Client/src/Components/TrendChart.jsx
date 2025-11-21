@@ -46,12 +46,12 @@ function TrendChart({chosenAnimal}){
     }
   , [chosenAnimal])
 
-  if (trends == null) {
+  if (trends == null || chosenAnimal == null) {
     return <p> No data found. Select an animal on the map to learn more!</p>
   }
 
   if (loading){
-    return <p>Loading trend data...</p>
+    return <p>Loading trend data</p>
   }
 
   if (error){
@@ -66,12 +66,14 @@ function TrendChart({chosenAnimal}){
       {
         label: 'Emission Totals',
         data: trends.emissions,
-         borderColor: 'rgba(182, 143, 66, 1)'
+         borderColor: 'rgba(182, 143, 66, 1)',
+         yAxisID: 'emissionsAxis'
       },
       {
         label: 'Wildlife Observations',
         data: trends.wildlife,
-         borderColor: 'rgba(120, 192, 75, 1)'
+         borderColor: 'rgba(120, 192, 75, 1)',
+         yAxisID: 'wildlifeAxis'
       }
     ]
   };
@@ -85,18 +87,55 @@ function TrendChart({chosenAnimal}){
             },
             title: {
               display: true,
-              text:  `Trends for ${chosenAnimal.speciesName}`,
+              text:  `Trends for ${chosenAnimal.speciesName ?? null} - ${chosenAnimal.country ?? null}`,
               font: {
               size: 18,
               weight: 'bold',
               },
             }
-          }
+          },
+          // Add two axis so data is properly scaled
+         scales: { 
+            emissionsAxis: {
+              type: 'linear',
+              position: 'left',
+              title: {
+                display: true,
+                text: 'Emission Totals',
+                font: {
+                size: 16,
+                weight: 'bold',
+                },
+              },
+              
+              ticks: {
+                beginAtZero: true,
+              },
+            },
+            wildlifeAxis: {
+              type: 'linear',
+              position: 'right',
+              title: {
+                display: true,
+                text: 'Wildlife Observations',
+                font: {
+                size: 16,
+                weight: 'bold',
+                },
+              },
+              ticks: {
+                beginAtZero: true,
+              },
+              grid: {
+                drawOnChartArea: false, 
+              },
+            },
+          },
     }
 
   return (
-    <div>
-      {loading && <p>Loading trend data...</p>}
+    <div id="trend-chart">
+      {loading && <p>Loading trend data</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && (!trends || trends.years.length === 0) && (
         <p>No data found.</p>

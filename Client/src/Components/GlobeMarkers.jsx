@@ -3,6 +3,7 @@ import GlobeComponent from './GlobeComponent';
 import TrendChart from './TrendChart';
 import RecordYearsDropDown from './RecordYearsDropDown';
 
+
 /***
  * @return div
  * Fetches data from the routes and passes them to the needed functions/components
@@ -55,8 +56,8 @@ export function EndangeredAnimalsLocation(){
         }
 
         setLoadingAnimals(true);
+        setSelectedAnimal(null);
         setErrorAnimals(null);
-
 
         fetch(`/api/endangered_animal/year/${year}`)
         .then((res) => {
@@ -88,9 +89,9 @@ export function EndangeredAnimalsLocation(){
             </form>
 
             {/* This is the loading/error msg */}
-            {loadingAnimals && <p>Loading animals...</p>}
+            {loadingAnimals && <p>Loading animals</p>}
             {errorAnimals && <p>Error: {errorAnimals}</p>}
-            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>No data for this year.</p>}
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>No data recorded.</p>}
             
             {!loadingAnimals && !errorAnimals && endangeredAnimals.length > 0 && (
                 <GlobeComponent
@@ -99,7 +100,25 @@ export function EndangeredAnimalsLocation(){
                 />
             )}
 
-            <TrendChart chosenAnimal={selectedAnimal}/>
+
+            <div id="trend">
+
+                { selectedAnimal && <div id="trend-info">
+                
+                        The chart explores whether emissions might have a noticeable impact on wildlife.
+                        However, several factors may affect how accurate the results are:
+                        <ul>
+                            <li><b>Lack of observations:</b> The wildlife data is based on human reports. 
+                            When only a small number of observations are recorded, 
+                            it becomes difficult to identify any meaningful relationship between emissions and wildlife activity</li>
+
+                            <li> <b>Geographical gaps</b> Some countries report fewer wildlife observations than others. 
+                            These gaps makes it challenging to compare regions and can leave large portions of the emissions data unused</li>
+                            
+                        </ul>
+                </div>}
+                 <TrendChart chosenAnimal={selectedAnimal}/>
+            </div>
         </div>
         
     )

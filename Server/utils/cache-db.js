@@ -41,34 +41,6 @@ export async function getDistinctDBData(dbCollection, field, filter){
   return data;
 }
 
-// export async function getTrendsData(filter){
-//   const cacheKey = `emissions:${filter}`;
-//   let data = cache.get(cacheKey);
-//   if(!data){
-//     console.log('Data is not stored in cache: Reading from the DB');
-//     data = await readDB.getTrends(filter);
-//     cache.set(cacheKey, data);
-
-//   } else{
-//     console.log('Data is stored in cache: Reaching from cache');
-//   }
-//   return data;
-// }
-
-// export async function getEmissionsByCountryData(country){
-//   const cacheKey = `emissions:${country}`;
-//   let data = cache.get(cacheKey);
-//   if(!data){
-//     console.log('Data is not stored in cache: Reading from the DB');
-//     data = await readDB.getEmissionsByCountry(country);
-//     cache.set(cacheKey, data);
-
-//   } else{
-//     console.log('Data is stored in cache: Reaching from cache');
-//   }
-//   return data;
-// }
-
 export async function getUniqueCountriesData(){
   const cacheKey = `emissions: countriesData`;
   let data = cache.get(cacheKey);
@@ -106,20 +78,6 @@ export async function getCachedData(filterMethod, param){
   }
   return data;
 }
-
-// export async function getMergedDataByCountryData(country){
-//   const cacheKey = `emissions:${country}`;
-//   let data = cache.get(cacheKey);
-//   if(!data){
-//     console.log('Data is not stored in cache: Reading from the DB');
-//     data = await readDB.getMergedDataByCountry(country);
-//     cache.set(cacheKey, data);
-
-//   } else{
-//     console.log('Data is stored in cache: Reaching from cache');
-//   }
-//   return data;
-// }
 
 export const queryDBData = {
   getDBData,
