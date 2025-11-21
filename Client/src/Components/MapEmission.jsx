@@ -20,6 +20,7 @@ export default function MapEmission() {
   const [countryLoading, setCountryLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // memoize to stop rerender everytime
    const customIcon = useMemo(() => L.icon({
     iconUrl: markerImg,
     iconSize: [35, 35],
@@ -27,28 +28,10 @@ export default function MapEmission() {
     popupAnchor: [0, -30],
   }), []);
 
-  // get all countries (to create marker)
-  function fetchCountries() {
-    setMapLoading(true);
-    setError(null);
 
-    fetch('/api/emission/countries')
-      .then(res => {
-        if (!res.ok) throw new Error('Could not load countries');
-        return res.json();
-      })
-      .then(data => {
-        setCountries(data);
-        setMapLoading(false);
-      })
-      .catch(err => {
-        setError(err.message);
-        setMapLoading(false);
-      });
-  }
 
   // fetch info for a singular country
-  function fetchCountryInfo(country) {
+  const fetchCountryInfo = (country) =>{
     setCountryLoading(true);
     setError(null);
 
@@ -68,10 +51,47 @@ export default function MapEmission() {
         setError(err.message);
         setCountryLoading(false);
       });
-  }
+    };
+
+
+  // create markers
+  const markers = useMemo(() => countries.map(entry => (
+    <Marker
+      key={entry.code}
+      icon={customIcon}
+      position={[Number(entry.lat), Number(entry.lng)]}
+      eventHandlers={{
+        click: () => fetchCountryInfo(entry),
+        mouseover: (e) => e.target.openPopup(),
+      }}
+    >
+      <Popup>
+        <strong>{entry.country}</strong>
+        <br />
+        <small>Code: {entry.code}</small>
+      </Popup>
+    </Marker>
+  )), [countries, customIcon]);
+  
 
   useEffect(() => {
-    fetchCountries();
+    setMapLoading(true);
+    setError(null);
+
+    // get all country to create marker
+    fetch('/api/emission/countries')
+      .then(res => {
+        if (!res.ok) throw new Error('Could not load countries');
+        return res.json();
+      })
+      .then(data => {
+        setCountries(data);
+        setMapLoading(false);
+      })
+      .catch(err => {
+        setError(err.message);
+        setMapLoading(false);
+      });
   }, []);
 
   // only load first time
@@ -80,12 +100,7 @@ export default function MapEmission() {
   }
   
     if (error){
-      return(
-        <div>
-          <p>Error: {error}</p>
-          <button onClick={fetchCountries}>Retry</button>
-        </div>
-      );
+      return<p>Error: {error}</p>;
   }
 
   if (!countries.length){
@@ -106,22 +121,8 @@ export default function MapEmission() {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {countries.map((entry) => (
-          <Marker key={entry.code}
-                  icon={customIcon} 
-                  position={[Number(entry.lat), Number(entry.lng)]}
-                  eventHandlers={{
-                    click: () => fetchCountryInfo(entry),
-                    mouseover: (event) => event.target.openPopup()                
-                  }}
-          >
-            <Popup>
-                <strong>{entry.country}</strong>
-                <br />
-                <small>Code: {entry.code}</small>
-            </Popup>
-          </Marker>
-        ))}
+        {markers}
+
       </MapContainer> 
 
       {countryLoading && (
