@@ -125,9 +125,7 @@ build-app-archive:
   before_script:
     - cd Server && npm ci --omit-dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE \
-    Server \
-    Client/dist \
+    - tar -zcvf $RELEASE_FILE \Server \Client/dist \
     --exclude=Server/.npm \
     --exclude=Client/node_modules \
     --exclude=node_modules \
