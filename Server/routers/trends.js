@@ -1,8 +1,7 @@
 import express from 'express';
-import { readDataset } from '../utils/read-db.js';
 
 const router = express.Router();
-
+import queryDBData from '../utils/cache-db.js';
 
 /**
  * @swagger
@@ -28,143 +27,29 @@ const router = express.Router();
  *           application/json:
  *             schema:
  *               type: array
+ *       500:
+ *         description: Returns an error if could not load trend data
  *          
  *
 */
 router.get('/', async (req, res) => {
-  const trends = await readDataset('trends');
+  try {
+    const {country, species } = req.query;
 
-  const { year, country } = req.query;
-  let trendsData = trends;
+    const query = {};
 
-  if (year){
-    // filter trends by year
-    trendsData = trends.filter(() => year === 2009);
+    // Create query based on the user query strings
+    if (country) query.country = country;
+    if (species) query.speciesName = species;
+
+    const trendsData = await queryDBData.getTrendsData(query);
+    // const trendsData = await readDB.getTrends(query);
+      
+    res.json(trendsData);
+  } catch (error){
+    console.error('Error: ', error);
+    return res.status(500).json({ error: 'Could not load trends data' });
   }
-
-  if (country){
-    // filter trends by country
-    trendsData = trends.filter(() => country === 'Canada');
-  }
-  res.status(501).send('route not yet implemented!' + trendsData);
-
 });
-
-
-/**
- * @swagger
- * /api/trends/summary:
- *   get:
- *     summary: Gets trends data and return info such as highest/lowest correlation
- *     description: Gets trends data and return info such as highest/lowest correlation
- *     responses:
- *       200:
- *         description: A list of trends with info such as highest/lowest correlation
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *
- */
-router.get('/summary', (req, res) => {
-  res.status(501).send('route not yet implemented!');
-});
-
-
-
-
-/**
- * @swagger
- * /api/trends/{speciesId}:
- *   get:
- *     summary: Returns all the trends for a specific animal
- *     description: Returns all the trends for a specific animal
- *     parameters:
- *       - in: path
- *         name: speciesId
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: A list of trends for that specific species.
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *       404:
- *         description: Error if no matching entries were found
- */
-router.get('/:speciesName', (req, res) => {
-  // send stub/mock data / this will be implemented in phase 3!
-  const mockData = [{
-    'country':'Canada',
-    'year':'1996',
-    'emission':'3',
-    'wildlife': '10',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {
-    'country':'Canada',
-    'year':'2002',
-    'emission':'12',
-    'wildlife': '6',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {
-    'country':'Canada',
-    'year':'2007',
-    'emission':'4',
-    'wildlife': '3',
-    'animalName': 'Eubalaena glacialis'
-  },
-  {'country':'Canada',
-    'year':'2009',
-    'emission':'20',
-    'wildlife': '1',
-    'animalName': 'Eubalaena glacialis'
-  }];
-  res.json(mockData);
-});
-
-/**
- * @swagger
- * /api/trends/{minYear}/{maxYear}:
- *   get:
- *     summary: Returns all the trends from one year to another
- *     description: Returns all the trends from one year to another
- *     parameters:
- *       - in: path
- *         name: minYear
- *         required: true
- *         schema:
- *           type: string
- *       - in: path
- *         name: minYear
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: A list of trends for that specific timeframe.
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *       404:
- *         description: Error if no matching entries were found
- */
-router.get('/:minYear/:maxYear', (req, res) => {
-  const { maxYear, minYear } = req.params;
-
-  if (minYear < 1990 || maxYear > 2016 || minYear > maxYear){
-    res.status(400).send('please enter the correct years');
-    return;
-
-  }
-  res.status(501).send('route not yet implemented!');
-});
-
-
 
 export default router;

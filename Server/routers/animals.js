@@ -1,60 +1,6 @@
 import express from 'express';
-import { myHelper } from '../utils/read-db.js';
-// import * as readDb from '../utils/read-db.js'
 export const router = express.Router();
-
-// const animalData = await readDataset('endangered_animals');
-
-
-/**
- * @swagger
- * /api/endangered_animal:
- *   get:
- *     summary: Returns all the entries in the endangered_animals collection
- *     description: Returns all the entries in the endangered_animals collection
- *     parameters:
- *       - in: query
- *         name: year
- *         required: false
- *         schema:
- *           type: integer
- *       - in: query
- *         name: speciesName
- *         required: false
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: A list of endangered animals.
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *          
- *
-*/
-router.get('/', async (req, res) => {
-  const year = req.query.year;
-  const speciesName = req.query.speciesName;
-
-  try{
-    const animalData = await myHelper.readDataset('endangered_animals');
-    let results = animalData;
-    if(year){
-      results = results.filter(r => r.year === year);
-    }
-    if(speciesName){
-      results = results.filter(r => r.speciesName === speciesName);
-    }
-
-    res.json(results);   
-  } catch(e){
-    console.log(e);
-    return res.status(500).json({ error: `Server could not load data` });
-  } 
-});
-
-
+import { queryDBData } from '../utils/cache-db.js';
 
 /**
  * @swagger
@@ -62,18 +8,18 @@ router.get('/', async (req, res) => {
  *   get:
  *     summary: Returns all the recorded years and filters based on null and duplicated data
  *     description: Returns all the recorded years and filters based on null and duplicated data
- *          
- *
 */
 router.get('/logYear', async (req, res) => {
   try{
-    const logYear = await myHelper.readDataset('endangered_animals');
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
-    // https://stackoverflow.com/questions/20069828/how-to-convert-set-to-array
-    const uniqueYears = [...new Set(logYear.
-      map((animal) => Number(animal.year)).
-      filter((year) => !isNaN(year)))].
-      sort((a, b) => a - b);
+    // Verifies that the year value is not null
+    const query = {year: { $nin: [null, '', 'null'] }};
+    const logYear = await queryDBData.getDistinctDBData('endangered_animals', 'year', query);
+    const uniqueYears = logYear;
+        
+    if (uniqueYears.length === 0) {
+      return res.status(404).json({ error: 'Invalid route' });
+    }
+
     res.json(uniqueYears);
   } catch(e){
     console.log(e);
@@ -106,47 +52,11 @@ router.get('/logYear', async (req, res) => {
  */
 router.get('/year/:year', async (req, res) => {
   const { year } = req.params;
-  const animalData = await myHelper.readDataset('endangered_animals');
-  const results = animalData.filter(r => r.year === year);
-
+  const filter = { year: year };
+  const results = await queryDBData.getDBData('endangered_animals', filter);
+   
   if (results.length === 0) {
     return res.status(404).json({ error: 'No data was documented for the selected year' });
-  }
-
-  res.json(results);
-});
-
-
-
-/**
- * @swagger
- * /api/endangered_animal/speciesName/{speciesName}:
- *   get:
- *     summary: Returns all the species based on the name parameter
- *     description: Returns all the species based on the name parameter
- *     parameters:
- *       - in: path
- *         name: speciesName
- *         required: true
- *         schema:
- *           type: integer
- *     responses:
- *       200:
- *         description: A list of endangered animals for that specific species.
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *       404:
- *         description: Error if no matching entries were found
- */
-router.get('/speciesName/:speciesName', async (req, res) => {
-  const { speciesName } = req.params;
-  const animalData = await myHelper.readDataset('endangered_animals');
-  const results = animalData.filter(r => r.speciesName === speciesName);
-
-  if (results.length === 0) {
-    return res.status(404).json({ error: 'No data was documented for the selected animal' });
   }
 
   res.json(results);

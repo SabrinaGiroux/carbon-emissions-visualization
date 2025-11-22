@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 
-
 /**
  * Function that processes a CSV file 
  * @param {string} separator 

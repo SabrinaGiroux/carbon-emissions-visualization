@@ -4,6 +4,7 @@
   align-items: center;
   gap: 0.75rem;
   font-family: 'Inter', sans-serif;
+  justify-content: center;
 }
 
 .drop-down select {
@@ -17,4 +18,9 @@
 .drop-down select:hover {
   border-color: #888;
   background-color: #fff;
+}
+
+#globe img {
+  border: none;
+  display: block;
 }

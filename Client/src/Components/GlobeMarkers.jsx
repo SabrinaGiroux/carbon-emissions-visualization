@@ -1,30 +1,8 @@
-import { useState, useEffect } from 'react';
-import GlobeComponent from './GlobeComponent';
-import TrendChart from './TrendChart';
-
-/***
- * @param years
- * @param selectedYear
- * @param onChange
- * @return dropdown menu
- * Creates the drop down menu with the fetched years
- * Set the selected year when the user clicks on any of the options
- */
-function RecordYearsDropDown({years, selectedYear, onChange}){
-    return(
-        <div className="drop-down">
-            {'Recorded Years: '}
-            <select value={selectedYear} onChange={(e) => onChange(e.target.value)}>
-                <option value="">Select a recorded year</option>
-                {years.map((year, index) => 
-                    <option key={index} value={year}>
-                        {year}
-                    </option>
-                )}
-            </select>
-        </div>
-    );
-}
+import { useState, useEffect, lazy, Suspense } from 'react';
+const GlobeComponent = lazy(() => import('./GlobeComponent.jsx'));
+import TrendChart from './TrendChart.jsx';
+import RecordYearsDropDown from './RecordYearsDropDown.jsx';
+import Loading from './Loading.jsx';
 
 /***
  * @return div
@@ -53,7 +31,7 @@ export function EndangeredAnimalsLocation(){
         fetch('/api/endangered_animal/logYear')
         .then((res) => {
             if(!res.ok){
-                throw new Error('Response is not okay');
+                throw new Error(`Failed to fetch years: ${res.status} ${res.statusText}`);
             }
             return res.json();
         })
@@ -63,27 +41,31 @@ export function EndangeredAnimalsLocation(){
             setLoadingAnimals(false);
         })
         .catch((err) => {
-            console.error('Error fetching recorded years:', err)
             setErrorAnimals(err.message);
             setLoadingAnimals(false);
         })
     }, []);
 
     // Fetches the animals that were observed during the selected year
-    useEffect(() => {
-        if (!selectedYear){
+    const handleYearChange = (year) => {
+        setSelectedYear(year);
+
+        if (!year){
             setEndangeredAnimals([]);
+            setSelectedAnimal(null);
             return;
         }
 
         setLoadingAnimals(true);
+        setSelectedAnimal(null);
         setErrorAnimals(null);
 
-
-        fetch(`/api/endangered_animal/year/${selectedYear}`)
+        fetch(`/api/endangered_animal/year/${year}`)
         .then((res) => {
             if(!res.ok){
-                throw new Error('Response is not okay');
+                // https://developer.mozilla.org/en-US/docs/Web/API/Response
+                throw new Error(`Failed to fetch animals for recorded year: 
+                    ${res.status} ${res.statusText}`);
             }
             return res.json();
         })
@@ -92,11 +74,10 @@ export function EndangeredAnimalsLocation(){
              setLoadingAnimals(false);
         })
         .catch((err) => {
-            console.error('Error fetching animals for recorded years:', err);
             setErrorAnimals(err.message);
             setLoadingAnimals(false);
         });
-    }, [selectedYear])
+    };
 
     return(
         <div className='drop_down_menu'>
@@ -104,25 +85,34 @@ export function EndangeredAnimalsLocation(){
                 <RecordYearsDropDown
                     years={years}
                     selectedYear={selectedYear}
-                    onChange={setSelectedYear}
+                    onChange={handleYearChange}
                 />
             </form>
 
-            {/* This is the loading/error msg */}
-            {loadingAnimals && <p>Loading animals...</p>}
-            {errorAnimals && <p>Error: {errorAnimals}</p>}
-            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>No data for this year.</p>}
-                        
-
+            {errorAnimals && <p>Unable to retrieving endangered animals data</p>}
+            {!loadingAnimals && !errorAnimals && endangeredAnimals.length === 0 && <p>Select a year from the drop-down to view the globe</p>}
+            
             {!loadingAnimals && !errorAnimals && endangeredAnimals.length > 0 && (
-
-                <GlobeComponent
+                <Suspense fallback={<Loading/>}>
+                    <GlobeComponent
                     endangeredAnimals={endangeredAnimals}
                     setSelectedAnimal={setSelectedAnimal}
-                />
-
+                    />
+                </Suspense> 
             )}
-            <TrendChart chosenAnimal={selectedAnimal}/>
+
+            <div id="trend">
+                { selectedAnimal && <div id="trend-info">   
+                    <p>The chart explores whether emissions might have a noticeable impact on wildlife.
+                    However, several factors may affect how accurate the results are:</p>
+                    <p><b>Lack of observations:</b> The wildlife data is based on human reports. 
+                    When only a small number of observations are recorded, 
+                    it becomes difficult to identify any meaningful relationship between emissions and wildlife activity</p>
+                    <p><b>Geographical gaps</b> Some countries report fewer wildlife observations than others. 
+                    These gaps makes it challenging to compare regions and can leave large portions of the emissions data unused</p>
+                </div>}
+                <TrendChart chosenAnimal={selectedAnimal}/>
+            </div>
         </div>
         
     )

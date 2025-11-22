@@ -8,4 +8,8 @@ markdown_tools/
 .ssh
 .bash_history
 deploy.zip
-**/dist
+**/*.vite/
+dist/
+**/dist/
+**/*.gitkeep
+*.pem

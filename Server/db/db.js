@@ -31,7 +31,7 @@ class DB {
     this.mongoClient = new MongoClient(dbUrl, {
       serverApi: {
         version: ServerApiVersion.v1,
-        strict: true,
+        strict: false,
         deprecationErrors: true,
       }
     });
@@ -72,6 +72,39 @@ class DB {
     return instance.collection.find().toArray();
   }
 
+  /**
+   * Find the data based on filter
+   * @param {*} filter 
+   * @returns an array of filtered information
+   */
+  async findData(filter = {}){
+    this.helperCheckTargetCollection();
+    return await this.collection.find(filter).toArray();
+  }
+
+
+  /**
+   * Aggregate a database, just in case the find() wasn't enough
+   * ex: https://www.w3schools.com/mongodb/mongodb_aggregations_intro.php 
+   * @param {*} pipeline 
+   * @returns an array of information
+   */
+  async aggregateData(pipeline = []) {
+    this.helperCheckTargetCollection();
+    return this.collection.aggregate(pipeline).toArray();
+  }
+
+  /**
+   * Goes through a collection and returns an array of a specific field
+   * @param {*} field 
+   * @param {*} filter 
+   * @returns 
+   */
+  async distinct(field, filter = {}){
+    this.helperCheckTargetCollection();
+    const r = await this.collection.distinct(field, filter);
+    return r.sort();
+  }
 
   /**
    *  Insert into the database a data
@@ -90,48 +123,6 @@ class DB {
     this.helperCheckTargetCollection();
     return await this.collection.insertMany(datas);
   }
-
-
-  /**
-   *  update the value of an object in the database
-   *  @param filter the key of the object
-   *  @param update the value associated with the key we want to update
-  */
-  async update(filter, update) {
-    this.helperCheckTargetCollection();
-    return await this.collection.updateOne(filter, { $set: update });
-  }
-
-  /**
-   *  update the value of multiple objects matching the criteria in the database
-   *  @param filter the key of the object we want to update
-   *  @param update the value associated with the key we want to update
-  */
-  async updateMany(filter, update) {
-    this.helperCheckTargetCollection();
-    return await this.collection.updateMany(filter, { $set: update });
-  }
-
-
-  /**
-   * Delete one object in the database matching the criteria
-   * @param filter the criteria that need to be match for the db to delete it
-   */
-  async delete(filter) {
-    this.helperCheckTargetCollection();
-    return await this.collection.deleteOne(filter);
-  }
-
-  /**
-   * Delete many objects in the database matching the criteria
-   * @param filter the criteria that need to be match for the db to delete it
-   */
-  async deleteMany(filter) {
-    this.helperCheckTargetCollection();
-    return await this.collection.deleteMany(filter);
-  }
-
-
 
 }
 

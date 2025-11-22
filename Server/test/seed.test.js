@@ -2,17 +2,19 @@ import * as chai from 'chai';
 import * as sinon from 'sinon';
 import chaiAsPromised from 'chai-as-promised';
 import fs from 'node:fs/promises';
+import * as cache from '../utils/cache.js';
 
 const expect = chai.expect;
 chai.use(chaiAsPromised);
 
 import { db } from '../db/db.js';
-import { myHelper } from '../utils/seed.js';
+import { seed } from '../utils/seed.js';
 
 // Verifies if the data is being filtered
 describe('Filter Data', () => {
   // Stub fileloader
   beforeEach(() => {
+    cache.clearCache();
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
@@ -25,11 +27,12 @@ describe('Filter Data', () => {
   }); 
 
   it('Should filter the array of endangered animals from the file loader', async() => {
-    const response = await myHelper.filterEndangeredSpeciesData();
+    const response = await seed.filterEndangeredSpeciesData();
     expect(response).to.deep.equal(
       [{ 
         'speciesName': 'bear', 
         'year': '2011', 
+        'country': undefined,
         'longitude': '-47', 
         'latitude': '64',
         'individualCount': '1' 
@@ -48,29 +51,36 @@ describe('Populate the DB', () => {
   beforeEach(() => {
     const fileReadStub = sinon.stub(fs, 'readFile');
     fileReadStub.
-      withArgs('Server/data/CO2emissionsbysector(CAIT, 2020).csv').
-      resolves('year, country, Total including LUCF (per capita)\n2011, canada, 64');
+      withArgs('Server/data/emissions_modified.csv').
+      resolves('year, country, Total including LUCF (per capita), country_code, latitude, longitude\
+        2011, canada, 64, CAD, 1, 1');
     fileReadStub.
       withArgs('Server/data/gbif_endangered_wildlife.csv').
       resolves(`species\tyear\tcountry\tdecimalLongitude\tdecimalLatitude\tindividualCount
         bear\t 2011\t canada\t-47\t 64\t1`);
         
-    const filterAnimalDataStub = sinon.stub(myHelper, 'filterCarbonEmissionData');
+    const filterAnimalDataStub = sinon.stub(seed, 'filterCarbonEmissionData');
     filterAnimalDataStub.
       resolves(
         [{ 
           'country': 'Canada', 
           'year': '2011', 
-          'totalEmission': '64' 
+          'totalEmission': '64',
+          'code': 'CAD',
+          'lat' : 1,
+          'lng': 1
         },
         { 
           'country': 'Canada', 
           'year': '2011', 
-          'totalEmission': '64'
+          'totalEmission': '64',
+          'code': 'CAD',
+          'lat' : 1,
+          'lng': 1
         }]
       );
 
-    const filterEmissionDataStub = sinon.stub(myHelper, 'filterEndangeredSpeciesData');
+    const filterEmissionDataStub = sinon.stub(seed, 'filterEndangeredSpeciesData');
     filterEmissionDataStub.
       resolves(
         [{ 
@@ -111,20 +121,20 @@ describe('Populate the DB', () => {
 
   // Verifies that the user is connected 
   it('Should connect to the db once', async() => {
-    await myHelper.populateTheDataStore(); 
+    await seed.populateTheDataStore(); 
     expect(databaseConnectStub.callCount).to.equal(1);
   });
 
   // Verifies that the db is populated
-  it('Should populate the endangered animal collection', async() => {
+  it('Should populate the db collections', async() => {
     const databaseCreateManyStub = sinon.stub(db, 'createMany');
-    await myHelper.populateTheDataStore();        
+    await seed.populateTheDataStore();        
     expect(databaseCreateManyStub.callCount).to.equal(2);
   });
 
   // Verifies that the db is closed at the end
   it('Should close the db at the end', async() => {
-    await myHelper.populateTheDataStore(); 
+    await seed.populateTheDataStore(); 
     expect(databaseCloseStub.callCount).to.equal(1);
   });
 

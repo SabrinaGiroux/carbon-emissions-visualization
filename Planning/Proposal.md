@@ -33,6 +33,7 @@ Link to the Choose Data issue: https://gitlab.com/dawson-cst-cohort-2026/520/sec
 ### API
 
 The app will has three endpoints for the user to get data in a json format.
+***To get the most updated version, go to the swagger route: /docs***
 
 1. **GET api/emissions**
     - Returns a list of emissions 
@@ -72,9 +73,9 @@ The app will has three endpoints for the user to get data in a json format.
 
 ## Visualizations
 
-The goal of our project is to see if the CO2 emissions is the major cause for animal extinction around the world. From our map, user will be able to see the production of CO2 per year and per country as well as the status of classified critically endangered, extinct in the wild or extinct animals during those periods. 
+The goal of our project is to see if the CO2 emissions is the major cause for animal extinction around the world. From our map, user will be able to see the countries that were documented, and with the globe, user will be able to see the endangered animals document per year. Charts will display a trend between carbon emission and recorded endangered animals.
 
-We wish to inform the user of the danger of pollution, climate changes and the impact it will have not just to us, but to animals too whom contributes to nature.
+We wish to inform the user of the danger of pollution, climate changes and the impact it will have not just to us, but to animals that contributes to nature.
 
 Our story will focus on this topic and will attempt to give answers to the following questions:
 
@@ -84,49 +85,29 @@ Our story will focus on this topic and will attempt to give answers to the follo
 - Do countries with increasing emissions see a faster decline in observations of endangered animals?
 
 ## Views
-![A picture of the wireframe](wireframe.png)
-
 The below view gives a introduction to our project above the fold with the total amount of carbon emissions produced all around the world. 
 
-Below the fold, we will have our map that displays the carbon emission per country. A drop down menu will allow you to select a year to filter by.
+![alt text](../image-4.png)
 
+In the fold, we will have our map that displays the recorded countries in our dataset. The first paragraph introduces the rise of carbon emission and relates it to the interactive map. The map allows you to select a country, which will dynamically display a chart. The chart reflects the country's carbon emission throughout the year 1990 and 2016 and the total endangered animals recorded in that country.
 
-![Page 1](page1.png)
+![alt text](../image-5.png)
 
-For the second view, we will introduce the impact on wildlife and have charts that depending on the country both
-- show the population change throughout the year for all animals observed in that country
-- show the amount of emissions per year for that country
+For the second paragraph introduces the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
+- We will show the population change throughout the year for all animals observed in that country
+- We will show the amount of emissions per year for that country
 
+![alt text](image-6.png)
 
-![Page 2](page2.png)
-
-### User Interface
-The introductory of our website has not been written yet, but the first paragraph should introduce the rise of carbon emission and relate it to the interactive map. The map allows you to select a country and a year, and it will display the carbon emission during that time.
-
-![alt text](../image.png)
-
-Following the map, we have a second paragraph that will introduce the theory of endangered species, with a interactive globe. Selecting a drop down on the globe will display markers of different records of endangered species all around the world.
-
-![alt text](../image-1.png)
-With the recorded data, we will display a trend between carbon emissions and the number of individuals recorded for a species in a selected year. When a marker is selected, the system will retrieve the species name and country from that observation. The country will be used to match entries in the carbon emissions dataset, which will then display the emission values for that country across the years
-
-![alt text](../image-2.png)
-
-From our initial proposal, the only thing that we have changed is the display of trends between emission and endangered animals. We noticed that our datasets made the task much more complicated since they both stored the countries differently. Originally we intended on showing the progress for all animals in a selected country, but we changed it to only one animal (the one selected)
-
-![alt text](../image-3.png)
-
+![alt text](image-7.png)
 
 ## Functionality
 
 - Similar to some maps we have seen to far, user will be able to drag with their mouse to move to somewhere else on the map.
 
-- Clickable button that allow user to adjust the year of the map
+- Clickable button that allow user to adjust the year of the Globe
 
-- Clickable points on the map that display to user brief informations about animals as well as their current status
-
-- Top navigation to go to various indexes of our website
-
+- Clickable points on the Globe/Map that display to user the trends in emission and animals
 
 ## Features and Priorities
 
