@@ -4,6 +4,8 @@ import './App.css'
 import './Components/GlobeComponent.css'
 import './Components/GlobeComponent.css'
 import { EndangeredAnimalsLocation } from './Components/GlobeMarkers.jsx';
+// eslint-disable-next-line no-unused-vars
+// import emissionImage from './source/emissions.png'
 
 function App() {  
   return (

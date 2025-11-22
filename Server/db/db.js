@@ -124,48 +124,6 @@ class DB {
     return await this.collection.insertMany(datas);
   }
 
-
-  /**
-   *  update the value of an object in the database
-   *  @param filter the key of the object
-   *  @param update the value associated with the key we want to update
-  */
-  async update(filter, update) {
-    this.helperCheckTargetCollection();
-    return await this.collection.updateOne(filter, { $set: update });
-  }
-
-  /**
-   *  update the value of multiple objects matching the criteria in the database
-   *  @param filter the key of the object we want to update
-   *  @param update the value associated with the key we want to update
-  */
-  async updateMany(filter, update) {
-    this.helperCheckTargetCollection();
-    return await this.collection.updateMany(filter, { $set: update });
-  }
-
-
-  /**
-   * Delete one object in the database matching the criteria
-   * @param filter the criteria that need to be match for the db to delete it
-   */
-  async delete(filter) {
-    this.helperCheckTargetCollection();
-    return await this.collection.deleteOne(filter);
-  }
-
-  /**
-   * Delete many objects in the database matching the criteria
-   * @param filter the criteria that need to be match for the db to delete it
-   */
-  async deleteMany(filter) {
-    this.helperCheckTargetCollection();
-    return await this.collection.deleteMany(filter);
-  }
-
-
-
 }
 
 export const db = new DB();
