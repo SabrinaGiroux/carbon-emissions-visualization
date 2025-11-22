@@ -7,7 +7,7 @@ import { getName } from 'country-list';
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterEndangeredSpeciesData() {
-  let endangeredSpeciesData = await processCSV('server/data/gbif_endangered_wildlife.csv', '\t');
+  let endangeredSpeciesData = await processCSV('Server/data/gbif_endangered_wildlife.csv', '\t');
   endangeredSpeciesData = endangeredSpeciesData.
     map(f => ({
       speciesName: f.species,
@@ -35,7 +35,7 @@ export async function filterEndangeredSpeciesData() {
  * Processes the CSV file and returns a filtered array/json including only the necessary information
  */
 export async function filterCarbonEmissionData() {
-  let emissionBySectorData = await processCSV('server/data/emissions_modified.csv');
+  let emissionBySectorData = await processCSV('Server/data/emissions_modified.csv');
   emissionBySectorData = emissionBySectorData.
     map(f => ({
       country: getName(f.country_code || f.Entity),

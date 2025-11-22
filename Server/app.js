@@ -55,7 +55,7 @@ app.use('/api/trends', trendsRouter);
 app.use('/api/charts', createEmissionChartsRouter());
  
 ///other routes
-app.use(express.static('Client/dist'));
+app.use(express.static('../client/dist'));
 
 app.use((req, res) => {
   res.status(404).send('Page not found');
