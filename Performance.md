@@ -52,6 +52,8 @@ Link: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmahe
 
 Link (image proof): https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/merge_requests/68
 
+</br>
+
 I didn't notice much change. I switched to the staging branch and then my branch and then compared the improvement to see that not much has changed. Performance was still at 54. The only difference according to the screenshots was that the "Avoid enormous network payloads" was 0,005 KiB lighter. We decided that since memoize was increasing our performance by that much, we didn't do it to other files other than CountryEmissionAnimalChart.jsx and MapEmission.jsx.
 
 ### Change 4: Resource Loading
