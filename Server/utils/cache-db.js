@@ -3,7 +3,7 @@ import { readDB } from '../utils/read-db.js';
 
 
 /***
- * @return animalData
+ * @return data
  * Reads from the database and caches the data for future uses
  * Verfies if there is any stored data in the cache
  * If there is none, it reads from the db and stores the metadata in the cache
@@ -19,7 +19,7 @@ export async function getDBData(dbCollection, filter = {}){
 }
 
 /***
- * @return animalData
+ * @return data
  * Reads from the database and caches the data for future uses
  * Verfies if there is any stored data in the cache
  * If there is none, it reads from the db and stores the metadata in the cache
@@ -35,6 +35,12 @@ export async function getDistinctDBData(dbCollection, field, filter){
   return data;
 }
 
+/**
+ * @returns data
+ * Checks if countries data is in cache
+ * If not, calls readDb method getUniqueCountries
+ * Stores data in the cache to be used after
+ */
 export async function getUniqueCountriesData(){
   const cacheKey = `emissions: countriesData`;
   let data = cache.get(cacheKey);
@@ -46,6 +52,12 @@ export async function getUniqueCountriesData(){
   return data;
 }
 
+/**
+ * @returns data
+ * Used for caching emissions routes that require a filterMethods
+ * Takes in a filterMethod and param
+ * Stores data in the cache to be used after
+ */
 export async function getCachedData(filterMethod, param){
   const cacheKey = `emissions:${filterMethod}:${param}`;
   let data = cache.get(cacheKey);
@@ -65,6 +77,12 @@ export async function getCachedData(filterMethod, param){
   return data;
 }
 
+/**
+ * @returns data
+ * Used for caching trends routes that require a filter
+ * Takes in a filter and calls readDb getTrends
+ * Stores data in the cache to be used after
+ */
 export async function getTrendsData(filter){
   const cacheKey = `emissions:${JSON.stringify(filter)}`;
   let data = cache.get(cacheKey);
