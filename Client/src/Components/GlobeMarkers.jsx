@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-const GlobeComponent = lazy(() => import('./GlobeComponent'));
-import TrendChart from './TrendChart';
-import RecordYearsDropDown from './RecordYearsDropDown';
+const GlobeComponent = lazy(() => import('./GlobeComponent.jsx'));
+import TrendChart from './TrendChart.jsx';
+import RecordYearsDropDown from './RecordYearsDropDown.jsx';
 import Loading from './Loading.jsx';
 
 /***
