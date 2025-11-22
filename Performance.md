@@ -6,23 +6,24 @@
 (which browsers, what browser versions, what kind of device, OS,
 width and height of viewport as reported in the console with `window.screen`) -->
 
-To gather data about performance, we each used different devices. 
+To gather data about performance, we each used different devices. We all used Chrome to 
 
 ## Baseline Performance
 
-<!-- Summarize initial results for each tool that you used. Did the tools
-detect all the performance issues you see as a user? -->
+The tools didn't always detect every performance issue we saw as a user. We often had to use them in combination with our observations to figure out what was happening.
 
-React Profiler:
+**React Profiler:**
  - used to see when components are rendering and why
  - initially, MapEmissions was re-rendering each time it's parent did
 
 
-Lighthouse Performance
+**Lighthouse Performance**
+- used to flag any performance issues
+- initially, we saw issues with non cached assets, enormous network payloads, and large javascript sizes
 
-
-Network Tab:
-- used to see file load times and sizes
+**Network Tab:**
+- used to see file load times, sizes, and response / request headers
+- before caching, showed slow fetch/load times 
 
 ## Summary of Changes 
 
@@ -38,9 +39,10 @@ As seen by the images in the link above, the compression really imporved our per
 
 
 ### Change 2: Browser Caching
+For browser caching, I first checked by setting the cache control for the countries route. I noticed in the network tab that time to get file went from 123ms to 3ms, a really good improvement. I then added a middleware route in app.js that sets the cache control header for each route. It increased the load time for each route, on the second load of the website.
 
 Lead: **Sabrina**
-Link: <!-- gitlab url to specific lines of code -->
+Link: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/commit/1f1d9bdb2c95f35bfd01c38e060d5960657c7588
 
 
 ### Change 3: Memoize
@@ -63,10 +65,14 @@ Link:
     - https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/src/Components/MapEmission.jsx?ref_type=heads#L5 at line 10 and 33
 
 
-### Change 5: Minify
+### Change 5: Minify Javascript
+
+One of the problems listed on our Lighthouse Performance report was the size of our javascript files and a recommendation was to minify them. A specific tool I found to do so was Terser, which similar to uglify makes code unreadable and reduces file size. 
+
+I then checked our production website and noticed the message was gone. This is because we are using dist folder, in which the js code is minimized. 
+Finally, I didn't make any changes to the code as Vite does that by default using esbuild: https://esbuild.github.io
 
 Lead: **Sabrina**
-Link: <!-- gitlab url to specific lines of code -->
 
 ### Change 6: Server Side Caching
 There wasn't much of a difference when caching from the server side on the client itself. However, when running on port 3000, I observed a significant difference: the first fetch was relatively slow, but following fetches were much faster. This happened because the application was able to read from the server-side cache rather than querying the database again. 
@@ -79,8 +85,9 @@ Link:
 
 ## Conclusion
 
+Overall, caching had the greatest impact, both server-side and browser-side. Before adding caching we had a score of 45-57, so seeing that now is a huge improvement. From this experience, we learned:
 
+**Not all tools improved performance as well**: while some of our changes had noticeable effects, for others it was harder to see any impact that'd justify using them.
 
-Overall, caching had the greatest impact, both server-side and browser-side. Currently on the Render deployment our Lighthouse Performance score is 84. Before we had a score of 57, so seeing that now is a huge improvement. From this experience, we learned:
+**Issues aren't always easily spotted**: depending on our network speed and computers, we often saw different load times which made it harder to tell how our performance was. Tools like Lighthouse performance, the network tab, 
 
-- **Not all tools improve performance as well**
