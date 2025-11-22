@@ -3,7 +3,6 @@
 
 import express from 'express';
 import { queryDBData } from '../utils/cache-db.js';
-// import { readDB } from '../utils/read-db.js';
 
 // factory function
 export default function createEmissionChartsRouter() {
@@ -37,7 +36,6 @@ export default function createEmissionChartsRouter() {
 
     try {
       const merged = await queryDBData.getCachedData('getMergedDataByCountry', countryParam);
-      // const merged = await readDB.getMergedDataByCountry(countryParam);
 
       if(merged.length === 0){
         return res.status(404).json({ error: 'No Data Merged' });

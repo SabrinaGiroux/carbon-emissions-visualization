@@ -1,6 +1,4 @@
 import express from 'express';
-// import { getDBData } from '../utils/cache-db.js';
-// import { readDB } from '../utils/read-db.js';
 import { queryDBData } from '../utils/cache-db.js';
 
 // factory function
@@ -37,7 +35,6 @@ export default function createEmissionRouter() {
       // get emission per country
       if (country) {
         results = await queryDBData.getCachedData('getEmissionsByCountry', country.toLowerCase());
-        // results = await readDB.getEmissionsByCountry(country.toLowerCase());
         
         if (results.length === 0) {
           return res.status(404).json({ error: 'No Country Matching' });
@@ -45,7 +42,6 @@ export default function createEmissionRouter() {
         
       }else {
         results = await queryDBData.getDBData('emissions');
-        // results = await readDB.readDataset('emissions');
       }
       res.json(results);
     }catch{
@@ -76,7 +72,6 @@ export default function createEmissionRouter() {
     try {
       // get unique country + location
       const countries = await queryDBData.getUniqueCountriesData();
-      // const countries = await readDB.getUniqueCountries();
 
       if(countries.length === 0){
         return res.status(404).json({ error: 'No Country Matching' });
@@ -118,7 +113,6 @@ export default function createEmissionRouter() {
     try {
       const countryLower = country.toLowerCase();
       const results = await queryDBData.getCachedData('getEmissionsByCountry', countryLower);
-      // const results = await readDB.getEmissionsByCountry(countryLower);
 
       if(results.length === 0){
         return res.status(404).json({ error: 'No Country Matching' });
