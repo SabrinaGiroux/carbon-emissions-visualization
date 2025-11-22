@@ -103,7 +103,7 @@ export default function MapEmission() {
   }
 
   if (!countries.length){
-      return <p>No data found for this selection.</p>
+      return;
   }
 
   return (
