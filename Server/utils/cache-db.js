@@ -55,8 +55,6 @@ export async function getCachedData(filterMethod, param){
       data = await readDB.getMergedDataByCountry(param);
     } else if(filterMethod == 'getEmissionsByCountry'){
       data = await readDB.getEmissionsByCountry(param);
-    } else if(filterMethod == 'getTrends'){
-      data = await readDB.getTrends(param);
     } else{
       console.log('Invalid method name');
       return;
@@ -67,11 +65,22 @@ export async function getCachedData(filterMethod, param){
   return data;
 }
 
+export async function getTrendsData(filter){
+  const cacheKey = `emissions:${JSON.stringify(filter)}`;
+  let data = cache.get(cacheKey);
+  if(!data){
+    data = await readDB.getTrends(filter);
+    cache.set(cacheKey, data);
+  }
+  return data;
+}
+
 export const queryDBData = {
   getDBData,
   getDistinctDBData,
   getUniqueCountriesData,
-  getCachedData
+  getCachedData,
+  getTrendsData
 };
 
 export default queryDBData;

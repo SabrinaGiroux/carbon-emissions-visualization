@@ -42,7 +42,7 @@ router.get('/', async (req, res) => {
     if (country) query.country = country;
     if (species) query.speciesName = species;
 
-    const trendsData = await queryDBData.getCachedData('getTrends', query);
+    const trendsData = await queryDBData.getTrendsData(query);
     // const trendsData = await readDB.getTrends(query);
       
     res.json(trendsData);
