@@ -11,7 +11,6 @@ function TrendChart({chosenAnimal}){
   const [error, setError] = useState(null);
 
   useEffect(()=>{
-  // Fetch from the trends route (this can be moved to another file)
     if (!chosenAnimal){
       setTrends(null);
       return;
