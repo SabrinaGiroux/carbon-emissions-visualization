@@ -42,20 +42,30 @@ Link: <!-- gitlab url to specific lines of code -->
 Lead: **Hoang**
 Link: <!-- gitlab url to specific lines of code -->
 
-### Change 4: Server Side Caching
+### Change 4: Resource Loading
+I didn't notice much of a difference when preloading the image. However, adding lazy loading to certain components noticeably improved our Lighthouse report. This makes sense because lazy loading only load elements until they’re needed, which reduces the initial page payload and improves metrics.
 
 Lead: **Mahek**
-Link: <!-- gitlab url to specific lines of code -->
+Link:
+- Image loading: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/index.html?ref_type=heads#L7
+- Suspense: 
+    - https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/src/Components/GlobeMarkers.jsx?ref_type=heads#L2
+    - https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/src/Components/MapEmission.jsx?ref_type=heads#L5
+
 
 ### Change 5: Minify
 
 Lead: **Sabrina**
 Link: <!-- gitlab url to specific lines of code -->
 
-### Change 6: Lazy Loading
+### Change 6: Server Side Caching
+There wasn't much of a difference when caching from the server side on the client itself. However, when running on port 3000, I observed a significant difference: the first fetch was relatively slow, but following fetches were much faster. This happened because the application was able to read from the server-side cache rather than querying the database again. 
 
 Lead: **Mahek**
-Link: <!-- gitlab url to specific lines of code -->
+Link:
+- Caching to the DB: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blob/staging/Server/utils/cache-db.js?ref_type=heads
+- Cache object: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blob/staging/Server/utils/cache.js?ref_type=heads
+
 
 ## Conclusion
 
