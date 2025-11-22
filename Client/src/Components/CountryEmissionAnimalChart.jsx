@@ -7,7 +7,12 @@ import { useEffect, useState, useMemo  } from 'react';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Legend, Tooltip);
 
-// function to create a chart based on given country
+/**
+ * Create a chart merging the datas for the tables endangered_animals and
+ * emissions based on the selected country
+ * @param {*} selectedCountry 
+ * @returns a react component
+ */
 function CountryEmissionAnimalChart({ selectedCountry }) {
   const [chartData, setChartData] = useState(null);
   const [error, setError] = useState(null);

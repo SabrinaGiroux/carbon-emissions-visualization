@@ -28,7 +28,6 @@ export default function MapEmission() {
   }), []);
 
 
-
   // fetch info for a singular country
   const fetchCountryInfo = (country) =>{
     setCountryLoading(true);
@@ -129,8 +128,6 @@ export default function MapEmission() {
 
         </MapContainer> 
       </Suspense>
-      {/* leaflet map */}
-      
 
       {countryLoading && (
         <div>
@@ -145,7 +142,6 @@ export default function MapEmission() {
           <Suspense fallback={<Loading/>}>
             <CountryEmissionAnimalChart selectedCountry={selectedCountry} />
           </Suspense>
-          {/* <CountryEmissionAnimalChart selectedCountry={selectedCountry} /> */}
         </div>
       )}
     </div>
