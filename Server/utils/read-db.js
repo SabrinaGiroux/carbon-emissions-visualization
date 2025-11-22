@@ -37,9 +37,10 @@ export async function readDistinctDataset(collection, field, filter = {}){
   }
 }
 
-
 /**
  * Get trends using data from emissions and endangered animals
+ * @param filter contains optional fields country and species
+ * @returns trendsData
  */
 async function getTrends(filter){
 
@@ -59,6 +60,7 @@ async function getTrends(filter){
                 $and: [
                   { $eq: [{ $toLower: '$country' }, { $toLower: '$$emissionCountry' }] },
                   { $eq: [{ $toInt: '$year' }, { $toInt: '$$emissionYear' }] },
+                  // If not null, filter the data so that filter.species is equal to speciesName
                   filter.species ? {
                     $eq: [
                       { $toLower: '$speciesName' },
@@ -78,8 +80,7 @@ async function getTrends(filter){
       // code for adding field copied from hoang
       $addFields: {
         wildlife: {  $sum: {
-          // Had to use map to sum up all individual counts
-          // https://www.mongodb.com/docs/manual/reference/operator/aggregation/map/
+          // Map is used to sum up all individual counts
           $map: {
             input: '$trendsData',
             as: 'd',
@@ -108,6 +109,7 @@ async function getTrends(filter){
     
   ];
 
+  // Optionally add a $match at the start to filter by country
   if (filter.country){
     pipeline.push( 
       {
