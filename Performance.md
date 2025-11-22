@@ -57,6 +57,8 @@ Link (image proof): https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams
 ### Change 4: Resource Loading
 I didn't notice much of a difference when preloading the image. However, adding lazy loading to certain components noticeably improved our Lighthouse report. This makes sense because lazy loading only load elements until they’re needed, which reduces the initial page payload and improves metrics.
 
+We can also add browser lazy loading, which consists of the browser itself deciding on what should be loaded based on the screen position. Adding will make it that only the relevant content would be displayed on the screen and lower the cache and fetch time.
+
 Lead: **Mahek**
 Link:
 - Image loading: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/index.html?ref_type=heads#L7
