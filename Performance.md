@@ -28,14 +28,12 @@ The tools didn't always detect every performance issue we saw as a user. We ofte
 ## Summary of Changes 
 
 ### Change 1: Compression
+As seen by the images in the link above, the compression really imporved our performance. Before we added compression, we could see that there were big files that took a lot of time loading on our browser because of the sheer size of it. After adding compression, we could see a huge improvement in loading time. Noticeably, from the link above, the load time improved from 920ms to 345ms.
 
 Lead: **Hoang**
 Link: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/38a08bceebfb7ac6e8accfb80d985ac4aa096a2e/Server/app.js?page=1 
 
 Link (image proof): https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/merge_requests/66 
-
-</br>
-As seen by the images in the link above, the compression really imporved our performance. Before we added compression, we could see that there were big files that took a lot of time loading on our browser because of the sheer size of it. After adding compression, we could see a huge improvement in loading time. Noticeably, from the link above, the load time improved from 920ms to 345ms.
 
 
 ### Change 2: Browser Caching
@@ -46,15 +44,15 @@ Link: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmahe
 
 
 ### Change 3: Memoize
+I didn't notice much change. I switched to the staging branch and then my branch and then compared the improvement to see that not much has changed. Performance was still at 54. The only difference according to the screenshots was that the "Avoid enormous network payloads" was 0,005 KiB lighter. We decided that since memoize was increasing our performance by that much, we didn't do it to other files other than CountryEmissionAnimalChart.jsx and MapEmission.jsx.
 
 Lead: **Hoang**
 Link: https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/blame/staging/Client/src/Components/MapEmission.jsx?ref_type=heads#L23 at line 23 and 57
 
 Link (image proof): https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamhoangmaheksabrina/520-project-patel-nguyen-giroux/-/merge_requests/68
 
-</br>
 
-I didn't notice much change. I switched to the staging branch and then my branch and then compared the improvement to see that not much has changed. Performance was still at 54. The only difference according to the screenshots was that the "Avoid enormous network payloads" was 0,005 KiB lighter. We decided that since memoize was increasing our performance by that much, we didn't do it to other files other than CountryEmissionAnimalChart.jsx and MapEmission.jsx.
+
 
 ### Change 4: Resource Loading
 I didn't notice much of a difference when preloading the image. However, adding lazy loading to certain components noticeably improved our Lighthouse report. This makes sense because lazy loading only load elements until they’re needed, which reduces the initial page payload and improves metrics.
