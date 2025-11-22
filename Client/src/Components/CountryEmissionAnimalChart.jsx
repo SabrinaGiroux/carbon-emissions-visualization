@@ -7,9 +7,9 @@ import { useEffect, useState, useMemo  } from 'react';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Legend, Tooltip);
 
+// function to create a chart based on given country
 function CountryEmissionAnimalChart({ selectedCountry }) {
   const [chartData, setChartData] = useState(null);
-  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -18,9 +18,9 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
       return;
     }
 
-    // setLoading(true);
     setError(null);
 
+    // fetch the data about counrty
     fetch(`/api/charts/matching_data/${selectedCountry.country}`)
       .then(res => {
         if (!res.ok) throw new Error('Could not fetch chart data');
@@ -35,16 +35,16 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
         setChartData(data);
       })
       .catch(err => setError(err.message))
-      // .finally(() => setLoading(false));
 
   }, [selectedCountry]);
 
-
+  // prepare the data for the chart
+  // use memo to only rerender once chartData changes
   const memoChart = useMemo(() => {
     if (!chartData || chartData.length === 0) {
       return null;
     }
-
+    // copy chartData and sort by ascending
     const sortedData = [...chartData].sort((a, b) => a.year - b.year);
 
     return {
@@ -64,6 +64,7 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
     };
   }, [chartData]);
 
+  // options is to configure the chart (appeareances, etc)
   const options = useMemo(() => ({
     responsive: true,
     plugins: {
@@ -88,11 +89,10 @@ function CountryEmissionAnimalChart({ selectedCountry }) {
     },
   }), [selectedCountry?.country]);
 
-     
+  //render
   return (
     <div>
       {!selectedCountry && <p>Select a country to see the chart.</p>}
-      {/* {loading && <p>Loading chart data...</p>} */}
       {error && <p>Error: {error}</p>}
       {!error && (!memoChart  || memoChart .labels.length === 0) && (
         <p>Loading...</p>
